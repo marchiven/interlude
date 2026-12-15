@@ -746,6 +746,7 @@ textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);out
       <button type="button" class="auth-tab" id="tab-signup" aria-selected="false">회원가입</button>
     </div>
     <label>아이디 (영문·숫자 3자 이상)<input class="fld" id="au-id" maxlength="30" autocomplete="username" placeholder="example_id"></label>
+    <label id="au-invite-wrap" hidden>초대코드<input class="fld" id="au-invite" maxlength="36" autocomplete="off" placeholder="INV-..."></label>
     <label id="au-nick-wrap" hidden>오너 닉네임<input class="fld" id="au-nick" maxlength="20" placeholder="닉네임"></label>
     <label>비밀번호<input class="fld" type="password" id="au-pw" maxlength="40" autocomplete="current-password" placeholder="비밀번호"></label>
     <p class="hint" id="au-hint">가입 시 고유 회원 코드(USR-XXXXXX)가 자동 발급되며 캐릭터·기록이 계정에 연결됩니다.</p>
@@ -1801,6 +1802,7 @@ function setAuthTab(m){
   $('#tab-login').setAttribute('aria-selected',m==='login'?'true':'false');
   $('#tab-signup').setAttribute('aria-selected',m==='signup'?'true':'false');
   $('#au-nick-wrap').hidden=m!=='signup';
+  $('#au-invite-wrap').hidden=m!=='signup';
   $('#au-submit').textContent=m==='signup'?'회원가입 완료':'로그인';
 }
 function openAuth(mode){
@@ -1842,7 +1844,7 @@ function adapter(){
  const obj={read,doc:id=>doc(path+'/'+id),orderBy:()=>obj,limit:n=>{lim=n;return obj;},onSnapshot:(cb,err)=>watch(read,cb,err),add:async v=>checked(await sb.from('messages').insert({room_code:c,sender_id:S.uid,channel:v.ch,character_name:v.name,avatar_url:v.avatar,content:v.text}))};return obj;}
  return {doc,collection};}
 async function activate(){const u=(await sb.auth.getUser()).data.user;if(!u)return;const m=checked(await sb.from('members').select('*').eq('id',u.id).single());if(m.suspended)throw Error('이용 정지 계정');S.uid=u.id;S.account={id:m.username,nick:m.nickname,userCode:m.member_code};S.db=adapter();subUser();renderLobby();}
-$('#f-auth').addEventListener('submit',async e=>{e.preventDefault();const username=$('#au-id').value.trim().toLowerCase(),password=$('#au-pw').value,nickname=$('#au-nick').value.trim();try{if(S.authMode==='signup'){const d=await api('interlude-auth',{action:'signup',username,password,nickname},false);alert('복구 코드를 안전하게 보관하세요: '+d.recoveryCode);}const d=await api('interlude-auth',{action:'login',username,password},false);checked(await sb.auth.setSession(d.session));$('#ov-auth').hidden=true;await activate();}catch(e){toast(e.message);}});
+$('#f-auth').addEventListener('submit',async e=>{e.preventDefault();const username=$('#au-id').value.trim().toLowerCase(),password=$('#au-pw').value,nickname=$('#au-nick').value.trim();try{if(S.authMode==='signup'){const d=await api('interlude-auth',{action:'signup',username,password,nickname,inviteCode:$('#au-invite').value.trim().toUpperCase()},false);alert('복구 코드를 안전하게 보관하세요: '+d.recoveryCode);}const d=await api('interlude-auth',{action:'login',username,password},false);checked(await sb.auth.setSession(d.session));$('#ov-auth').hidden=true;await activate();}catch(e){toast(e.message);}});
 const recover=h('button',{type:'button',class:'btn',text:'비밀번호 복구',onclick:async()=>{const username=prompt('아이디');if(!username)return;const recoveryCode=prompt('복구 코드');if(!recoveryCode)return;const password=prompt('새 비밀번호 (8자 이상)');if(!password)return;try{const d=await api('interlude-auth',{action:'recover',username,password,recoveryCode},false);alert('새 복구 코드: '+d.recoveryCode);}catch(e){toast(e.message);}}});$('#au-cancel').before(recover);
 /* ---------- views ---------- */
 function show(v){
