@@ -1,0 +1,3476 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>INTERLUDE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Myeongjo:wght@400;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F5F4F0;
+  --paper:#FAF9F6;
+  --surface:#FFFFFF;
+  --sunk:#EAE8E1;
+  --navy:#092052;
+  --slate:#6F83B2;
+  --slate-soft:rgba(111,131,178,0.13);
+  --ink:#092052;
+  --mute:#596682;
+  --line:#092052;
+  --line-soft:rgba(9,32,82,0.22);
+  --a:#092052;
+  --a-ink:#F5F4F0;
+  --b:#7D3B46;
+  --b-soft:rgba(125,59,70,0.09);
+  --b-ink:#FAF9F6;
+  --ok:#1E6B52;
+  --warn:#962D38;
+  --f:'IBM Plex Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --serif:'Cormorant Garamond','Nanum Myeongjo',Georgia,serif;
+  --act:'Nanum Myeongjo','Cormorant Garamond',Georgia,serif;
+  --m:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0B1328;--paper:#101B36;--surface:#152344;--sunk:#1D2E57;
+  --navy:#E8ECF6;--slate:#8FA4D6;--slate-soft:rgba(143,164,214,0.14);
+  --ink:#E8ECF6;--mute:#98A6C7;--line:#8FA4D6;--line-soft:rgba(143,164,214,0.25);
+  --a:#8FA4D6;--a-ink:#0B1328;--b:#E08A98;--b-soft:rgba(224,138,152,0.12);--b-ink:#0B1328;
+  --ok:#68C9A8;--warn:#F08C96;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0B1328;--paper:#101B36;--surface:#152344;--sunk:#1D2E57;
+  --navy:#E8ECF6;--slate:#8FA4D6;--slate-soft:rgba(143,164,214,0.14);
+  --ink:#E8ECF6;--mute:#98A6C7;--line:#8FA4D6;--line-soft:rgba(143,164,214,0.25);
+  --a:#8FA4D6;--a-ink:#0B1328;--b:#E08A98;--b-soft:rgba(224,138,152,0.12);--b-ink:#0B1328;
+  --ok:#68C9A8;--warn:#F08C96;color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+img{max-width:100%}
+[hidden]:not([hidden=until-found i]){display:none!important}
+body{
+  margin:0;padding:0;
+  background:var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(9,32,82,.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9,32,82,.03) 1px, transparent 1px);
+  background-size:32px 32px;
+  color:var(--ink);font-family:var(--f);font-size:14.5px;line-height:1.65;-webkit-text-size-adjust:100%
+}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+button:disabled{cursor:not-allowed;opacity:.4}
+:focus-visible{outline:1.5px solid var(--navy);outline-offset:2px}
+
+.wrap{max-width:800px;margin:0 auto;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:14px 60px}
+.muted{color:var(--mute)}
+.mono{font-family:var(--m)}
+h2{font-size:19px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em}
+
+/* Editorial Pair Frame */
+.frame{background:var(--bg);border:1px solid var(--line);position:relative}
+.topbar{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:stretch;
+  border-bottom:1px solid var(--line);background:var(--paper);min-height:42px
+}
+.tb-left{display:flex;align-items:center;gap:10px;padding:0 14px;border-right:1px solid var(--line)}
+.tb-dots{display:flex;gap:6px;align-items:center}
+.tb-dots i{width:4px;height:4px;background:var(--navy);display:inline-block}
+.tb-mid{
+  display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px;
+  font-family:var(--m);font-size:11px;letter-spacing:.22em;color:var(--navy);font-weight:500
+}
+.tb-right{display:flex;align-items:center;gap:6px;padding:4px 10px;border-left:1px solid var(--line);flex-wrap:wrap;justify-content:flex-end}
+
+.hero{
+  padding:20px 22px 18px;border-bottom:1px solid var(--line);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:var(--surface);position:relative
+}
+.hero::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;background:var(--navy)}
+.hero-title{display:flex;flex-direction:column;gap:4px;padding-left:6px}
+.hero-kicker{font-family:var(--m);font-size:10.5px;letter-spacing:.22em;color:var(--mute);display:flex;align-items:center;gap:8px}
+.hero-kicker span{display:inline-block;width:18px;height:1px;background:var(--navy)}
+.hero-main{font-family:var(--serif);font-size:30px;font-weight:700;letter-spacing:.14em;line-height:1.05;color:var(--navy)}
+.hero-sub{font-size:12.5px;color:var(--mute);letter-spacing:.02em}
+.hero-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pill-tag{
+  border:1px solid var(--line);padding:3px 10px;font-family:var(--m);font-size:10.5px;
+  letter-spacing:.14em;background:var(--paper);color:var(--navy)
+}
+.sq-row{display:flex;gap:5px}
+.sq-row i{width:6px;height:6px;background:var(--navy);display:inline-block}
+.sq-row i.alt{background:var(--slate)}
+
+.inner{padding:18px 20px 24px}
+
+.botbar{
+  display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);
+  font-family:var(--m);font-size:10.5px;letter-spacing:.16em;text-align:center;background:var(--paper)
+}
+.botbar div{padding:8px 6px;border-right:1px solid var(--line);color:var(--navy);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.botbar div:last-child{border-right:0}
+.botbar div.fill{background:var(--slate);color:#FFFFFF}
+
+/* Buttons */
+.btn{
+  border:1px solid var(--line);background:var(--surface);border-radius:0;
+  padding:8px 13px;font-size:13px;font-weight:500;line-height:1.2;min-height:36px;letter-spacing:.01em
+}
+.btn:hover:not(:disabled){background:var(--slate-soft)}
+.btn.sm{padding:5px 10px;min-height:30px;font-size:12px}
+.btn.xs{padding:3px 8px;min-height:24px;font-size:11px}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:var(--a-ink);font-weight:500}
+.btn.pri:hover:not(:disabled){background:var(--slate);border-color:var(--slate);color:#FFF}
+.btn.pri.on{background:var(--surface);color:var(--navy);border-color:var(--navy)}
+.btn.slate{background:var(--slate);border-color:var(--slate);color:#FFF}
+.btn.slate:hover:not(:disabled){background:var(--navy);border-color:var(--navy)}
+.btn.wide{width:100%}
+.btn.warn{color:var(--warn);border-color:var(--warn)}
+.btn.warn:hover:not(:disabled){background:var(--b-soft)}
+
+/* Lobby Blocks */
+.blk{
+  border:1px solid var(--line-soft);background:var(--surface);
+  padding:16px 18px;margin-bottom:14px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;
+  position:relative
+}
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;
+  border-bottom:1px solid var(--line-soft);padding-bottom:8px
+}
+.lab{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--m);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--navy)
+}
+.lab::before{content:"";width:6px;height:6px;background:var(--navy);display:inline-block}
+.sec-code{font-family:var(--m);font-size:10.5px;letter-spacing:.14em;color:var(--mute)}
+
+/* Member Bar */
+.member-bar{
+  border:1px solid var(--line);background:var(--paper);padding:10px 14px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
+}
+.member-info{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.member-code{font-family:var(--m);font-size:11.5px;border:1px solid var(--line);padding:2px 7px;background:var(--surface);user-select:all}
+
+.notice{
+  border:1px solid var(--line);border-left:3px solid var(--slate);background:var(--paper);
+  color:var(--ink);padding:10px 13px;margin-bottom:14px;font-size:13px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
+}
+.resume{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);
+  background:var(--paper);padding:10px 13px;margin-bottom:14px
+}
+.resume b{font-family:var(--m);letter-spacing:.16em}
+.resume .sp{flex:1;min-width:8px}
+
+/* Character Cards */
+.chars{display:flex;flex-wrap:wrap;gap:10px;width:100%}
+.char{display:flex;align-items:stretch;border:1px solid var(--line-soft);background:var(--paper);overflow:hidden}
+.char .pick{
+  border:0;background:transparent;padding:8px 12px;min-height:50px;
+  display:flex;align-items:center;gap:11px;font-weight:600;text-align:left
+}
+.char .ed{border:0;background:transparent;color:var(--mute);border-left:1px solid var(--line-soft);font-size:12px;padding-inline:11px}
+.char .ed:hover{background:var(--slate-soft);color:var(--navy)}
+.char[aria-current="true"]{border:1.5px solid var(--navy);background:var(--surface)}
+.char[aria-current="true"] .pick{color:var(--navy)}
+.char.sample-card{border-style:dashed}
+
+.ava{
+  width:36px;height:36px;flex:none;border:1px solid var(--line);background:var(--bg);
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:700;font-size:17px;color:var(--navy);overflow:hidden;position:relative
+}
+.ava.lg{width:48px;height:48px;font-size:21px}
+.ava.sm{width:30px;height:30px;font-size:14px}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.char-meta{display:flex;flex-direction:column;line-height:1.3}
+.char-sub{font-size:11.5px;color:var(--mute);font-weight:400}
+
+/* Avatar Uploader */
+.ava-box{display:flex;align-items:center;gap:14px;padding:12px;border:1px dashed var(--line-soft);background:var(--bg)}
+.ava-prev{width:64px;height:64px;border:1px solid var(--line);background:var(--surface);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;font-family:var(--serif);font-size:26px;font-weight:700;color:var(--navy)}
+.ava-prev img{width:100%;height:100%;object-fit:cover}
+.ava-ctrls{display:flex;flex-direction:column;gap:6px}
+
+/* Format Mode Cards */
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%}
+.mode{
+  text-align:left;border:1px solid var(--line-soft);background:var(--paper);
+  padding:13px 14px;display:flex;flex-direction:column;gap:4px;min-width:0;position:relative
+}
+.mode .en{font-family:var(--m);font-size:10px;letter-spacing:.16em;color:var(--mute);font-weight:500}
+.mode .t{font-weight:600;font-size:15.5px;color:var(--navy)}
+.mode .s{font-size:12.5px;color:var(--mute);line-height:1.45}
+.mode[aria-pressed="true"]{border:1.5px solid var(--navy);background:var(--surface);padding:12.5px 13.5px}
+.mode[aria-pressed="true"]::after{content:"";position:absolute;right:8px;top:8px;width:7px;height:7px;background:var(--navy)}
+.mode[aria-pressed="true"] .en{color:var(--slate)}
+
+/* Chips & Toggle */
+.chips{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.chip{border:1px solid var(--line-soft);background:var(--paper);padding:6px 14px;min-height:34px;font-size:13.5px}
+.chip:hover:not(:disabled){border-color:var(--navy)}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--a-ink);font-weight:500}
+.chip.slate[aria-pressed="true"]{background:var(--slate);border-color:var(--slate);color:#FFF}
+
+/* Condition & Trait Picker */
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.ccard{
+  text-align:left;border:1px solid var(--line-soft);background:var(--paper);
+  padding:10px 12px;display:flex;flex-direction:column;gap:3px
+}
+.ccard .ct{font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--navy)}
+.ccard .cs{font-size:12px;color:var(--mute);line-height:1.4}
+.ccard[aria-pressed="true"]{border:1.5px solid var(--navy);background:var(--surface);padding:9.5px 11.5px}
+
+.rule-alert{
+  width:100%;border:1px solid var(--warn);background:var(--b-soft);
+  padding:9px 12px;font-size:12.5px;color:var(--ink);line-height:1.5
+}
+.rule-alert b{color:var(--warn)}
+
+.sw{display:inline-flex;align-items:center;gap:10px;border:0;background:none;padding:4px 0;min-height:34px}
+.sw i{width:38px;height:20px;background:var(--sunk);border:1px solid var(--line);position:relative;flex:none;transition:background .15s}
+.sw i::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;background:var(--mute);transition:transform .15s,background .15s}
+.sw[aria-checked="true"] i{background:var(--b);border-color:var(--b)}
+.sw[aria-checked="true"] i::after{transform:translateX(18px);background:var(--b-ink)}
+.sw span{font-family:var(--m);font-weight:600;letter-spacing:.08em}
+
+.join{display:flex;gap:8px;width:100%}
+.join input{flex:1;min-width:0;font-family:var(--m);font-size:16px;letter-spacing:.3em;text-transform:uppercase;text-align:center;border:1px solid var(--line);background:var(--paper);padding:8px}
+.hint{font-size:12.5px;color:var(--mute);margin:0}
+
+/* Game View */
+.tut-banner{
+  border:1px solid var(--line);background:var(--paper);padding:9px 13px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px
+}
+.gbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:12px}
+.ticket{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);padding:4px 6px 4px 12px}
+.ticket b{font-family:var(--m);letter-spacing:.2em;font-size:14px;user-select:all}
+.gmeta{flex:1;min-width:0;font-size:12.5px;color:var(--mute);font-weight:500}
+.g-actions{display:flex;gap:6px;flex-wrap:wrap}
+
+.players{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{
+  --pc:var(--a);border:1px solid var(--line);border-left:4px solid var(--pc);background:var(--surface);
+  padding:11px 13px;min-width:0;display:flex;align-items:center;gap:11px
+}
+.pc.b{--pc:var(--b)}
+.pc.empty{border-style:dashed;border-left-style:dashed;background:var(--paper)}
+.pc-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pc-tag{font-family:var(--m);font-size:10px;letter-spacing:.15em;color:var(--mute);font-weight:600}
+.pc-name{font-weight:600;overflow-wrap:anywhere;font-size:15px}
+.pc-st{font-size:12px;color:var(--mute);min-height:18px}
+.pc-st.ok{color:var(--ok);font-weight:600}
+.pc-st.warn{color:var(--warn);font-weight:600}
+
+.panel{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.ph{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+.brief-box{
+  border:1px solid var(--line-soft);border-left:3px solid var(--slate);background:var(--paper);
+  padding:11px 14px;display:flex;flex-direction:column;gap:4px
+}
+.brief-box p{margin:0;font-size:13px;color:var(--ink);line-height:1.6}
+
+/* Dice */
+.dice-area{
+  border:1px solid var(--line-soft);background:var(--paper);padding:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap
+}
+.dice-pair{display:flex;gap:16px;align-items:center}
+.die-unit{display:flex;flex-direction:column;align-items:center;gap:4px}
+.die{--pc:var(--a);width:50px;height:50px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:7px;border:1.5px solid var(--line);background:var(--surface)}
+.die.b{--pc:var(--b)}
+.die i{width:8px;height:8px;border-radius:50%;margin:auto}
+.die i.on{background:var(--pc)}
+.die.off{border-style:dashed;border-color:var(--line-soft)}
+
+/* 20-Tile Boardgame Track */
+.board-wrap{border:1px solid var(--line);background:var(--surface);padding:14px;display:flex;flex-direction:column;gap:12px}
+.board-pos-bar{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;background:var(--paper);
+  border:1px solid var(--line-soft);padding:9px 12px;font-size:12.5px
+}
+.tile-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tile{
+  border:1px solid var(--line-soft);background:var(--paper);padding:7px 8px;
+  min-height:66px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;position:relative
+}
+.tile.visited{background:var(--surface);border-color:var(--line)}
+.tile.cur-a{border:1.5px solid var(--a)}
+.tile.cur-b{border:1.5px solid var(--b)}
+.tile.cur-both{border:2px solid var(--navy)}
+.tile.finish{background:var(--slate-soft);border-color:var(--navy)}
+.tile-top{display:flex;align-items:center;justify-content:space-between;gap:4px;font-family:var(--m);font-size:10px;color:var(--mute)}
+.tile-pawns{display:flex;gap:3px}
+.pawn{font-family:var(--m);font-size:9.5px;font-weight:700;padding:1px 4px;line-height:1.1;color:#FFF}
+.pawn.a{background:var(--a)}
+.pawn.b{background:var(--b)}
+.tile-txt{font-size:11.5px;line-height:1.35;color:var(--ink);overflow-wrap:anywhere}
+.tile-txt.hid{font-family:var(--m);color:var(--mute);letter-spacing:.12em;text-align:center;margin:auto 0}
+
+/* Dual Task Card for Boardgame */
+.dual-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task-card{
+  --pc:var(--a);border:1px solid var(--line);border-top:3px solid var(--pc);background:var(--surface);
+  padding:14px;display:flex;flex-direction:column;gap:7px
+}
+.task-card.b{--pc:var(--b)}
+.task-who{font-family:var(--m);font-size:10.5px;letter-spacing:.12em;color:var(--mute);font-weight:600;display:flex;justify-content:space-between;gap:6px}
+.task-pos{font-weight:700;font-size:13.5px;color:var(--navy)}
+.task-body{font-size:14px;line-height:1.6;font-weight:500}
+.retry-tag{
+  font-size:11.5px;color:var(--warn);background:var(--b-soft);border:1px solid var(--warn);
+  padding:4px 8px;font-weight:600
+}
+
+/* Standard Cards */
+.mcard{
+  background:var(--surface);border:1px solid var(--line);padding:18px;
+  display:flex;flex-direction:column;gap:12px;position:relative
+}
+.mcard::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--navy)}
+.mcard.giveup-card::before,.mcard.fail-card::before{background:var(--warn)}
+.mcard.blackout-card{background:#070C1A;color:#DCE3F7;border-color:#2A3B6E}
+.mcard.blackout-card::before{background:#962D38}
+.mcard.blackout-card .mtitle{color:#FFFFFF}
+.mcard.blackout-card .lab{color:#8FA4D6}
+.mcard.blackout-card .lab::before{background:#8FA4D6}
+
+.mcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.env-badge{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--paper);
+  color:var(--navy);font-size:11.5px;font-weight:500;padding:3px 9px
+}
+.env-badge span{color:var(--slate);font-family:var(--m);font-size:10.5px;font-weight:600}
+.stage-badge{
+  font-family:var(--m);font-size:10.5px;letter-spacing:.12em;padding:2px 8px;
+  border:1px solid var(--b);color:var(--b);background:var(--b-soft);font-weight:600
+}
+.refuse-meter{
+  font-family:var(--m);font-size:11px;padding:3px 9px;border:1px solid var(--warn);
+  color:var(--warn);background:var(--b-soft);font-weight:600
+}
+.mtitle{font-size:18px;font-weight:600;color:var(--navy)}
+.mscene{margin:0;overflow-wrap:anywhere;line-height:1.72}
+.cond{border-top:1px dashed var(--line-soft);padding-top:11px}
+.cond p{margin:4px 0 0;font-weight:600;overflow-wrap:anywhere}
+
+/* Cosplay Outfit Grid (19+ Locked Room only) */
+.cos-box{border:1px solid var(--line-soft);background:var(--paper);padding:12px;display:flex;flex-direction:column;gap:10px}
+.cos-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cos-btn{
+  border:1px solid var(--line-soft);background:var(--surface);padding:8px 6px;
+  font-size:12px;text-align:center;display:flex;flex-direction:column;gap:2px
+}
+.cos-btn:hover{border-color:var(--navy)}
+.cos-btn[aria-pressed="true"]{background:var(--navy);color:#FFF;border-color:var(--navy);font-weight:600}
+.cos-status{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12.5px;border-top:1px dashed var(--line-soft);padding-top:8px}
+
+/* Omegaverse Status */
+.ov-status-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.ov-trait-box{border:1px solid var(--line-soft);background:var(--paper);padding:9px 11px;display:flex;flex-direction:column;gap:4px}
+.ov-trait-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.trait-pill{
+  font-family:var(--m);font-size:10.5px;font-weight:600;padding:2px 7px;letter-spacing:.08em;
+  border:1px solid var(--navy);background:var(--navy);color:#FFF
+}
+.trait-pill.omega{border-color:var(--b);background:var(--b);color:#FFF}
+.time-meter{
+  border:1px solid var(--line-soft);background:var(--paper);padding:8px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:12.5px
+}
+.heat-alert{border:1.5px solid var(--warn);background:var(--b-soft);padding:13px 15px;display:flex;flex-direction:column;gap:6px}
+.heat-alert-title{font-weight:700;font-size:14.5px;color:var(--warn)}
+.heat-alert p{margin:0;font-size:13.5px;line-height:1.6}
+
+/* Pair Checklist Drawer */
+.chk-drawer{border:1px solid var(--line);background:var(--paper);padding:14px;display:flex;flex-direction:column;gap:10px}
+.chk-list{display:flex;flex-direction:column;gap:6px;max-height:240px;overflow-y:auto}
+.chk-item{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:var(--surface);border:1px solid var(--line-soft);padding:7px 10px;font-size:13px
+}
+.chk-left{display:flex;align-items:center;gap:8px;cursor:pointer;flex:1}
+.chk-left input{accent-color:var(--navy);width:15px;height:15px;margin:0}
+.chk-done{text-decoration:line-through;color:var(--mute)}
+
+/* Escape Room UI */
+.clue-box{background:var(--paper);border:1px solid var(--line-soft);padding:11px 13px;display:flex;flex-direction:column;gap:5px}
+.hint-box{background:var(--slate-soft);border:1px dashed var(--slate);padding:10px 12px;font-size:13px;color:var(--ink)}
+.esc-solve{display:flex;gap:8px;width:100%}
+.esc-solve input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);padding:8px 12px;font-weight:600}
+.giveup-ending{background:var(--b-soft);border-left:3px solid var(--warn);padding:11px 13px;font-size:13.5px;line-height:1.65}
+
+/* Chat & RP Styling */
+.chat{margin-top:20px;background:var(--surface);border:1px solid var(--line);padding:14px 16px}
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.tabs{display:flex;gap:4px}
+.tab{border:0;background:none;padding:8px 13px;font-weight:600;font-size:13.5px;color:var(--mute);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--navy)}
+.rp-guide{font-size:11.5px;color:var(--mute);padding-block:4px}
+.log{max-height:54vh;min-height:160px;overflow-y:auto;padding:14px 4px;display:flex;flex-direction:column;gap:14px}
+
+.msg{display:flex;gap:10px;align-items:flex-start;max-width:94%}
+.msg.me{margin-left:auto;flex-direction:row-reverse}
+.msg-main{
+  --pc:var(--a);background:var(--paper);border:1px solid var(--line-soft);border-left:3px solid var(--pc);
+  padding:10px 13px;min-width:140px;max-width:100%
+}
+.msg.b .msg-main{--pc:var(--b)}
+.msg.me .msg-main{border-left:1px solid var(--line-soft);border-right:3px solid var(--pc);background:var(--surface)}
+
+.msg-h{display:flex;gap:8px;align-items:center;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:5px;flex-wrap:wrap}
+.msg-who{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--ink)}
+.msg-time{font-family:var(--m);font-size:11px;color:var(--mute);font-weight:400}
+.msg-acts{display:flex;gap:4px}
+.msg-acts button{border:0;background:transparent;color:var(--mute);padding:2px 5px;font-size:11.5px}
+.msg-acts button:hover{background:var(--slate-soft);color:var(--navy)}
+.msg-acts button.del:hover{color:var(--warn)}
+
+.msg-b{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14.5px}
+.rp-act{font-family:var(--act);color:var(--mute);font-style:italic;letter-spacing:-.01em;background:var(--slate-soft);padding:1px 5px}
+
+.msg-edit-box{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.msg-edit-box textarea{font-size:14px;padding:8px;background:var(--surface)}
+
+.empty{text-align:center;margin:auto;padding:24px 0}
+.compose{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+textarea,.fld{width:100%;border:1px solid var(--line-soft);border-radius:0;background:var(--paper);padding:10px 12px;resize:vertical}
+textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);outline:none}
+.compose .row{justify-content:space-between}
+
+/* Editor */
+.ehead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.items{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.it{border:1px solid var(--line-soft);background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.it-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--m);font-size:10.5px;letter-spacing:.1em;border:1px solid var(--line-soft);padding:1px 6px;color:var(--mute)}
+.tag.adu{border-color:var(--b);color:var(--b)}
+.it p{margin:0;overflow-wrap:anywhere}
+.it .sub{font-size:12.5px;color:var(--mute)}
+.it-b{display:flex;gap:6px;margin-top:4px}
+.estat{font-family:var(--m);font-size:11.5px;color:var(--mute)}
+
+/* Overlays & Modals */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(9,32,82,.45);backdrop-filter:blur(2px);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding-top:max(16px,env(safe-area-inset-top,0px));padding-bottom:max(16px,env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.sheet{width:100%;max-width:560px;background:var(--bg);border:1.5px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:12px;margin-block:auto}
+.sheet.sm{max-width:420px}
+.sheet label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute);font-weight:600}
+.sheet .cnt{align-self:flex-end;font-family:var(--m);font-size:11.5px;color:var(--mute)}
+.sheet .btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.sheet .prof{white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow-y:auto;border:1px solid var(--line-soft);background:var(--surface);padding:12px;font-size:14px;line-height:1.65}
+.prof-head{display:flex;align-items:center;gap:12px}
+
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.auth-tab{border:0;background:var(--paper);padding:8px;font-weight:600;font-size:13px;color:var(--mute)}
+.auth-tab[aria-selected="true"]{background:var(--navy);color:#FFF}
+
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 12px));z-index:80;background:var(--navy);color:var(--bg);border:1px solid var(--line);padding:9px 16px;font-size:13.5px;max-width:min(92vw,440px);text-align:center}
+
+@media (max-width:640px){
+  .modes,.cond-grid,.dual-cards,.ov-status-bar{grid-template-columns:1fr}
+  .tile-grid{grid-template-columns:repeat(2,1fr)}
+  .cos-grid{grid-template-columns:repeat(2,1fr)}
+  .botbar{grid-template-columns:repeat(3,1fr)}
+  .botbar div:nth-child(4),.botbar div:nth-child(5){display:none}
+}
+@media (max-width:440px){
+  .players{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="frame">
+    <!-- Top Editorial Bar -->
+    <div class="topbar">
+      <div class="tb-left">
+        <div class="tb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+      <div class="tb-mid">PAIR ROLEPLAY ARCHIVE</div>
+      <div class="tb-right">
+        <button class="btn xs" id="btn-auth">회원가입 / 로그인</button>
+        <button class="btn xs slate" id="btn-tut">튜토리얼 체험</button>
+        <button class="btn xs" id="btn-edit">콘텐츠 편집</button>
+        <button class="btn xs" id="btn-back" hidden>← 로비</button>
+      </div>
+    </div>
+
+    <!-- Header Title Block -->
+    <header class="hero">
+      <div class="hero-title">
+        <div class="hero-kicker"><span></span>2-PLAYER SCENE &amp; DOSSIER</div>
+        <div class="hero-main">INTERLUDE</div>
+        <div class="hero-sub">자캐 페어 · 보드게임 · 갇힌 방 · 방탈출 · 오메가버스 전이</div>
+      </div>
+      <div class="hero-meta">
+        <span class="pill-tag" id="hdr-status">ARCHIVE READY</span>
+        <div class="sq-row" aria-hidden="true"><i></i><i class="alt"></i><i></i></div>
+      </div>
+    </header>
+
+    <div class="inner">
+      <!-- LOBBY -->
+      <section id="v-lobby">
+        <div class="member-bar" id="member-bar"></div>
+        <div id="notice" class="notice" hidden></div>
+        <div id="resume" class="resume" hidden></div>
+
+        <div class="blk">
+          <div class="sec-head">
+            <span class="lab">01 · Character</span>
+            <span class="sec-code" id="char-badge">CHARACTER</span>
+          </div>
+          <div id="chars" class="chars"></div>
+          <div class="row">
+            <button class="btn sm" id="btn-newchar">+ 캐릭터 만들기</button>
+            <button class="btn sm slate" id="btn-tut-inline">A · B 튜토리얼 바로 체험 →</button>
+          </div>
+        </div>
+
+        <div class="blk">
+          <div class="sec-head">
+            <span class="lab">02 · Format</span>
+            <span class="sec-code">SELECT FORMAT</span>
+          </div>
+          <div class="modes">
+            <button class="mode" id="m-board" aria-pressed="false">
+              <span class="en">01 / BOARD GAME</span>
+              <span class="t">보드게임</span>
+              <span class="s">주사위 전진 · 도착 칸 수행 · 포기 3회 한도</span>
+            </button>
+            <button class="mode" id="m-room" aria-pressed="false">
+              <span class="en">02 / LOCKED ROOM</span>
+              <span class="t">갇힌 방</span>
+              <span class="s">선택한 규칙과 관계에 따라 달라지는 닫힌 공간</span>
+            </button>
+            <button class="mode" id="m-escape" aria-pressed="false">
+              <span class="en">03 / ESCAPE ROOM</span>
+              <span class="t">방탈출</span>
+              <span class="s">단서 추리와 행동 지문 수행이 결합된 탈출</span>
+            </button>
+            <button class="mode" id="m-omega" aria-pressed="false">
+              <span class="en">04 / OMEGAVERSE DROP</span>
+              <span class="t">오메가버스 전이</span>
+              <span class="s">알파/오메가 형질 선택 · 시간 경과 랜덤 발현</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Locked Room Background / Condition Selector -->
+        <div class="blk" id="condblk" hidden>
+          <div class="sec-head">
+            <span class="lab">02-B · Locked Room Setting</span>
+            <span class="sec-code">ROOM CONDITION</span>
+          </div>
+          <div class="rule-alert">
+            <b>[규칙]</b> 3회 이상 미션 거부 시 조명이 꺼지고 영원히 나갈 수 없습니다. (선택한 규칙에 따라 방의 전개와 요구 조건이 달라집니다)
+          </div>
+          <div class="cond-grid" id="room-conds"></div>
+          <div class="rule-alert" id="sexroom-warning" hidden>
+            <b>[19+ 취향 경고]</b> 이 방은 <b>정말 섹스만 하는 방</b>입니다. 스토리·추리·감정선 없이 5개 방(만원 지하철 · 차 안 · 교복 캐비넷 · 결혼식장 비상구 · 동물귀 침대)을 순서대로 노골적인 성행위로 돌파합니다. 취향이 매우 확실하게 갈리는 콘텐츠이니 두 오너 모두 동의했을 때만 입장하세요. 등장하는 두 캐릭터는 모두 성인이어야 합니다.
+          </div>
+        </div>
+
+        <!-- Escape Room Theme Selector -->
+        <div class="blk" id="escapeblk" hidden>
+          <div class="sec-head">
+            <span class="lab">02-B · Escape Theme</span>
+            <span class="sec-code">THEME ROOM</span>
+          </div>
+          <p class="hint" style="line-height:1.55">두 캐릭터가 함께 테마 방탈출에 참가했다는 설정으로 시작합니다. 관계와 무관하게 원하는 테마를 고르세요.</p>
+          <div class="cond-grid" id="escape-themes"></div>
+          <div class="rule-alert" id="escape-adult-warning" hidden>
+            <b>[19+ 테마 경고]</b> 촉수, 구속, 감각 제한, 강제 장치 및 노골적인 성적 자극 등 고수위 소재가 포함됩니다.
+          </div>
+        </div>
+
+        <!-- Omegaverse Trait Selector -->
+        <div class="blk" id="omegablk" hidden>
+          <div class="sec-head">
+            <span class="lab">02-B · Omegaverse Trait</span>
+            <span class="sec-code">ALPHA / OMEGA</span>
+          </div>
+          <p class="hint" style="line-height:1.55">
+            일상을 보내던 두 사람이 문득 위화감을 느끼고 <b>오메가버스 세계관</b>으로 넘어와 버렸다는 설정으로 시작합니다. 내 캐릭터의 발현 형질을 선택하세요. (알×오 · 알×알 · 오×오 모두 가능)
+          </p>
+          <div class="cond-grid">
+            <button type="button" class="ccard" id="tr-alpha" aria-pressed="true">
+              <div class="ct"><span>알파 (ALPHA)</span><span class="mono" style="font-size:11px">DOMINANT</span></div>
+              <div class="cs">페로몬 압박과 소유욕·각인 본능이 발현됩니다. 시간 경과 시 돌발 러트(Rut)가 찾아올 수 있습니다.</div>
+            </button>
+            <button type="button" class="ccard" id="tr-omega" aria-pressed="false">
+              <div class="ct"><span>오메가 (OMEGA)</span><span class="mono" style="font-size:11px">RECEPTIVE</span></div>
+              <div class="cs">페로몬에 예민하게 반응하며 발열과 체취가 짙어집니다. 시간 경과 시 돌발 히트사이클(Heat)이 찾아올 수 있습니다.</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="blk" id="relblk" hidden>
+          <div class="sec-head">
+            <span class="lab">03 · Relation</span>
+            <span class="sec-code" id="rel-badge">RELATION</span>
+          </div>
+          <div id="rels" class="chips"></div>
+          <div class="row" id="adult-row">
+            <button class="sw" id="adult" role="switch" aria-checked="false"><i></i><span>19+</span></button>
+            <small class="muted" id="adult-note">기존 관계(친구·라이벌·혐관·로맨스·파트너)를 유지한 채 19+ 미션이 열립니다.</small>
+          </div>
+        </div>
+
+        <div class="blk">
+          <div class="sec-head">
+            <span class="lab">04 · Enter Session</span>
+            <span class="sec-code">CREATE OR JOIN</span>
+          </div>
+          <button class="btn pri wide" id="btn-create">방 만들기</button>
+          <p class="hint" id="hint"></p>
+          <div class="join">
+            <input id="code-in" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CODE" aria-label="초대 코드">
+            <button class="btn" id="btn-join">방 추가</button>
+          </div>
+          <div class="join" style="margin-top:8px">
+            <input id="restore-in" maxlength="24" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="기존 방 코드 24자리" aria-label="로그 복원 코드">
+            <button class="btn slate" id="btn-restore">로그 복원</button>
+          </div>
+        </div>
+
+        <div class="blk" id="room-list-blk">
+          <div class="sec-head">
+            <span class="lab">05 · My Sessions</span>
+            <span class="sec-code" id="room-count">0 ROOMS</span>
+          </div>
+          <div id="room-list"></div>
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section id="v-game" hidden>
+        <div class="tut-banner" id="tut-banner" hidden>
+          <span><b>튜토리얼 체험 중 (A × B)</b> · 보드게임·갇힌 방·방탈출·오메가버스 전이를 자유롭게 전환해 테스트해 보세요.</span>
+          <div class="row">
+            <button class="btn xs" id="tut-switch-mode">방식 전환</button>
+            <button class="btn xs slate" id="tut-toggle-19">19+ 전환</button>
+          </div>
+        </div>
+
+        <div class="gbar">
+          <div class="ticket"><b id="g-code"></b><button class="btn xs" id="g-copy">복사</button></div>
+          <div class="gmeta" id="g-meta"></div>
+          <div class="g-actions">
+            <button class="btn xs" id="g-chk-btn">페어 체크리스트</button>
+            <button class="btn xs" id="g-restore-code" hidden>복원코드</button>
+            <button class="btn xs" id="g-save-txt">TXT 백업</button>
+            <button class="btn xs pri" id="g-save-html">HTML 백업</button>
+          </div>
+        </div>
+
+        <!-- Pair Checklist Drawer -->
+        <div class="chk-drawer" id="chk-drawer" hidden style="margin-bottom:12px">
+          <div class="sec-head" style="padding-bottom:6px">
+            <span class="lab" id="chk-title">PAIR CHECKLIST</span>
+            <button class="btn xs" id="chk-close">닫기</button>
+          </div>
+          <div class="chk-list" id="chk-list"></div>
+        </div>
+
+        <div class="players" id="g-players"></div>
+        <div id="g-panel"></div>
+
+        <div class="chat">
+          <div class="chat-head">
+            <div class="tabs" role="tablist">
+              <button class="tab" role="tab" id="t-rp" aria-selected="true">캐릭터 채팅</button>
+              <button class="tab" role="tab" id="t-ooc" aria-selected="false">오너 채팅</button>
+            </div>
+            <span class="rp-guide">행동 지문은 <b>(괄호)</b>로 감싸면 명조체 지문 폰트로 구분됩니다.</span>
+          </div>
+          <div class="log" id="log" aria-live="polite"></div>
+          <form class="compose" id="compose">
+            <textarea id="msg" rows="3" maxlength="4000" placeholder="메시지 (예: (주사위를 굴려 칸을 확인한다.) 자, 이번엔 내가 먼저 도착했네.)"></textarea>
+            <div class="row">
+              <span class="estat" id="msg-cnt">0 / 4,000</span>
+              <div class="row">
+                <button class="btn xs" type="button" id="btn-ins-act">(행동 지문)</button>
+                <button class="btn sm pri" type="submit">전송</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- EDITOR -->
+      <section id="v-editor" hidden>
+        <div class="ehead"><h2>콘텐츠 편집실</h2><span class="estat" id="e-stat"></span></div>
+        <div class="chips" id="e-tabs"></div>
+        <div class="chips" id="e-filter" style="margin-top:10px"></div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn sm pri" id="e-add">새 항목 추가</button>
+          <button class="btn sm" id="e-reset">기본값으로 되돌리기</button>
+        </div>
+        <div class="items" id="e-list"></div>
+      </section>
+    </div>
+
+    <!-- Bottom Editorial Metadata Bar -->
+    <div class="botbar">
+      <div>#092052</div>
+      <div class="fill">PAIR ARCHIVE</div>
+      <div>INTERLUDE</div>
+      <div class="fill">#F5F4F0</div>
+      <div>2026</div>
+    </div>
+  </div>
+</div>
+
+<!-- Auth (Sign Up / Log In) Modal -->
+<div class="ov" id="ov-auth" hidden>
+  <form class="sheet sm" id="f-auth">
+    <h2 id="auth-title">회원가입 / 로그인</h2>
+    <div class="auth-tabs" role="tablist">
+      <button type="button" class="auth-tab" id="tab-login" aria-selected="true">로그인</button>
+      <button type="button" class="auth-tab" id="tab-signup" aria-selected="false">회원가입</button>
+    </div>
+    <label>아이디 (영문·숫자 3자 이상)<input class="fld" id="au-id" maxlength="30" autocomplete="username" placeholder="example_id"></label>
+    <label id="au-nick-wrap" hidden>오너 닉네임<input class="fld" id="au-nick" maxlength="20" placeholder="닉네임"></label>
+    <label>비밀번호<input class="fld" type="password" id="au-pw" maxlength="40" autocomplete="current-password" placeholder="비밀번호"></label>
+    <p class="hint" id="au-hint">가입 시 고유 회원 코드(USR-XXXXXX)가 자동 발급되며 캐릭터·기록이 계정에 연결됩니다.</p>
+    <div class="btns">
+      <button type="button" class="btn" id="au-cancel">닫기</button>
+      <button type="submit" class="btn pri" id="au-submit">로그인</button>
+    </div>
+  </form>
+</div>
+
+<!-- Character Modal -->
+<div class="ov" id="ov-char" hidden>
+  <form class="sheet" id="f-char">
+    <h2 id="c-title">캐릭터 만들기</h2>
+    <div class="ava-box">
+      <div class="ava-prev" id="c-ava-prev">?</div>
+      <div class="ava-ctrls">
+        <span style="font-size:13px;font-weight:600">캐릭터 두상 (선택)</span>
+        <div class="row">
+          <button type="button" class="btn xs" id="c-ava-btn">이미지 업로드</button>
+          <button type="button" class="btn xs" id="c-ava-clr" hidden>두상 지우기</button>
+        </div>
+        <span class="muted" style="font-size:11.5px">이미지를 넣지 않으면 이름 첫 글자가 표시됩니다.</span>
+        <input type="file" id="c-ava-file" accept="image/*" hidden>
+      </div>
+    </div>
+    <label>이름<input class="fld" id="c-name" maxlength="40" autocomplete="off"></label>
+    <label>프로필<textarea id="c-profile" rows="7" maxlength="20000"></textarea></label>
+    <span class="cnt" id="c-cnt">0 / 20,000</span>
+    <label>간단한 메모<input class="fld" id="c-memo" maxlength="300" autocomplete="off"></label>
+    <div class="btns">
+      <button type="button" class="btn warn" id="c-del" hidden>삭제</button>
+      <button type="button" class="btn" id="c-cancel">취소</button>
+      <button type="submit" class="btn pri">저장</button>
+    </div>
+  </form>
+</div>
+
+<!-- Editor Item Modal -->
+<div class="ov" id="ov-item" hidden>
+  <form class="sheet" id="f-item">
+    <h2 id="i-title-h">새 항목</h2>
+    <label>관계<select class="fld" id="i-tag"></select></label>
+    <label id="l-title">제목<input class="fld" id="i-title" maxlength="60" autocomplete="off"></label>
+    <label id="l-text"><span id="i-text-l">미션 내용</span><textarea id="i-text" rows="4" maxlength="800"></textarea></label>
+    <label id="l-cond">조건 / 정답 안내<textarea id="i-cond" rows="3" maxlength="400"></textarea></label>
+    <div class="btns">
+      <button type="button" class="btn" id="i-cancel">취소</button>
+      <button type="submit" class="btn pri">반영</button>
+    </div>
+  </form>
+</div>
+
+<!-- 19+ Confirm Modal -->
+<div class="ov" id="ov-adult" hidden>
+  <div class="sheet sm">
+    <h2>19+ 모드 확인</h2>
+    <p style="margin:0;line-height:1.6">만 19세 이상인 오너끼리만 사용하세요. 기존의 <b>친구 · 라이벌 · 혐관 · 로맨스 · 파트너</b> 관계를 유지한 채 관계별 19+ 전용 시나리오가 열립니다.</p>
+    <div class="btns">
+      <button class="btn" id="a-no">취소</button>
+      <button class="btn pri" id="a-yes">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- Profile Viewer Modal -->
+<div class="ov" id="ov-prof" hidden>
+  <div class="sheet">
+    <div class="prof-head">
+      <div class="ava lg" id="p-ava"></div>
+      <div>
+        <h2 id="p-name"></h2>
+        <p class="muted" id="p-memo" style="margin:2px 0 0;font-size:12.5px"></p>
+      </div>
+    </div>
+    <div class="prof" id="p-body"></div>
+    <div class="btns"><button class="btn" id="p-close">닫기</button></div>
+  </div>
+</div>
+
+<!-- Confirmation Popup -->
+<div class="ov" id="ov-confirm" hidden>
+  <div class="sheet sm">
+    <h2 id="cf-title">삭제 확인</h2>
+    <p id="cf-msg" style="margin:0;line-height:1.6">정말 삭제하시겠어요? 삭제한 내용은 되돌릴 수 없습니다.</p>
+    <div class="btns">
+      <button type="button" class="btn" id="cf-no">취소</button>
+      <button type="button" class="btn warn" id="cf-yes">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+'use strict';
+
+/* ---------- helpers ---------- */
+const $=(s,r)=>(r||document).querySelector(s);
+function h(tag,attrs,...kids){
+  const e=document.createElement(tag);
+  if(attrs)for(const k in attrs){
+    const v=attrs[k];
+    if(v==null||v===false)continue;
+    if(k==='class')e.className=v;
+    else if(k==='text')e.textContent=v;
+    else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+    else e.setAttribute(k,v===true?'':v);
+  }
+  for(const c of kids.flat()){if(c!=null&&c!==false)e.append(c)}
+  return e;
+}
+const ls={
+  get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch(e){}},
+  del(k){try{localStorage.removeItem(k)}catch(e){}}
+};
+const pad=n=>String(n).padStart(2,'0');
+function fmtTime(ts){
+  if(!ts)return '';
+  const d=new Date(ts);
+  return pad(d.getHours())+':'+pad(d.getMinutes());
+}
+function escHtml(s){
+  return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+let toastT;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3400)}
+
+let confirmCb=null;
+function askConfirm(title,msg,yesLabel,cb){
+  $('#cf-title').textContent=title||'확인';
+  $('#cf-msg').textContent=msg||'진행하시겠어요?';
+  $('#cf-yes').textContent=yesLabel||'확인';
+  confirmCb=cb;
+  $('#ov-confirm').hidden=false;
+}
+$('#cf-no').addEventListener('click',()=>{$('#ov-confirm').hidden=true;confirmCb=null});
+$('#cf-yes').addEventListener('click',()=>{
+  $('#ov-confirm').hidden=true;
+  const cb=confirmCb;confirmCb=null;
+  if(cb)cb();
+});
+
+/* Always-available Tutorial Characters: A (내캐) & B (상대캐) */
+const TUT_CHARS=[
+  {
+    id:'tut-a',
+    name:'A',
+    memo:'내 캐릭터 · 튜토리얼 기본',
+    avatar:null,
+    profile:'[튜토리얼 내 캐릭터 · A]\n성격: 침착하고 상황 판단이 빠르지만 상대가 얽힌 일에는 은근히 무른 편.\n말투: 담백하고 차분한 반말.'
+  },
+  {
+    id:'tut-b',
+    name:'B',
+    memo:'상대 캐릭터 · 튜토리얼 기본',
+    avatar:null,
+    profile:'[튜토리얼 상대 캐릭터 · B]\n성격: 직감이 예리하고 여유로운 태도로 긴장을 풀어주는 타입.\n말투: 가볍고 장난기 섞인 반말.'
+  }
+];
+
+function avatarNode(avatarUrl,name,sizeCls){
+  const box=h('div',{class:'ava'+(sizeCls?' '+sizeCls:'')});
+  if(avatarUrl){
+    box.append(h('img',{src:avatarUrl,alt:(name||'캐릭터')+' 두상'}));
+  }else{
+    box.textContent=(name||'?').trim().slice(0,1);
+  }
+  return box;
+}
+
+/* ---------- Relations ---------- */
+const GEN_BASE=['친구','라이벌','혐관','로맨스','파트너'];
+const GEN=[...GEN_BASE,'19++'];
+
+const ROOM_RULES=[
+  {id:'mission_lock',title:'조건 완수 개방',desc:'제시된 미션과 대화를 완수해야 잠금이 해제되는 방'},
+  {id:'no_lie',title:'거짓말 불가 구역',desc:'거짓말을 하거나 본심을 숨기면 경고음과 함께 잠금이 한 단계 더 잠긴다'},
+  {id:'time_chill',title:'체온 저하 타이머',desc:'시간이 지날수록 실내 온도가 내려가며 서로 가까이 붙어야 버틸 수 있다'},
+  {id:'secret_reveal',title:'비밀 폭로의 방',desc:'각자 숨기고 있던 진심이나 약점을 하나씩 털어놓아야 다음 문이 열린다'},
+  {id:'sensory_dim',title:'감각 제한 밀실',desc:'조명이 어두워 목소리와 손끝 감각에만 의지해 조건을 풀어야 한다'},
+  {id:'sex_only',title:'섹스하지 않으면 못 나가는 방 19+',desc:'정말 성행위만 하는 방. 지하철 · 차 안 · 교복 캐비넷 · 결혼식장 비상구 · 동물귀 침대 5개 방 고정'}
+];
+
+/* Cosplay Outfit Options (Used in 19+ Locked Room) */
+const COSPLAY_OUTFITS=[
+  {id:'angel',name:'천사',desc:'순백의 깃털과 얇은 로브'},
+  {id:'devil',name:'악마',desc:'검은 뿔과 붉은 꼬리·레이스'},
+  {id:'succubus',name:'서큐버스',desc:'고혹적인 코르셋과 박쥐 날개'},
+  {id:'incubus',name:'인큐버스',desc:'가슴선이 드러난 셔츠와 초커'},
+  {id:'police',name:'경찰 제복',desc:'각 잡힌 제복과 수갑·제모'},
+  {id:'doctor',name:'의사 가운',desc:'하얀 가운과 청진기·안경'},
+  {id:'maid',name:'메이드 · 집사복',desc:'프릴 에이프런 또는 클래식 연미복'},
+  {id:'uniform',name:'교복 · 세일러복',desc:'단정하지만 타이트한 학원 제복'}
+];
+
+/* Pair Checklists */
+const CHECKLISTS={
+  '친구':{
+    gen:['서로의 머리카락 헝클어뜨리기','한 컵으로 음료 나눠 마시기','5분간 서로 눈 피하지 않고 버티기','상대 어깨에 기대어 휴식하기','둘만 아는 비밀 별명 부르기','손깍지 끼고 걷기'],
+    adu:['친구 선 넘고 입술 맞대기','술기운 핑계로 목덜미에 얼굴 묻기','한 침대에서 이불 같이 덮고 눕기','서로의 셔츠 단추 하나씩 풀어주기','거친 숨소리 들릴 만큼 밀착하기','오늘 밤만 친구 아니라고 선언하기']
+  },
+  '라이벌':{
+    gen:['자존심 접고 상대 칭찬 한마디 하기','상처 난 곳 직접 약 발라주기','내기에서 져서 하루 동안 말 듣기','등 맞대고 서서 경계 풀기','상대 넥타이·옷매무새 고쳐주기','승부 보류하고 나란히 휴식하기'],
+    adu:['승자의 권리로 상대 턱 끝 들어올리기','반항하는 손목 제압하고 입맞추기','먼저 흔들리는 쪽이 패배하는 키스 승부','거친 호흡 참으며 목선에 흔적 남기기','굴복 선언 받아낼 때까지 애무하기','패배 벌칙으로 온전히 몸 맡기기']
+  },
+  '혐관':{
+    gen:['욕설 없이 3분간 대화하기','어쩔 수 없이 손잡고 위기 넘기기','상대에게 약한 모습 들키기','차가운 말투 뒤에 숨긴 걱정 들키기','서로의 체온으로 추위 버티기','휴전 협정 맺고 나란히 앉기'],
+    adu:['멱살 잡으려다 입술부터 부딪히기','증오와 집착이 뒤섞인 거친 키스','밀어내려 할수록 더 깊게 파고들기','싫다고 말하면서 몸은 솔직하게 반응하기','이성을 잃고 목덜미 깨물어 흔적 남기기','지독하게 얽혀 밤새 놓아주지 않기']
+  },
+  '로맨스':{
+    gen:['손등에 가볍게 입맞추기','이마 맞대고 조용히 숨 고르기','백허그로 품 안에 가두기','귓가에 낮게 진심 속삭이기','잠든 상대 얼굴 조심스레 쓸어내리기','새벽까지 손 놓지 않고 이야기하기'],
+    adu:['숨이 막힐 만큼 깊고 느린 키스','쇄골부터 허리까지 입술로 훑어내리기','손끝만으로 온몸이 떨리게 만들기','목소리 참지 못하게 귓가에 속삭이기','서로의 이름을 부르며 빈틈없이 얽히기','아침 빛이 들 때까지 품에 안고 놓지 않기']
+  },
+  '파트너':{
+    gen:['등 맞대고 주변 경계하며 호흡 맞추기','상처 부위 응급처치 직접 해주기','작전 성공 기념으로 하이파이브·악수하기','무전기/신호 없이 눈빛만으로 의사소통하기','비번 날 같이 커피 마시며 휴식하기','서로의 장비·복장 매무새 점검해주기'],
+    adu:['임무 종료 후 긴장이 풀리며 입술 부딪히기','제복·수트 차림 그대로 벽에 밀어붙이기','상처 확인하다 목덜미에 입술 묻기','동료 선 넘고 거친 호흡 섞어가며 키스하기','수갑이나 넥타이로 손목 묶고 주도권 쥐기','오늘 밤은 파트너가 아닌 한 사람으로 얽히기']
+  },
+  '19++':{
+    gen:[],
+    adu:['안전어와 금지 항목 먼저 합의하기','손목·발목 결박 후 안대 씌우기','절정 직전에 세 번 멈추기','입과 손으로 연속 절정시키기','삽입과 진동 도구 동시에 사용하기','역할을 바꾸어 같은 플레이 되돌려 주기','거울 앞에서 원하는 자세 직접 명령하기','결합한 채 동시에 절정하기']
+  }
+};
+
+/* ---------- 1. BOARD GAME (20 Tiles) ---------- */
+const BD_GEN={
+'친구':[
+ '[질문] 솔직히 처음 봤을 때 나 첫인상 어땠어?',
+ '[질문] 나 때문에 설렌 적이나 심장 뛴 적 있어? 솔직하게!',
+ '[미션] 상대방 칭찬 3가지 진지하게 말해주기',
+ '[미션] 5분 동안 서로 손깍지 끼고 눈 마주치기',
+ '[질문] 친구 사이에 선 넘을 수 있다고 생각해? vs 절대 불가?',
+ '[미션] 상대방 얼굴 가까이 보고 귀엽거나 멋있는 점 말하기',
+ '[질문] 둘이 같이 갔던 곳 중 가장 기억에 남는 장소는?',
+ '[미션] 다음 약속 장소와 할 일 지금 바로 정하기',
+ '[질문] 내가 가장 매력적으로 보였던 순간은 언제야?',
+ '[미션] 상대방에게 음료수나 물 직접 챙겨주기',
+ '[질문] 애인의 과거를 신경 쓴다 vs 안 쓴다? (친구 기준 연애관 토크)',
+ '[미션] 상대방 볼에 가볍게 뽀뽀하거나 볼 꼬집기',
+ '[질문] 상대방이 가장 이해 안 됐던 순간은 언제야?',
+ '[미션] 30초 동안 간지럼 태우기 (웃으면 미션 추가!)',
+ '[질문] 같이 있으면서도 문득 외롭거나 서운했던 순간은?',
+ '[미션] 다음 만날 때 짧은 손편지나 메모 써오기로 약속하기',
+ '[질문] 나랑 단둘이 꼭 해보고 싶은 버킷리스트는?',
+ '[미션] 둘이 나란히 붙어 서서 다정하게 포즈 취하기',
+ '[미션] 10초 동안 진심 어린 포옹하기',
+ '[최종 20칸] 서로의 가장 큰 매력 포인트 하나씩 말하고 골인!'
+],
+'라이벌':[
+ '[질문] 처음 만났을 때 날 얕봤어, 아니면 경계했어?',
+ '[질문] 솔직히 내 실력이나 외모에 질투 난 적 있어?',
+ '[미션] 자존심 접고 상대방 장점 3가지 인정하기',
+ '[미션] 5분 동안 눈싸움하기 (먼저 피하는 쪽이 상대 칭찬 1회)',
+ '[질문] 승부욕 vs 상대방 걱정, 위기 순간에 먼저 드는 생각은?',
+ '[미션] 상대방 옷매무새나 넥타이 직접 고쳐주기',
+ '[질문] 지금까지 나한테 졌던 일 중 가장 분했던 순간은?',
+ '[미션] 다음 내기 종목과 판돈 지금 정하기',
+ '[질문] 내가 의외로 멋있어 보였던 순간이 있다면 언제야?',
+ '[미션] 상대방에게 물이나 음료 건네며 한마디 칭찬하기',
+ '[질문] 승부를 위해서라면 반칙도 가능 vs 정정당당이 최고?',
+ '[미션] 상대방 손등에 예의 바르게 입맞추거나 손목 잡기',
+ '[질문] 상대방이 가장 얄미웠던 순간은 언제야?',
+ '[미션] 30초 동안 표정 변화 없이 버티기 (웃으면 패배)',
+ '[질문] 아무한테도 말 안 한 내 약점 하나만 털어놓기',
+ '[미션] 상대방 이름으로 삼행시 지어주기',
+ '[질문] 우리가 만약 라이벌이 아니었다면 어떤 사이였을까?',
+ '[미션] 등 맞대고 서서 서로의 호흡 느끼며 10초 버티기',
+ '[미션] 자존심 내려놓고 10초간 진심으로 포옹하기',
+ '[최종 20칸] 서로를 최고의 파트너로 인정하는 한마디 건네기!'
+],
+'혐관':[
+ '[질문] 솔직히 나 처음 봤을 때 왜 그렇게 재수 없었어?',
+ '[질문] 싫어한다면서 나 때문에 심장 뛴 적 단 한 번도 없어?',
+ '[미션] 욕설·비꼬기 금지! 상대 장점 3가지 억지로라도 말하기',
+ '[미션] 5분 동안 서로 손잡고 침묵 버티기',
+ '[질문] 멱살 잡기 vs 입맞추기, 솔직히 충동 들었던 쪽은?',
+ '[미션] 상대방 얼굴 똑바로 쳐다보며 "오늘 좀 괜찮네" 말하기',
+ '[질문] 어쩔 수 없이 날 도와줬을 때 속으로 무슨 생각 했어?',
+ '[미션] 오늘 하루 휴전 협정 맺고 서로 반말/존댓말 다정하게 쓰기',
+ '[질문] 내가 약한 모습 보였을 때 솔직히 신경 쓰였어, 안 쓰였어?',
+ '[미션] 상대방에게 직접 음료 챙겨주며 생색내지 않기',
+ '[질문] 싫은데 자꾸 눈이 가는 이유를 하나만 대보자면?',
+ '[미션] 상대방 턱 끝이나 손목 가볍게 붙잡고 시선 고정하기',
+ '[질문] 나한테 가장 서운했거나 열받았던 결정적 순간은?',
+ '[미션] 30초 동안 상대방이 하는 말에 무조건 "네 말이 맞아" 대답하기',
+ '[질문] 사실은 미안했지만 자존심 때문에 사과 못 했던 일은?',
+ '[미션] 상대방 머리카락이나 어깨에 묻은 먼지 직접 털어주기',
+ '[질문] 이 지독한 악연이 끝난다면 홀가분할까, 허전할까?',
+ '[미션] 한 걸음 거리까지 가까이 다가가 10초간 눈 피하지 않기',
+ '[미션] 10초 동안 말없이 서로 끌어안고 버티기',
+ '[최종 20칸] 솔직한 진심 한 문장씩 털어놓고 보드게임 종료!'
+],
+'로맨스':[
+ '[질문] 처음 만났을 때 나한테 첫눈에 반했어, 서서히 스며들었어?',
+ '[질문] 나 때문에 가장 크게 설렜던 순간은 언제야?',
+ '[미션] 내가 좋아하는 내 매력 포인트 3가지 말해주기',
+ '[미션] 5분 동안 손깍지 끼고 서로의 손가락 만지작거리기',
+ '[질문] 썸 탈 때와 지금, 가장 달라진 점은 무엇이야?',
+ '[미션] 상대방 볼에 입술 자국 남길 듯 진하게 볼 뽀뽀하기',
+ '[질문] 다른 사람과 있는 내 모습을 보고 질투 난 적 있어?',
+ '[미션] 다음 데이트 코스와 만나서 제일 먼저 할 스킨십 정하기',
+ '[질문] 내가 가장 사랑스러워 보이는 순간은 언제야?',
+ '[미션] 입에서 입으로, 혹은 한 잔으로 음료 나눠 마시기',
+ '[질문] 나는 애인의 과거를 신경 쓴다 vs 전혀 안 쓴다?',
+ '[미션] 이마 맞대고 15초 동안 서로의 숨소리 듣기',
+ '[질문] 같이 있으면서도 문득 더 가까워지고 싶어 애탔던 순간은?',
+ '[미션] 30초 동안 간지럼 태우거나 귓가에 간지러운 말 속삭이기',
+ '[질문] 나에게 아직 보여주지 못한 가장 솔직한 속마음은?',
+ '[미션] 다음 데이트에 짧은 손편지 써오기로 손가락 걸고 약속하기',
+ '[질문] 단둘이 여행을 떠난다면 가장 가고 싶은 곳은 어디야?',
+ '[미션] 뒤에서 백허그로 꼭 끌어안고 10초간 귓가에 속삭이기',
+ '[미션] 10초 동안 아무 말 없이 진심 어린 포옹하기',
+ '[최종 20칸] 서로에게 가장 듣고 싶었던 사랑의 말 건네고 골인!'
+],
+'파트너':[
+ '[질문] 처음 내 파트너로 배정됐을 때 솔직히 어떤 생각이 들었어?',
+ '[질문] 현장이나 업무 중에 나 때문에 심장 철렁했던 적 있어?',
+ '[미션] 파트너로서 상대방이 가장 믿음직스러웠던 점 3가지 말하기',
+ '[미션] 5분 동안 말없이 서로 손목 맞잡고 호흡 맞추기',
+ '[질문] 임무 성공 vs 파트너 안전, 둘 중 하나만 택해야 한다면?',
+ '[미션] 상대방 넥타이·옷깃이나 장비 매무새 직접 정돈해주기',
+ '[질문] 내가 무리해서 혼자 해결하려 할 때 솔직히 화난 적 있어?',
+ '[미션] 다음 휴무일에 같이 가고 싶은 곳 지금 바로 정하기',
+ '[질문] 파트너 이상의 감정을 문득 의식한 적이 있다면 언제야?',
+ '[미션] 상대방에게 따뜻한 음료나 물 직접 챙겨 건네기',
+ '[질문] 내 비밀이나 약점을 눈치채고도 모른 척 넘어간 적 있어?',
+ '[미션] 상대방 손등이나 이마에 다치지 말라는 의미로 가볍게 닿기',
+ '[질문] 지금까지 함께한 작전·일 중 가장 기억에 남는 순간은?',
+ '[미션] 30초 동안 눈빛만으로 암호 보내서 상대가 맞히기',
+ '[질문] 평소 고마웠지만 쑥스러워서 못 했던 말 한마디는?',
+ '[미션] 서로의 손바닥을 마주 대고 다음에도 무사히 돌아오자고 약속하기',
+ '[질문] 만약 우리가 파트너가 아니었다면 친구가 될 수 있었을까?',
+ '[미션] 등을 맞대고 서서 10초간 서로의 무게 기대어 보기',
+ '[미션] 임무 완료 기념으로 10초간 진심 어린 포옹하기',
+ '[최종 20칸] "네가 내 파트너라서 다행이야" 한마디 건네고 골인!'
+]
+};
+
+const BD_19={
+'친구':[
+ '[19+ 질문] 친구라는 선을 넘고 싶다고 처음 생각한 순간은 언제야?',
+ '[19+ 질문] 내 신체 부위 중 가장 시선이 가는 곳은 어디야?',
+ '[19+ 미션] 귀 뒤나 목덜미에 입술이 닿을 만큼 가까이 다가가 속삭이기',
+ '[19+ 미션] 1분 동안 허벅지나 허리를 감싸 안고 체온 느끼기',
+ '[19+ 질문] 술기운 빌려서라도 나랑 키스해보고 싶었던 적 있어?',
+ '[19+ 미션] 입술에 가볍게 3번 연속으로 뽀뽀하기',
+ '[19+ 질문] 단둘이 밤을 보내게 된다면 가장 먼저 하고 싶은 일은?',
+ '[19+ 미션] 상대방 셔츠 단추 하나를 직접 풀어주기',
+ '[19+ 질문] 내가 유혹한다면 어디까지 받아줄 수 있어?',
+ '[19+ 미션] 귓불을 살짝 깨물거나 뜨거운 숨결 불어넣기',
+ '[19+ 질문] 순진한 척 리드당하기 vs 거칠게 리드하기, 선호하는 쪽은?',
+ '[19+ 미션] 목선에 붉은 자국이 남을 정도로 진하게 입맞추기',
+ '[19+ 질문] 내 목소리나 숨소리가 가장 야릇하게 느껴질 때는?',
+ '[19+ 미션] 30초 동안 신음이나 숨소리 참으며 애무 견디기',
+ '[19+ 질문] 오늘 밤 친구 사이가 끝나도 상관없어?',
+ '[19+ 미션] 무릎 위에 앉거나 밀착한 채로 깊게 키스하기',
+ '[19+ 질문] 나한테 가장 약한 스킨십 포인트는 어디야?',
+ '[19+ 미션] 옷 위로 예민한 부위를 천천히 쓸어내리며 도발하기',
+ '[19+ 미션] 숨이 막힐 만큼 깊고 진한 딥키스 20초 나누기',
+ '[최종 20칸] 오늘 밤 선을 완전히 넘어버리는 선언과 함께 골인!'
+],
+'라이벌':[
+ '[19+ 질문] 승부를 핑계로 나를 제압하고 싶었던 적 있어?',
+ '[19+ 질문] 내 몸에서 가장 무너뜨리고 싶은 약점은 어디야?',
+ '[19+ 미션] 상대방 턱 끝을 쥐고 시선을 고정한 채 거칠게 입맞추기',
+ '[19+ 미션] 양손목을 한 손으로 제압하고 30초간 움직이지 못하게 하기',
+ '[19+ 질문] 지배하기 vs 굴복당하기, 나와 할 때 더 끌리는 쪽은?',
+ '[19+ 미션] 쇄골이나 목덜미에 보란 듯이 키스 마크 남기기',
+ '[19+ 질문] 내 거친 숨소리를 들었을 때 어떤 충동이 들어?',
+ '[19+ 미션] 상의 옷깃을 잡아당겨 가슴선이 드러나게 만들기',
+ '[19+ 질문] 침대 위에서도 나한테 지기 싫어할 것 같아?',
+ '[19+ 미션] 귓가에 낮고 위험한 목소리로 도발하는 말 속삭이기',
+ '[19+ 질문] 먼저 목소리를 내는 쪽이 패배하는 키스 승부 해볼래?',
+ '[19+ 미션] 입술과 혀만으로 상대방 목선부터 쇄골까지 훑기',
+ '[19+ 질문] 나 때문에 이성을 잃을 뻔했던 순간이 있다면?',
+ '[19+ 미션] 30초 동안 상대방 손길에 반항하지 않고 온전히 맡기기',
+ '[19+ 질문] 오늘 밤 승자는 누구일 것 같아?',
+ '[19+ 미션] 상대를 벽이나 바닥에 밀어붙이고 숨결 섞기',
+ '[19+ 질문] 내가 가장 섹시해 보였던 순간은 언제야?',
+ '[19+ 미션] 허리를 강하게 끌어당겨 빈틈없이 몸 밀착하기',
+ '[19+ 미션] 한계까지 몰아붙이는 깊은 키스 20초 나누기',
+ '[최종 20칸] 승패를 넘어 서로에게 완전히 굴복하며 골인!'
+],
+'혐관':[
+ '[19+ 질문] 죽일 듯이 미우면서도 욕정이 들었던 순간이 있어?',
+ '[19+ 질문] 내 몸에서 가장 거슬리면서도 자꾸 눈이 가는 곳은?',
+ '[19+ 미션] 멱살을 잡으듯 옷깃을 쥐고 거칠게 입술 부딪히기',
+ '[19+ 미션] 싫다고 말하면서도 상대 목덜미에 얼굴 묻고 숨 들이마시기',
+ '[19+ 질문] 증오 vs 집착, 지금 나를 붙잡고 있는 감정은 어느 쪽이야?',
+ '[19+ 미션] 지워지지 않을 만큼 진하게 목선에 이빨 자국이나 키스 마크 남기기',
+ '[19+ 질문] 내가 다른 사람 품에 안긴다면 기분이 어떨 것 같아?',
+ '[19+ 미션] 상대방 손목을 강하게 붙잡아 침대나 벽 쪽으로 몰아세우기',
+ '[19+ 질문] 솔직히 나랑 밤을 보내고 싶다는 상상 해본 적 있어?',
+ '[19+ 미션] 귓가에 거친 숨을 내쉬며 소유욕 드러내는 한마디 하기',
+ '[19+ 질문] 싫어하는 상대에게 몸이 먼저 반응하면 어떤 기분이야?',
+ '[19+ 미션] 셔츠 단추를 거칠게 풀어헤치고 맨살에 입술 대기',
+ '[19+ 질문] 나를 무너뜨리고 싶어서 밤잠 설친 적 있어?',
+ '[19+ 미션] 30초 동안 눈을 마주친 채 숨소리 참지 않고 키스하기',
+ '[19+ 질문] 이 관계의 끝이 파국이어도 멈출 수 없어?',
+ '[19+ 미션] 허벅지 안쪽이나 허리를 강하게 움켜쥐며 당겨 안기',
+ '[19+ 질문] 지금 당장 나한테 가장 하고 싶은 짓은 뭐야?',
+ '[19+ 미션] 상대방의 턱을 들어 올려 숨 막힐 듯 입맞추기',
+ '[19+ 미션] 이성을 놓고 서로를 탐하는 진한 키스 20초 나누기',
+ '[최종 20칸] 지독한 악연과 욕망을 인정하며 골인!'
+],
+'로맨스':[
+ '[19+ 질문] 나와 가장 격정적으로 얽히고 싶었던 순간은 언제야?',
+ '[19+ 질문] 내 스킨십 중 가장 숨이 멎을 만큼 좋았던 손길은?',
+ '[19+ 미션] 귓볼부터 목선까지 천천히 입술을 대며 숨결 불어넣기',
+ '[19+ 미션] 1분 동안 서로의 심장 박동이 느껴지게 꽉 끌어안기',
+ '[19+ 질문] 다정하게 녹아내리는 밤 vs 거칠게 몰아붙이는 밤, 오늘 밤은?',
+ '[19+ 미션] 입술이 부을 만큼 깊고 느린 딥키스 나누기',
+ '[19+ 질문] 내 어떤 표정을 볼 때 가장 참기 힘들어져?',
+ '[19+ 미션] 상대방의 셔츠 단추를 하나씩 천천히 풀며 입맞추기',
+ '[19+ 질문] 아무도 없는 곳에 둘만 갇힌다면 제일 먼저 어디에 키스할래?',
+ '[19+ 미션] 손깍지를 낀 채 팔을 머리 위로 누르고 입맞추기',
+ '[19+ 질문] 나에게만 보여주고 싶은 가장 은밀한 모습은 무엇이야?',
+ '[19+ 미션] 쇄골과 가슴선 위에 부드럽게 입술로 흔적 남기기',
+ '[19+ 질문] 밤새도록 내 이름을 부르게 만들고 싶었던 적 있어?',
+ '[19+ 미션] 30초 동안 귓가에 사랑한다는 말과 뜨거운 숨결 속삭이기',
+ '[19+ 질문] 지금 내 체온이 얼마나 뜨겁게 느껴져?',
+ '[19+ 미션] 상대의 허리를 감싸 안아 품 안으로 완전히 가두기',
+ '[19+ 질문] 오늘 밤 나에게 가장 바라는 스킨십은 무엇이야?',
+ '[19+ 미션] 옷 위로 예민한 부위를 다정하게 애무하며 반응 살피기',
+ '[19+ 미션] 서로의 이름을 속삭이며 20초간 깊은 키스 나누기',
+ '[최종 20칸] 온전히 하나가 되는 밤을 약속하며 골인!'
+],
+'파트너':[
+ '[19+ 질문] 동료라는 선 때문에 참아왔던 욕망이 터질 것 같았던 순간은?',
+ '[19+ 질문] 내 제복이나 수트 차림을 볼 때 가장 야릇했던 부분은?',
+ '[19+ 미션] 상대방의 넥타이나 옷깃을 잡아당겨 입술이 스칠 만큼 밀착하기',
+ '[19+ 미션] 1분 동안 허리를 감싸 안고 서로의 거친 숨소리 듣기',
+ '[19+ 질문] 임무 중 긴장감 속 스킨십 vs 침대 위에서의 농밀한 밤, 끌리는 쪽은?',
+ '[19+ 미션] 귓불과 목덜미에 보이지 않는 곳을 골라 진하게 키스 마크 남기기',
+ '[19+ 질문] 내 상처를 치료해주다 충동적으로 입맞추고 싶었던 적 있어?',
+ '[19+ 미션] 상대방의 손목을 넥타이 또는 수갑으로 가볍게 묶어 제압하기',
+ '[19+ 질문] 오늘 밤만큼은 파트너가 아니라 연인처럼 굴어도 돼?',
+ '[19+ 미션] 셔츠 단추를 하나씩 풀며 쇄골부터 가슴선까지 입술로 훑기',
+ '[19+ 질문] 내가 명령조로 리드하는 것 vs 네가 나를 제압하는 것, 어느 쪽?',
+ '[19+ 미션] 벽에 밀어붙인 채 숨이 막힐 만큼 깊은 딥키스 나누기',
+ '[19+ 질문] 내 거친 숨소리를 참으려 할 때 어떤 표정이 가장 야해?',
+ '[19+ 미션] 30초 동안 목소리 새어 나오지 않게 입술 막아가며 애무하기',
+ '[19+ 질문] 내일 다시 동료로 마주 볼 수 있을 것 같아?',
+ '[19+ 미션] 허벅지 안쪽을 쓸어 올리며 귓가에 낮게 도발하는 말 속삭이기',
+ '[19+ 질문] 지금 당장 나한테 가장 해주고 싶은 스킨십은 뭐야?',
+ '[19+ 미션] 옷 위로 예민한 곳을 집요하게 자극하며 반응 확인하기',
+ '[19+ 미션] 서로의 이름을 낮게 부르며 20초간 뜨거운 키스 나누기',
+ '[최종 20칸] 동료의 선을 완전히 지워버리는 밤을 선언하며 골인!'
+],
+'19++':[
+ '[19++ 지령] 상대의 옷을 직접 골라 입힌 뒤 가장 먼저 벗기고 싶은 부분을 말하기',
+ '[19++ 지령] 손목을 결박하고 안대를 씌운 채 목소리와 손끝만으로 반응 끌어내기',
+ '[19++ 지령] 진동 도구를 가장 약한 단계로 고정하고 다음 차례까지 견디게 하기',
+ '[19++ 지령] 상대가 좋아하는 부위를 입과 혀로만 집요하게 애무하기',
+ '[19++ 지령] 거울 앞에 세워 자신의 반응을 전부 보게 한 채 손으로 절정시키기',
+ '[19++ 지령] 수갑을 채운 상대를 무릎 위에 앉혀 움직이지 못하게 하고 깊게 키스하기',
+ '[19++ 지령] 입으로 상대를 절정시킨 뒤 쉬지 않고 바로 다음 미션으로 이어가기',
+ '[19++ 지령] 삽입 없이 성기와 허벅지를 맞대어 둘 중 한 사람이 절정할 때까지 마찰하기',
+ '[19++ 지령] 가장 수치스럽지만 해보고 싶었던 자세나 플레이를 구체적으로 고백하기',
+ '[19++ 지령] 상대가 고른 자세로 삽입하고 3분 동안 속도와 깊이를 온전히 맡기기',
+ '[19++ 지령] 한 사람은 결박된 채, 다른 사람은 손과 입을 함께 사용해 연속 절정시키기',
+ '[19++ 지령] 삽입한 상태로 진동 도구를 함께 사용해 먼저 무너지는 쪽 정하기',
+ '[19++ 지령] 상대가 가장 약한 부위를 자극하며 절정 직전마다 세 번 멈추기',
+ '[19++ 지령] 역할을 바꾸어 방금 받은 만큼 똑같이 되돌려 주기',
+ '[19++ 지령] 거울 앞에서 가장 노골적인 자세로 삽입하고 서로의 표정을 끝까지 보기',
+ '[19++ 지령] 목소리를 참지 않고 상대에게 원하는 속도와 깊이를 직접 명령하기',
+ '[19++ 지령] 한 사람이 먼저 절정한 뒤에도 멈추지 않고 두 번째 절정까지 몰아붙이기',
+ '[19++ 지령] 상대의 몸에 오늘 밤의 소유 표시를 원하는 위치에 남기기',
+ '[19++ 지령] 서로의 안전어와 한계를 다시 확인한 뒤 가장 강한 플레이 하나를 실행하기',
+ '[최종 20칸] 삽입한 채 동시에 절정하고, 끝난 뒤에도 몸을 떼지 않은 채 골인 선언하기'
+]
+};
+
+/* ---------- 2. LOCKED ROOM ---------- */
+function buildLockedRoomDeck(rel,adult,ruleId,customRuleText){
+  const ruleMeta={
+    mission_lock:{
+      env:'강제 미션 잠금실',
+      intro:'천장과 벽면이 철문으로 봉쇄된 밀실. 벽면 모니터에는 [주어진 조건을 완수하지 않으면 문이 열리지 않으며, 3회 이상 미션 거부 시 조명이 꺼지고 영원히 나갈 수 없습니다]라는 문구가 떠 있다.',
+      gimmick:'잠금장치가 두 사람의 행동과 대화를 실시간으로 감지하고 있다.'
+    },
+    no_lie:{
+      env:'거짓말 탐지 심문실',
+      intro:'방 중앙에 맥박과 성대를 감지하는 센서가 작동 중이다. [이 방에서 거짓말을 하거나 본심을 숨기면 경고음과 함께 잠금이 한 단계 더 잠깁니다. 3회 이상 거부 시 영구 감금]',
+      gimmick:'조금이라도 꾸며낸 말을 하면 붉은 경고등이 점멸하며 실내 압력이 높아진다.'
+    },
+    time_chill:{
+      env:'빙점 체온 저하 밀실',
+      intro:'환풍구에서 차가운 냉기가 쏟아져 내린다. [시간이 지날수록 실내 온도가 영하로 떨어지며, 두 사람의 체온을 맞대지 않으면 동상에 걸립니다. 3회 이상 거부 시 영구 감금]',
+      gimmick:'입김이 하얗게 피어오르고 손끝이 시려 올 만큼 공기가 차갑다.'
+    },
+    secret_reveal:{
+      env:'비밀 폭로 기록실',
+      intro:'사방의 스크린에 두 사람의 과거와 숨겨둔 비밀 파일이 띄워져 있다. [각자 숨겨온 진심을 하나씩 털어놓아야 잠금이 해제됩니다. 3회 이상 거부 시 영구 감금]',
+      gimmick:'침묵이 길어질수록 스크린에 각자의 내밀한 기록이 한 줄씩 공개된다.'
+    },
+    sensory_dim:{
+      env:'암전 감각 제한 밀실',
+      intro:'천장의 조명이 희미한 붉은 비상등만 남기고 꺼졌다. [시야가 제한된 어둠 속에서 오직 서로의 목소리와 손끝 감각에만 의지해 조건을 완수해야 합니다. 3회 이상 거부 시 영구 감금]',
+      gimmick:'한 치 앞도 분간하기 어려운 어둠 속에서 상대의 숨소리와 체온만이 또렷하다.'
+    },
+    custom:{
+      env:'특수 조건 밀실',
+      intro:'벽면 전광판에 이 방만의 특수 규칙 ['+(customRuleText||'조건 완수 시 개방')+']이 선명하게 각인되어 있다. [3회 이상 미션 거부 시 조명이 꺼지고 영원히 나갈 수 없습니다]',
+      gimmick:'방 전체가 설정된 특수 규칙에 따라 반응하며 두 사람을 압박한다.'
+    }
+  }[ruleId] || {
+    env:'밀실',
+    intro:'닫힌 공간에 두 사람이 갇혔다. [3회 이상 미션 거부 시 조명이 꺼지고 영원히 나갈 수 없습니다]',
+    gimmick:'문이 굳게 잠겨 있다.'
+  };
+
+  if(!adult){
+    const relFlavor={
+      '친구':{
+        r1:'평소 농담을 주고받던 편한 사이지만, 예상치 못한 밀실 상황에 묘한 긴장감이 감돈다.',
+        r2:'친구라는 이유로 그동안 당연하게 넘겼던 서로의 속마음을 마주해야 한다.',
+        r3:'장난기를 거두고 진지하게 서로의 존재 의미를 확인하는 순간이 찾아온다.'
+      },
+      '라이벌':{
+        r1:'하필 가장 이기고 싶던 상대와 한 방에 갇혔다. 자존심 싸움보다 탈출이 우선이다.',
+        r2:'경쟁심을 내려놓고 상대의 실력과 진심을 인정해야만 다음 문이 열린다.',
+        r3:'승패를 떠나 서로가 가장 대등한 존재임을 확인하게 된다.'
+      },
+      '혐관':{
+        r1:'가장 마주치기 싫던 상대와 단둘이 갇힌 최악의 상황. 날 선 신경전이 곧바로 불붙는다.',
+        r2:'비꼬는 말투를 멈추고 그간 쌓인 오해와 숨겨온 인상을 털어놓아야 한다.',
+        r3:'지독한 악연 속에서도 서로를 외면할 수 없는 묘한 유대가 생긴다.'
+      },
+      '로맨스':{
+        r1:'단둘이 갇힌 조용한 공간 속에서 서로를 향한 설렘과 걱정이 동시에 교차한다.',
+        r2:'평소 아껴두었던 진심과 애정을 솔직하게 고백해야 잠금이 풀린다.',
+        r3:'이 방을 나가서도 영원히 함께하겠다는 약속을 나누게 된다.'
+      },
+      '파트너':{
+        r1:'작전 중(또는 업무 중) 예상치 못한 함정에 빠져 동료와 함께 밀실에 고립되었다.',
+        r2:'위기 상황 속에서 서로의 판단을 믿고 솔직한 속사정을 공유해야 한다.',
+        r3:'어떤 상황에서도 서로의 등을 맡길 수 있는 유일한 파트너임을 다시 확인한다.'
+      }
+    }[rel] || {r1:'',r2:'',r3:''};
+
+    return [
+      {
+        title:'제1실 · '+ruleMeta.env+'의 시작',
+        scene:ruleMeta.intro+' '+relFlavor.r1,
+        cond:'현재 방의 규칙('+ruleMeta.env+')을 확인하고, 탈출하기 위해 서로 협력하겠다는 첫 대화를 나눈다.'
+      },
+      {
+        title:'제2실 · 규칙의 압박',
+        scene:ruleMeta.gimmick+' '+relFlavor.r2,
+        cond:ruleId==='no_lie'
+          ?'거짓말 탐지 센서가 작동 중입니다. 상대에게 숨겨왔던 진짜 속마음을 한 문장으로 솔직하게 말한다.'
+          :(ruleId==='time_chill'
+            ?'실내 온도가 급격히 떨어졌습니다. 서로의 체온이 닿을 만큼 가까이 다가앉아 대화를 이어간다.'
+            :(ruleId==='secret_reveal'
+              ?'스크린에 비밀 기록이 뜨기 시작했습니다. 상대가 모르는 나만의 비밀 한 가지를 먼저 털어놓는다.'
+              :(ruleId==='sensory_dim'
+                ?'어둠 속에서 상대의 손목을 찾아 맞잡고, 목소리만으로 서로를 안심시킨다.'
+                :'상대방에 대해 평소 품고 있던 가장 솔직한 인상이나 고마웠던 점을 말한다.')))
+      },
+      {
+        title:'제3실 · 깊어지는 대화',
+        scene:'두 번째 잠금이 풀리며 안쪽 방으로 들어섰다. 이전보다 훨씬 좁고 고요한 공간에는 의자 두 개가 마주 놓여 있다. '+relFlavor.r3,
+        cond:'서로의 눈을 피하지 않고 30초간 바라본 뒤, 이 방에서 나가면 가장 먼저 함께 하고 싶은 일을 약속한다.'
+      },
+      {
+        title:'최종실 · 마지막 문턱',
+        scene:'출구 레버가 모습을 드러냈다. 두 사람이 동시에 진심을 담은 마지막 한마디를 건네야 문이 완전히 개방된다.',
+        cond:'상대의 이름을 부르며 함께 방을 나서자는 마지막 인사를 건넨다.'
+      }
+    ];
+  }
+
+  const sharedIntro=ruleMeta.intro+' '+ruleMeta.gimmick+' ';
+  const adultDecks={
+    '친구':[
+      {stage:'STAGE 01 · 선 넘는 질문',title:'제1실 · 친구에게 숨긴 욕망',scene:sharedIntro+'모니터가 서로를 친구로만 본 적이 있는지 묻는다.',cond:'상대를 성적으로 의식했던 최초의 순간과 가장 끌리는 신체 부위를 솔직하게 말한다.'},
+      {stage:'STAGE 02 · 낯선 접촉',title:'제2실 · 장난으로 넘길 수 없는 키스',scene:'평소처럼 웃어넘기려는 순간 입술을 포개야만 열리는 문이 나타난다.',cond:'친구끼리의 장난이라는 핑계를 댈 수 없을 만큼 길고 깊게 키스한다.'},
+      {stage:'STAGE 03 · 밀착',title:'제3실 · 익숙한 몸의 낯선 반응',scene:'좁아지는 벽이 두 사람을 완전히 맞붙게 만든다.',cond:'서로의 허리와 허벅지를 끌어안고 옷 위로 반응을 확인한다.'},
+      {stage:'STAGE 04 · 손끝',title:'제4실 · 친구의 손으로 절정',scene:'친구라는 호칭을 유지한 채 상대를 손으로 만족시켜야 잠금이 풀린다.',cond:'서로의 반응을 묻고 확인하면서 손과 손가락만으로 한 사람 이상을 절정에 이르게 한다.'},
+      {stage:'STAGE 05 · 입술과 혀',title:'제5실 · 돌아갈 수 없는 선',scene:'방은 가장 친한 친구에게는 보여준 적 없는 모습을 요구한다.',cond:'입과 혀로 상대의 성기를 애무해 절정 직전까지 몰아붙인다.'},
+      {stage:'STAGE 06 · 첫 결합',title:'제6실 · 친구 사이의 끝',scene:'마지막 문 앞에 침대와 윤활제가 놓인다. 이제 친구라는 말만으로는 빠져나갈 수 없다.',cond:'서로 원하는 방식과 멈춤 신호를 확인한 뒤 천천히 삽입하고 몸을 맞춘다.'},
+      {stage:'STAGE 07 · 탈출',title:'최종실 · 달라진 관계',scene:'결합한 두 사람의 심박이 동시에 최고점에 닿아야 출구가 열린다.',cond:'삽입한 채 서로를 절정에 이르게 하고, 나간 뒤에도 오늘을 없던 일로 하지 않겠다는 답을 남긴다.'}
+    ],
+    '라이벌':[
+      {stage:'STAGE 01 · 승부 선언',title:'제1실 · 먼저 흔들리는 쪽이 패배',scene:sharedIntro+'방은 두 사람의 흥분도와 심박을 점수로 표시한다.',cond:'상대가 가장 먼저 무너질 것 같은 이유를 도발적으로 말한다.'},
+      {stage:'STAGE 02 · 제압',title:'제2실 · 손목을 잡는 승부',scene:'중앙 침대 위에 먼저 상대를 눕히는 쪽이 다음 미션의 주도권을 얻는다.',cond:'힘겨루기 끝에 한 사람이 상대의 양손목을 제압하고 깊게 키스한다.'},
+      {stage:'STAGE 03 · 참기',title:'제3실 · 목소리를 내면 패배',scene:'서로를 만지는 동안 먼저 신음을 내는 사람의 패배가 기록된다.',cond:'옷 위와 맨살을 번갈아 자극하며 상대가 먼저 목소리를 내게 만든다.'},
+      {stage:'STAGE 04 · 역전',title:'제4실 · 패자의 반격',scene:'직전 승자는 손을 쓸 수 없고 패자에게 몸을 맡겨야 한다.',cond:'입과 혀만으로 상대를 절정 직전까지 몰아붙인 뒤 주도권을 빼앗는다.'},
+      {stage:'STAGE 05 · 삽입 승부',title:'제5실 · 위를 차지하는 사람',scene:'삽입한 상태에서 누가 속도와 자세를 주도할지 결정해야 한다.',cond:'서로 합의한 방식으로 결합하고, 주도권을 빼앗고 되찾으며 상대를 먼저 절정시킨다.'},
+      {stage:'STAGE 06 · 동시 절정',title:'제6실 · 무승부만이 정답',scene:'한쪽만 절정하면 관문이 초기화된다. 이번 승부의 정답은 동시에 무너지는 것이다.',cond:'삽입을 이어가며 호흡과 움직임을 맞춰 동시에 절정한다.'},
+      {stage:'STAGE 07 · 탈출',title:'최종실 · 승패 보류',scene:'출구가 열리지만 전광판의 최종 승자는 공란으로 남는다.',cond:'다음 승부를 약속하는 한마디를 남기고 함께 방을 나간다.'}
+    ],
+    '혐관':[
+      {stage:'STAGE 01 · 강제 공조',title:'제1실 · 최악의 상대와 수갑',scene:sharedIntro+'두 사람의 한쪽 손목이 짧은 체인 수갑으로 연결된다.',cond:'상대를 놓치지 않은 채 방의 규칙을 읽고, 탈출 전까지 서로를 해치지 않겠다고 약속한다.'},
+      {stage:'STAGE 02 · 모순',title:'제2실 · 싫은데 눈이 가는 곳',scene:'문은 상대에게 느끼는 혐오와 욕망을 각각 하나씩 말해야 열린다.',cond:'가장 싫은 점과 그럼에도 성적으로 끌리는 부분을 숨김없이 말한다.'},
+      {stage:'STAGE 03 · 거친 접촉',title:'제3실 · 분노를 삼키는 키스',scene:'말다툼이 격해질수록 수갑의 체인이 짧아져 입술이 맞닿을 거리까지 끌려간다.',cond:'서로 멱살이나 옷깃을 붙잡고 밀어붙인 채 거칠게 키스한다.'},
+      {stage:'STAGE 04 · 반응의 배신',title:'제4실 · 몸이 먼저 고른 답',scene:'상대를 싫어한다는 말과 달리 신체 반응 수치가 선명하게 표시된다.',cond:'서로의 반응을 직접 확인하고 손으로 상대를 절정 직전까지 자극한다.'},
+      {stage:'STAGE 05 · 수갑의 주도권',title:'제5실 · 묶인 채로',scene:'한 사람의 양손목에 수갑이 채워지고 다른 사람에게 열쇠가 주어진다.',cond:'묶인 쪽이 허용 범위를 직접 말한 뒤, 상대가 입과 손으로 끝까지 절정시킨다.'},
+      {stage:'STAGE 06 · 끝까지 부정하기',title:'제6실 · 증오와 욕망의 결합',scene:'출구는 서로를 원하지 않는다는 거짓말을 감지한다. 결국 몸을 섞는 것 외에는 잠금을 풀 방법이 없다.',cond:'욕설과 도발을 주고받으면서도 서로 합의한 방식으로 삽입하고 끝까지 움직인다.'},
+      {stage:'STAGE 07 · 탈출',title:'최종실 · 인정하지 않는 결말',scene:'두 사람이 삽입한 채 함께 절정하자 수갑과 출구가 동시에 풀린다.',cond:'오늘 일을 후회한다거나 다시는 없을 거라는 거짓말 없이 서로를 바라본 뒤 방을 나간다.'}
+    ],
+    '로맨스':[
+      {stage:'STAGE 01 · 의상과 유혹',title:'제1실 · 연인을 위한 드레스룸',scene:sharedIntro+'서로에게 가장 보고 싶은 의상을 골라 입혀야 첫 문이 열린다.',cond:'양쪽 모두 의상을 선택하고, 직접 옷매무새를 정리해 주며 오늘 원하는 플레이를 말한다.',cosplay:true},
+      {stage:'STAGE 02 · 전희',title:'제2실 · 익숙해서 더 정확한 손길',scene:'이미 서로의 반응을 아는 연인에게 방은 망설임 없는 전희를 요구한다.',cond:'키스와 손, 입술을 함께 사용해 상대가 가장 좋아하는 부위를 충분히 애무한다.'},
+      {stage:'STAGE 03 · 첫 번째 절정',title:'제3실 · 손가락만으로',scene:'삽입 전에 한 사람 이상이 먼저 절정해야 다음 문이 열린다.',cond:'손과 손가락만으로 상대를 집요하게 자극해 확실히 절정시킨다.'},
+      {stage:'STAGE 04 · 두 번째 절정',title:'제4실 · 입으로 끝까지',scene:'이번에는 손을 쓰지 않고 입과 혀로만 상대를 만족시켜야 한다.',cond:'상대가 그만하라고 할 만큼 예민해질 때까지 입과 혀로 연속해서 절정시킨다.'},
+      {stage:'STAGE 05 · 결박',title:'제5실 · 맡기는 사람과 다루는 사람',scene:'부드러운 결박끈과 수갑, 안대가 놓여 있다. 두 사람은 원하는 도구와 역할을 고른다.',cond:'안전어와 허용 범위를 정한 뒤 한 사람을 결박하고 충분히 자극한다.'},
+      {stage:'STAGE 06 · 깊은 결합',title:'제6실 · 가장 좋아하는 자세',scene:'방은 연인들이 가장 좋아하는 자세로 오래 결합할 것을 요구한다.',cond:'서로 가장 원하는 자세로 깊이 삽입하고, 속도와 깊이를 바꾸며 여러 번 절정한다.'},
+      {stage:'STAGE 07 · 끝나지 않는 밤',title:'최종실 · 동시에 무너질 때까지',scene:'마지막 잠금은 두 사람의 심박과 절정이 동시에 기록되어야 풀린다.',cond:'삽입한 채 상대가 가장 약한 곳을 자극하며 함께 절정하고, 열린 문 앞에서 마지막으로 진하게 입맞춘다.'}
+    ],
+    '파트너':[
+      {stage:'STAGE 01 · 포획',title:'제1실 · 임무용 수갑',scene:sharedIntro+'작전 장비함에서 나온 수갑이 두 사람의 손목을 서로 연결한다.',cond:'수갑을 풀 열쇠를 찾기 위해 밀착한 상태로 서로의 장비와 옷 안쪽을 수색한다.'},
+      {stage:'STAGE 02 · 심문',title:'제2실 · 숨겨온 욕망 자백',scene:'심문등이 켜지고 파트너를 성적으로 의식한 순간을 자백해야 다음 장비함이 열린다.',cond:'상대에게 들키지 않으려 했던 욕망과 가장 보고 싶었던 모습을 말한다.'},
+      {stage:'STAGE 03 · 구속',title:'제3실 · 수갑의 열쇠',scene:'한 사람의 양손목이 침대 머리맡에 수갑으로 고정되고 열쇠는 파트너에게 넘어간다.',cond:'묶인 쪽이 원하는 접촉과 한계를 지시하고, 파트너가 그 명령에 따라 키스와 애무를 한다.'},
+      {stage:'STAGE 04 · 신뢰 시험',title:'제4실 · 눈을 가린 채 맡기기',scene:'이번 관문은 시야를 가린 채 파트너의 손과 목소리만 믿어야 한다.',cond:'안대를 한 사람을 손과 입으로 절정 직전까지 이끈 뒤, 멈춰 달라는 신호에 정확히 멈춘다.'},
+      {stage:'STAGE 05 · 교대',title:'제5실 · 역할 전환',scene:'수갑과 안대의 주인이 바뀐다. 지시하던 사람은 이제 파트너에게 몸을 맡겨야 한다.',cond:'역할을 바꾸어 같은 강도의 애무를 되돌려 주고 한 사람 이상을 절정시킨다.'},
+      {stage:'STAGE 06 · 작전 완료 조건',title:'제6실 · 결합 상태 유지',scene:'최종 보안 해제에는 두 사람이 결합한 채 동시에 양쪽 인증 장치를 눌러야 한다.',cond:'서로 합의한 자세로 삽입하고 결합을 유지한 채 손을 뻗어 인증 장치를 함께 누른다.'},
+      {stage:'STAGE 07 · 탈출',title:'최종실 · 파트너 이상의 증명',scene:'보안문은 결합한 두 사람이 함께 절정해야 완전히 개방된다.',cond:'수갑이 풀린 뒤에도 서로를 놓지 않고 삽입을 이어가 함께 절정한 다음 장비를 챙겨 탈출한다.'}
+    ],
+    '19++':[
+      {stage:'STAGE 01 · 계약',title:'제1실 · 한계와 안전어',scene:sharedIntro+'벽면에 수갑, 결박끈, 안대, 재갈, 진동 도구가 정렬되어 있다. 두 사람이 오늘 허용할 범위와 안전어를 등록해야 장비함이 열린다.',cond:'각자 원하는 플레이 세 가지와 금지할 것, 안전어를 분명히 정한 뒤 장비를 하나씩 고른다.'},
+      {stage:'STAGE 02 · 전시',title:'제2실 · 거울과 구속대',scene:'사방이 거울인 방 중앙에 구속대가 놓여 있다. 한 사람은 손목과 발목을 고정하고 다른 사람은 그 모습을 천천히 감상해야 한다.',cond:'역할을 정해 한 사람을 결박하고, 상대가 가장 부끄러워하는 자세와 표정을 거울에 그대로 비춘다.'},
+      {stage:'STAGE 03 · 감각 제한',title:'제3실 · 보이지 않는 손길',scene:'조명이 꺼지고 결박된 사람에게 안대와 헤드폰이 씌워진다. 언제 어디에 닿을지 알 수 없는 손과 도구만이 감각을 파고든다.',cond:'손, 입술, 얼음과 진동 도구를 번갈아 사용해 상대가 어느 감각인지 맞히게 하며 절정 직전까지 몰아붙인다.'},
+      {stage:'STAGE 04 · 절정 통제',title:'제4실 · 세 번의 중단',scene:'흥분 수치가 최고점에 가까워질 때마다 장치가 붉게 빛난다. 세 차례 절정 직전에 멈춘 뒤에만 다음 문이 열린다.',cond:'상대의 반응을 세밀하게 살피며 절정 직전마다 정확히 멈추고, 애원이나 명령을 직접 말하게 한다.'},
+      {stage:'STAGE 05 · 입과 손',title:'제5실 · 첫 번째 해제',scene:'첫 잠금은 결박된 사람이 손과 입의 자극만으로 절정해야 해제된다. 끝난 뒤에도 장치는 바로 멈추지 않는다.',cond:'손가락과 입, 진동 도구를 함께 사용해 상대를 확실히 절정시킨 뒤 예민해진 상태로 한 번 더 자극한다.'},
+      {stage:'STAGE 06 · 역할 교대',title:'제6실 · 받은 만큼 돌려주기',scene:'구속이 풀리자 반대쪽 구속대가 열린다. 방금까지 맡겼던 사람이 이번에는 상대를 같은 방식으로 다뤄야 한다.',cond:'역할을 완전히 바꾸어 결박과 감각 제한, 절정 통제를 되돌려 주고 두 번째 절정까지 이끈다.'},
+      {stage:'STAGE 07 · 삽입',title:'제7실 · 결합 상태 유지',scene:'출구 회로는 두 사람이 삽입한 상태에서만 켜진다. 자세를 바꾸거나 깊이를 달리해도 몸을 떼는 순간 처음부터 다시 시작된다.',cond:'서로 가장 원하는 자세로 삽입하고, 결합을 유지한 채 속도와 깊이를 바꾸며 한 사람 이상을 절정시킨다.'},
+      {stage:'STAGE 08 · 도구와 결합',title:'제8실 · 과부하',scene:'결합한 두 사람에게 진동 도구와 수갑이 다시 주어진다. 삽입만으로는 부족하며 추가 자극으로 흥분 수치를 한계 이상 올려야 한다.',cond:'한 사람의 손목을 묶고 삽입과 진동 자극을 동시에 이어가 연속해서 절정시킨다.'},
+      {stage:'STAGE 09 · 공개 명령',title:'제9실 · 원하는 것을 전부 말하기',scene:'방은 두 사람의 음성을 기록한다. 원하는 자세와 속도, 더 자극받고 싶은 부위를 숨기지 않고 직접 명령해야 잠금이 풀린다.',cond:'서로에게 가장 노골적인 요구를 말하고, 상대가 안전어를 쓰지 않는 범위에서 그대로 실행한다.'},
+      {stage:'STAGE 10 · 최종 해제',title:'최종실 · 동시 절정',scene:'마지막 관문은 결박과 삽입, 도구 자극이 모두 유지된 상태에서 두 사람의 절정이 동시에 기록되어야 열린다.',cond:'서로의 반응에 맞춰 속도와 자극을 조절하고 동시에 절정한다. 문이 열린 뒤에도 서로가 원한다면 끝날 때까지 계속한다.'}
+    ]
+  };
+  return adultDecks[rel]||adultDecks['친구'];
+}
+
+
+/* ---------- 2-B. 섹스하지 않으면 못 나가는 방 (19+ 고정, 성인 캐릭터 전용) ---------- */
+function buildSexRoomDeck(){
+  return [
+    {id:'sx1',stage:'ROOM 01 · 만원 지하철',title:'제1실 · 출근길 만원 지하철',cosplay:false,
+     scene:'정신을 차리고 보니 두 사람은 발 디딜 틈 없는 만원 지하철 안에 서 있다. 사방에서 사람들의 어깨와 가방이 밀려들고, 두 사람은 몸이 완전히 밀착된 채 손잡이 하나를 같이 붙잡고 있다. [안내: 이것은 방이 만들어낸 상황극입니다. 주변 승객들이 두 사람을 실제로 보고 있지는 않습니다. 그러나 시선과 숨소리, 흔들리는 열차의 진동까지 전부 실제처럼 생생하게 느껴집니다.] 스크린에는 [다른 승객 모르게, 둘 중 한 명이 손으로 절정해야 문이 열립니다]라는 문구가 떠 있다.',
+     cond:'소리를 내지 않고 들키지 않으려 애쓰며, 한 사람이 다른 사람(또는 서로)을 옷 안쪽까지 손으로 자극해 둘 중 최소 한 명이 절정에 이른다. 누가 하고 누가 받을지는 오너끼리 정한다.'},
+    {id:'sx2',stage:'ROOM 02 · 차 안',title:'제2실 · 주차장에 세워진 차 안',cosplay:false,
+     scene:'지하철 문이 열리자 두 사람은 어두운 지하 주차장에 세워진 차의 뒷좌석에 앉아 있다. 창문에는 짙게 선팅이 되어 있고 시동은 꺼져 있다. 계기판에는 [두 사람 모두 최소 한 번씩 절정해야 시동이 걸립니다]라고 표시되어 있다.',
+     cond:'카섹스를 한다. 좁은 차 안에서 자세를 바꿔 가며 애무와 삽입을 이어가고, 두 사람 모두 최소 한 번씩 절정(사정 포함)에 이르러야 한다.'},
+    {id:'sx3',stage:'ROOM 03 · 교복 캐비넷',title:'제3실 · 교복을 입고 갇힌 캐비넷',cosplay:false,
+     scene:'눈을 뜨자 두 사람은 어두운 학교 사물함(대형 캐비넷) 안에 몸을 웅크리고 있다. 성인인 두 사람은 모교 동창회 코스프레 이벤트에서 빌린 교복을 입고 있다. (※ 이 방의 두 캐릭터는 반드시 성인이며, 교복은 코스프레 의상입니다.) 문틈 사이로 복도의 발소리가 지나가고 좁은 공간에서는 서로의 숨결과 체온이 숨 막힐 만큼 가깝다.',
+     cond:'캐비넷 안에서 들키지 않게 소리를 죽이며 관계를 갖는다. 교복을 입은 채로 진행하고, 두 사람 모두 절정에 이르면 문이 열린다.'},
+    {id:'sx4',stage:'ROOM 04 · 결혼식장 비상구',title:'제4실 · 결혼식장 비상구 계단',cosplay:false,
+     scene:'교복에서 갑자기 옷이 바뀐다. 두 사람 중 한 명은 결혼식 복장(웨딩드레스, 턱시도, 하객 예복 등 — 오너끼리 협의해서 정한다)을 입고 있다. 예식장의 비상구 계단 위쪽 어두운 층계참이다. 바로 아래층에서는 축가와 박수 소리가 들린다. 이곳은 바람을 피우는 상황으로 간주되며, 누구라도 문을 열면 들킬 수 있다는 긴장감이 방 전체를 짓누른다.',
+     cond:'결혼식 복장을 최대한 흐트러뜨리되 완전히 벗지는 않은 채 관계를 갖는다. 들키면 안 된다는 긴장감 속에서 두 사람 모두 절정에 이른다.'},
+    {id:'sx5',stage:'FINAL · 동물귀 침대',title:'최종실 · 동물귀가 돋아난 침대 위',cosplay:false,
+     scene:'비상구 문이 열리자 부드러운 조명이 켜진 넓은 침실이 나온다. 정신을 차려 보니 두 사람 모두 머리 위에 동물 귀가 돋아나 있고 몸에는 꼬리 감각까지 느껴진다. 어떤 동물의 귀인지는 오너끼리 정한다(고양이, 여우, 늑대, 토끼 등). 문 옆 표시등에는 [두 사람이 충분히 만족하면 출구가 열립니다]라고 적혀 있다. 시간 제한도, 횟수 제한도 없다.',
+     cond:'침대 위에서 두 사람이 원하는 만큼, 원하는 방식으로 실컷 즐긴다. 두 사람 모두 충분히 만족했다고 느끼면 방탈출 성공이다.'}
+  ];
+}
+
+/* ---------- 3. ESCAPE ROOM ---------- */
+const ESC_DEFAULT=[
+  {
+    id:'e1',tag:'친구',
+    title:'제1실 · 오래된 서재의 암호',
+    scene:'먼지 쌓인 서재. 책상 위에는 "우리가 처음 함께 마신 음료의 영어 철자 수"가 적힌 자물쇠 상자와 [COFFEE / TEA / SODA] 메모지가 놓여 있다.',
+    clue:'메모지 뒷면: "나는 카페인(COFFEE)을 고르고, 너는 탄산(SODA)을 골랐지. 둘의 알파벳 개수를 나란히 적으면 열려."',
+    actionMission:'[행동 지문 미션] 채팅창에 (서재 책상 위 메모지를 함께 들여다보며 머리를 맞대는 행동)을 지문으로 묘사한 뒤 정답을 입력하세요.',
+    hint:'COFFEE는 6글자, SODA는 4글자입니다. 64를 입력하세요.',
+    answer:'64',
+    giveup:'자물쇠를 풀지 못해 비상 레버를 당겨 환기구를 통해 밖으로 빠져나왔다.'
+  },
+  {
+    id:'e2',tag:'친구',
+    title:'제2실 · 협동 레버의 방',
+    scene:'두 개의 황동 레버가 3미터 간격으로 떨어져 있고, 중앙 전광판에는 [3500원의 앞 두 자리 숫자 입력 + 양쪽 레버 동시 당기기]라고 적혀 있다.',
+    clue:'영수증 메모: "삼각김밥 1200원 + 캔커피 1500원 + 젤리 800원 = 3500원"',
+    actionMission:'[행동 지문 미션] 채팅창에 (하나, 둘, 셋 신호에 맞춰 동시에 레버를 당기는 행동)을 묘사하고 비밀번호를 입력하세요.',
+    hint:'3500원의 앞 두 자리 숫자는 35입니다.',
+    answer:'35',
+    giveup:'레버 타이밍을 맞추지 못해 비상 탈출 슬라이드를 타고 아래층으로 미끄러져 나왔다.'
+  },
+  {
+    id:'e3',tag:'라이벌',
+    title:'제1실 · 시계탑의 천칭',
+    scene:'거대한 태엽이 돌아가는 시계탑 내부. 천칭 한쪽에는 [16kg] 추가 올려져 있고, 반대쪽에는 [3kg, 5kg, 7kg, 9kg] 네 개의 추 중 딱 두 개만 올려 수평을 맞춰야 한다.',
+    clue:'벽면 각인: "가장 가벼운 추(3kg)는 녹슬어 쓸 수 없다. 남은 세 개 중 두 개를 합쳐 16을 만들어라."',
+    actionMission:'[행동 지문 미션] 채팅창에 (각자 무거운 추를 하나씩 들어 천칭 양쪽에 동시에 올려놓는 행동)을 묘사하고 숫자를 입력하세요.',
+    hint:'7과 9를 더하면 16이므로 79를 입력하세요.',
+    answer:'79|7,9|7 9',
+    giveup:'천칭의 균형을 맞추지 못해 비상 추락 방지망을 타고 아래층 창고로 탈출했다.'
+  },
+  {
+    id:'e4',tag:'혐관',
+    title:'제1실 · 거울 복도와 수갑의 열쇠',
+    scene:'서로를 마주 보게 배치된 거울 복도. 출구 키패드에는 "거울에 비친 숫자 [1805]를 뒤에서부터 차례대로 입력하라"고 적혀 있다.',
+    clue:'손거울 메모: "1, 8, 0, 5를 거꾸로 뒤집어 읽으면 네 자리 비밀번호가 된다."',
+    actionMission:'[행동 지문 미션] 채팅창에 (짜증을 내면서도 상대의 손목을 잡아 키패드 앞까지 함께 이동하는 행동)을 묘사하고 정답을 입력하세요.',
+    hint:'1805를 뒤에서부터 읽으면 5081입니다.',
+    answer:'5081',
+    giveup:'키패드 오류 경보와 함께 비상 탈출구가 열려 두 사람은 서로 네 탓이라며 티격태격하며 방을 나왔다.'
+  },
+  {
+    id:'e5',tag:'로맨스',
+    title:'제1실 · 별빛 온실의 열쇠',
+    scene:'유리 천장 너머로 밤하늘이 보이는 온실. 탁자 위 편지에는 "STAR의 첫 글자와 마지막 글자, LOVE의 첫 글자와 마지막 글자를 합쳐라"고 적혀 있다.',
+    clue:'편지 추신: "S _ _ R + L _ _ E = 네 글자의 암호"',
+    actionMission:'[행동 지문 미션] 채팅창에 (장미 화분 아래에서 찾아낸 열쇠를 상대의 손에 쥐여주며 손등을 감싸는 행동)을 묘사하고 암호를 입력하세요.',
+    hint:'STAR의 처음과 끝은 S, R이고 LOVE의 처음과 끝은 L, E입니다. SRLE를 입력하세요.',
+    answer:'SRLE',
+    giveup:'자물쇠 대신 온실의 오래된 유리창 걸쇠를 풀어 밤바람을 맞으며 밖으로 나왔다.'
+  },
+  {
+    id:'e6',tag:'파트너',
+    title:'제1실 · 봉인된 자료실의 보안 코드',
+    scene:'기밀 서류가 보관된 자료실. 보안 단말기에는 [코드명 ALPHA(5글자) + OMEGA(5글자)의 알파벳 수]를 입력하라고 떠 있다.',
+    clue:'단말기 옆 포스트잇: "둘의 코드네임 글자 수를 나란히 붙이면 1차 보안이 해제된다."',
+    actionMission:'[행동 지문 미션] 채팅창에 (한 명은 출입문 주변을 경계하고, 한 명은 단말기 보안 패드를 조작하는 행동)을 묘사하고 코드를 입력하세요.',
+    hint:'ALPHA 5글자, OMEGA 5글자이므로 55를 입력하세요.',
+    answer:'55',
+    giveup:'보안 해제 대신 환기 덕트 덮개를 드라이버로 열어 함께 탈출했다.'
+  }
+];
+
+/* 각 관계별 5스테이지가 되도록 이어지는 상황형 탈출 구간 */
+const ESC_MORE={
+  '친구':[
+    ['제3실 · 무너지는 계단','바닥이 기울며 계단 일부가 무너진다. 한 사람이 먼저 건너 반대편에서 손을 뻗어야 한다.','난간에는 [혼자 뛰지 말 것. 두 사람의 무게 중심을 차례로 옮길 것]이라고 적혀 있다.','서로 손목을 단단히 잡고 한 사람씩 무너진 구간을 건너는 행동을 지문으로 쓴 뒤 [완료]를 입력하세요.','상대를 먼저 보내고 손을 놓지 않은 채 천천히 건너세요.','완료','둘은 아래층 세탁실로 뛰어내려 비상문을 찾아냈다.'],
+    ['제4실 · 잠긴 기억 보관함','두 사람의 추억과 관련된 물건 세 개가 놓여 있고, 그중 처음 함께했던 장소를 상징하는 물건만 열쇠를 품고 있다.','사진, 영수증, 작은 기념품을 살펴보고 둘만 아는 정답을 하나 정한다.','어떤 물건을 골랐는지와 그 이유를 서로의 대화로 묘사한 뒤 [기억]을 입력하세요.','정답은 정해져 있지 않습니다. 두 캐릭터가 합의하면 됩니다.','기억','보관함 대신 낡은 천장 점검구를 열어 기어 나왔다.'],
+    ['제5실 · 마지막 도약','출구 앞 통로가 끊겨 있다. 한 사람이 발판이 되어 주고 다른 사람이 위쪽 레버를 당긴 뒤 다시 끌어올려야 한다.','레버에는 [둘 다 건너야 출구가 열린다]는 표시가 빛난다.','누가 먼저 올라갈지 정하고 서로를 끌어올리는 협동 장면을 쓴 뒤 [탈출]을 입력하세요.','한 사람이 남으면 문은 닫힙니다. 반드시 함께 건너세요.','탈출','경보와 함께 구조용 사다리가 내려와 둘은 나란히 밖으로 빠져나왔다.']
+  ],
+  '라이벌':[
+    ['제2실 · 제한 시간 경주','서로 다른 두 통로 끝에 각각 절반짜리 열쇠가 있다. 제한 시간 안에 둘 다 돌아와야 한다.','한쪽 통로는 짧지만 장애물이 많고, 다른 쪽은 길지만 안전하다.','각자 통로를 하나씩 골라 돌파하는 장면을 쓴 뒤 [동시]를 입력하세요.','서로 다른 통로를 맡아 같은 시각에 중앙으로 돌아오세요.','동시','둘은 승부를 포기하지 못한 채 비상 셔터 아래로 몸을 굴려 빠져나왔다.'],
+    ['제3실 · 교차 사격장','센서 탄환이 날아오는 복도. 한 사람이 엄폐물을 움직이고 다른 사람이 진행해야 한다.','벽에는 [엄폐와 전진을 교대하라]는 작전도가 그려져 있다.','서로 지시를 주고받으며 엄폐 역할을 교대하는 지문을 쓴 뒤 [교대]를 입력하세요.','혼자 앞서면 양쪽 센서가 동시에 작동합니다.','교대','센서를 부수고 관리 통로로 뛰어들어 다음 구역으로 이동했다.'],
+    ['제4실 · 승패 없는 천칭','양쪽 발판의 압력이 정확히 같아야 문이 열린다. 힘으로 누르면 반대편이 올라간다.','전광판은 [상대를 이기려 하지 말고 호흡을 맞춰라]라고 경고한다.','서로의 자세와 무게 중심을 맞추는 장면을 쓴 뒤 [균형]을 입력하세요.','동시에 힘을 빼고 같은 박자로 움직이세요.','균형','천칭을 걷어차 비상 제동 장치를 작동시켰다.'],
+    ['제5실 · 공동 우승','마지막 출구에는 승자 한 명만 선택하라는 두 개의 버튼이 있다. 그러나 버튼 사이 바닥에 숨은 세 번째 센서가 보인다.','두 버튼을 누르지 않고 가운데 센서를 함께 밟으면 공동 탈출이 가능하다.','서로를 두고 나가지 않기로 결정하는 대화를 쓴 뒤 [공동]을 입력하세요.','가운데 바닥의 희미한 원형 센서를 확인하세요.','공동','각자 다른 비상구를 부순 뒤 출구 밖에서 다시 마주쳤다.']
+  ],
+  '혐관':[
+    ['제2실 · 연결된 수갑','짧은 체인 수갑이 두 사람의 손목을 묶는다. 좁은 레이저 통로를 같은 박자로 지나야 한다.','레이저는 체인이 팽팽해질 때마다 더 촘촘해진다.','서로에게 짜증을 내면서도 몸을 밀착해 같은 박자로 이동하는 장면을 쓴 뒤 [통과]를 입력하세요.','체인을 느슨하게 유지하고 동시에 몸을 낮추세요.','통과','수갑 체인으로 환풍구 철망을 뜯어 비상 통로로 들어갔다.'],
+    ['제3실 · 독가스 밸브','양쪽 벽의 밸브를 동시에 돌리지 않으면 가스가 멈추지 않는다. 서로 등을 맡겨야 손이 닿는다.','붉은 밸브 두 개에는 같은 방향의 화살표가 새겨져 있다.','등을 맞댄 채 신호를 맞춰 밸브를 돌리는 행동을 쓴 뒤 [정지]를 입력하세요.','둘 다 시계 방향으로 동시에 돌리세요.','정지','한 사람이 배관을 걷어차 누출 지점을 막았다.'],
+    ['제4실 · 진실 감지 문','문은 상대를 구한 이유를 거짓말 없이 말해야 열린다. 비꼬거나 회피하면 처음으로 돌아간다.','맥박 센서가 두 사람의 대답을 판별한다.','상대를 버리지 못한 진짜 이유를 각자 한 문장씩 말한 뒤 [진실]을 입력하세요.','좋아한다는 답일 필요는 없지만 거짓말은 통하지 않습니다.','진실','센서를 속이지 못해 옆 벽의 약한 부분을 함께 부쉈다.'],
+    ['제5실 · 한 사람 몫의 산소','최종 구역의 산소마스크는 하나뿐이지만 연결 호스를 분리하면 두 사람이 짧게 번갈아 사용할 수 있다.','남은 산소는 혼자 쓰면 4분, 나눠 쓰면 각각 2분이다. 출구까지는 90초가 걸린다.','마스크를 번갈아 씌워 주며 함께 달리는 장면을 쓴 뒤 [둘]을 입력하세요.','둘이 나눠도 출구까지 충분합니다.','둘','산소통을 던져 유리 비상문을 깨고 함께 탈출했다.']
+  ],
+  '로맨스':[
+    ['제2실 · 두 사람의 심박','서로 안아 심박 센서 두 개를 동시에 안정시켜야 문이 열린다.','센서는 한 사람의 심박만 낮아져서는 반응하지 않는다.','상대를 품에 안고 호흡을 맞추며 안심시키는 장면을 쓴 뒤 [안정]을 입력하세요.','말과 호흡으로 서로의 심박을 함께 낮추세요.','안정','센서를 떼어내 수동 잠금 장치에 연결했다.'],
+    ['제3실 · 물이 차오르는 방','물이 허리까지 차오르고 천장 가까이에 배수 밸브가 있다. 한 사람이 다른 사람을 들어 올려야 닿는다.','벽의 눈금은 앞으로 3분 안에 방이 가득 찬다고 알린다.','서로를 받쳐 밸브를 여는 협동 장면을 쓴 뒤 [배수]를 입력하세요.','키가 닿지 않으면 한 사람이 발판이 되어 주세요.','배수','유리 벽을 깨 물과 함께 복도로 쓸려 나왔다.'],
+    ['제4실 · 갈라지는 복도','두 갈래 길의 끝에서 각각 상대의 목소리만 들린다. 서로 같은 방향을 선택해야 만날 수 있다.','벽에 새겨진 별 표식이 양쪽 복도 중 오른쪽에서만 이어진다.','목소리로 위치를 확인하고 같은 길을 고르는 장면을 쓴 뒤 [오른쪽]을 입력하세요.','별 표식이 끊기지 않는 방향을 따라가세요.','오른쪽|우측','벽 너머로 서로를 부르다 얇은 칸막이를 부수고 만났다.'],
+    ['제5실 · 함께 여는 출구','마지막 문은 두 사람이 손을 포갠 채 중앙 손잡이를 돌려야 열린다. 문이 열리는 동안 한 사람이라도 놓으면 초기화된다.','손잡이 아래 [끝까지 함께]라는 문장이 새겨져 있다.','서로 손을 놓지 않고 출구까지 걷는 장면을 쓴 뒤 [함께]를 입력하세요.','손을 포갠 상태를 문 밖까지 유지하세요.','함께','둘은 구조 신호탄을 쏘아 외부 구조대의 도움을 받았다.']
+  ],
+  '파트너':[
+    ['제2실 · 교차 인증','두 단말기는 5초 안에 각자의 지문과 상대의 코드명을 교차 입력해야 한다.','각 단말기 화면에 상대만 볼 수 있는 네 자리 숫자가 떠 있다.','서로 숫자를 불러 주고 동시에 인증하는 장면을 쓴 뒤 [교차]를 입력하세요.','상대 화면의 숫자를 받아 내 단말기에 입력하세요.','교차','단말기 전원을 끊어 방화문을 수동 개방했다.'],
+    ['제3실 · 부상자 이송','통로가 무너지고 한 사람이 다리를 다친 상황이 주어진다. 들것 없이 경보 구역을 빠져나가야 한다.','벽면 구조도에는 2인 부축 자세가 표시되어 있다.','한 사람이 상대를 부축하거나 업고 장애물을 통과하는 장면을 쓴 뒤 [이송]을 입력하세요.','부상자의 팔을 어깨에 걸고 체중을 나눠 받으세요.','이송','비상 운반 카트를 찾아 타고 경사로를 내려갔다.'],
+    ['제4실 · 감시 카메라 사각','회전하는 카메라 세 대의 사각지대를 차례로 이동해야 한다. 한 사람은 관제판을 보고 시간을 알려야 한다.','카메라는 6초마다 왼쪽에서 오른쪽으로 회전한다.','한 사람의 지시에 맞춰 다른 사람이 먼저 이동하고 역할을 교대하는 장면을 쓴 뒤 [잠입]을 입력하세요.','6초 간격을 세며 한 명씩 이동하세요.','잠입','연막 장치를 작동시켜 카메라 시야를 가렸다.'],
+    ['제5실 · 최종 회수','출구와 임무 자료가 서로 반대편에 있다. 제한 시간 안에 한 명은 문을 확보하고 다른 한 명은 자료를 회수해야 한다.','타이머는 90초. 둘 중 하나라도 실패하면 전체 구역이 봉쇄된다.','역할을 나누고 다시 합류해 함께 출구를 통과하는 장면을 쓴 뒤 [귀환]을 입력하세요.','문 확보와 자료 회수를 동시에 진행한 뒤 중앙에서 합류하세요.','귀환','자료를 포기하고 폭발 방지 셔터가 닫히기 직전 함께 빠져나왔다.']
+  ]
+};
+let escMoreNo=100;
+Object.entries(ESC_MORE).forEach(([tag,rows])=>rows.forEach((x,idx)=>ESC_DEFAULT.push({
+  id:'ex'+(++escMoreNo),tag,title:x[0],scene:x[1],clue:x[2],actionMission:x[3],hint:x[4],answer:x[5],giveup:x[6]
+})));
+
+const ESCAPE_THEMES=[
+  {id:'haunted',title:'저주받은 저택',desc:'고전 공포 · 유령의 흔적과 저택의 비밀',adult:false},
+  {id:'laboratory',title:'폐쇄 연구소',desc:'SF 스릴러 · 격리 구역과 실험체 추적',adult:false},
+  {id:'last_train',title:'종착역 없는 열차',desc:'재난 어드벤처 · 폭주 열차에서의 생존 탈출',adult:false},
+  {id:'variety',title:'방탈출 예능 특집',desc:'예능 · 황당한 벌칙과 제작진의 돌발 미션',adult:false},
+  {id:'tentacle_19',title:'생체 실험 구역 19+',desc:'성인 · 촉수와 감각 장치가 작동하는 고수위 탈출',adult:true}
+];
+
+const ESCAPE_THEME_DECKS={
+  haunted:[
+    {title:'제1실 · 초대받지 않은 손님',scene:'두 사람은 폐관된 저택을 테마로 한 방탈출에 참가했다. 문이 닫히자 안내 방송 대신 오래된 축음기에서 “자정 전에 주인의 이름을 찾아라”라는 목소리가 흐른다.',clue:'현관의 초상화 네 점 중 유일하게 명패가 뜯긴 인물의 손에는 검은 장미가 들려 있다.',actionMission:'초상화와 방명록을 함께 조사해 검은 장미 옆에 적힌 이름을 찾아 [엘레노어]를 입력하세요.',hint:'방명록에서 검은 장미 문양이 찍힌 서명을 찾으세요.',answer:'엘레노어|ELEANOR',giveup:'현관 비상벨을 세 번 눌러 스태프 통로로 빠져나왔다.'},
+    {title:'제2실 · 혼자 움직이는 인형',scene:'아이 방의 인형들이 두 사람을 바라본다. 등을 돌릴 때마다 붉은 드레스 인형만 조금씩 문 쪽으로 움직인다.',clue:'오르골 밑면에는 [보지 말고, 거울로 감시하라]고 새겨져 있다.',actionMission:'한 사람은 손거울로 인형을 지켜보고 다른 사람은 등 뒤 서랍을 여는 협동 장면을 쓴 뒤 [거울]을 입력하세요.',hint:'인형과 직접 눈을 맞추는 대신 거울 속 모습을 보세요.',answer:'거울',giveup:'인형을 이불로 덮고 창문 세트 뒤의 관리 통로를 찾았다.'},
+    {title:'제3실 · 벽 속의 목소리',scene:'복도 양쪽 벽에서 서로 다른 목소리가 이름을 부른다. 한쪽만 진짜 다음 방의 방향을 알고 있다.',clue:'진짜 목소리는 두 사람만 방금 나눈 대화의 마지막 단어를 반복한다.',actionMission:'서로 들은 내용을 비교하고 같은 목소리를 고르는 장면을 쓴 뒤 [왼쪽]을 입력하세요.',hint:'둘 다 들은 유일한 단어가 들려온 방향입니다.',answer:'왼쪽|좌측',giveup:'벽지를 뜯어 숨겨진 배선 통로로 들어갔다.'},
+    {title:'제4실 · 주인의 식탁',scene:'긴 식탁에 여섯 개의 자리가 차려져 있지만 의자는 다섯 개뿐이다. 빈자리 앞 접시 밑에서 마지막 열쇠가 보인다.',clue:'벽에는 [죽은 자의 자리는 세지 않는다]라는 문장이 적혀 있다.',actionMission:'초상화 속 사망한 가족 한 명의 자리를 제외하고 빈자리를 찾아 열쇠를 꺼낸 뒤 [4]를 입력하세요.',hint:'가족은 여섯이지만 살아 있는 사람의 의자는 다섯입니다.',answer:'4|네번째|네 번째',giveup:'식탁보를 잡아당겨 열쇠와 장치를 한꺼번에 바닥으로 떨어뜨렸다.'},
+    {title:'제5실 · 자정의 장례식',scene:'관 뚜껑 위에 주인의 이름을 입력하는 장치가 있고 시계는 자정을 1분 남기고 있다. 처음 찾은 이름과 지금까지의 단서가 모두 연결된다.',clue:'검은 장미, 아이 방의 인형, 식탁의 빈자리는 모두 엘레노어를 가리킨다.',actionMission:'두 사람이 관 양쪽 손잡이를 동시에 잡고 이름을 부르는 장면을 쓴 뒤 [엘레노어]를 입력하세요.',hint:'첫 번째 방에서 찾은 저택 주인의 이름입니다.',answer:'엘레노어|ELEANOR',giveup:'관 뒤편의 비상문을 열어 자정 직전에 저택을 빠져나왔다.'}
+  ],
+  laboratory:[
+    {title:'제1구역 · 격리 개시',scene:'두 사람은 폐쇄 연구소 테마 방에 입장한다. 문이 잠기자 AI가 오염 경보를 띄우며 피험자 번호를 배정한다.',clue:'벽면 표본 번호 03, 07, 11 가운데 소수만 순서대로 입력하라고 적혀 있다.',actionMission:'보호 장갑을 나눠 끼고 표본함을 조사한 뒤 [3711]을 입력하세요.',hint:'표본 번호를 작은 수부터 이어 붙이세요.',answer:'3711|030711',giveup:'비상 세척 장치를 작동시켜 배수 통로로 내려갔다.'},
+    {title:'제2구역 · 산소 배분',scene:'격리실 산소가 줄어든다. 두 개의 호흡 마스크 중 하나는 가짜이며 투명 관의 기포로 정상 장비를 구분해야 한다.',clue:'정상 마스크의 관에서만 3초마다 기포가 올라온다.',actionMission:'한 사람은 시간을 세고 다른 사람은 관을 확인한 뒤 정상 마스크를 번갈아 사용하는 장면을 쓰고 [B]를 입력하세요.',hint:'오른쪽 B 마스크의 관에만 기포가 생깁니다.',answer:'B|비',giveup:'산소통으로 관찰창을 깨고 옆 실험실로 넘어갔다.'},
+    {title:'제3구역 · 도주한 실험체',scene:'어둠 속에서 실험체의 발소리가 가까워진다. 한 사람은 카메라를 보고 다른 사람은 잠금 장치를 조작해야 한다.',clue:'실험체는 붉은 조명을 피하고 푸른 조명 쪽으로 이동한다.',actionMission:'카메라를 보며 붉은 조명을 차례로 켜 실험체를 반대편으로 유도한 뒤 [RED]를 입력하세요.',hint:'쫓아내려면 실험체가 싫어하는 색을 사용하세요.',answer:'RED|레드|빨강',giveup:'소화기를 분사해 시야를 가리고 보안문 아래로 미끄러졌다.'},
+    {title:'제4구역 · 기억 복원 장치',scene:'AI가 둘 중 한 명이 복제 인간이라고 주장한다. 서로의 공통 기억 세 가지를 말해야 생체 인증이 통과된다.',clue:'정답이 정해진 퍼즐이 아니라 두 캐릭터만 공유한 실제 기억이 인증값이 된다.',actionMission:'처음 만난 순간, 가장 위험했던 순간, 함께 웃었던 순간을 하나씩 이야기한 뒤 [기억]을 입력하세요.',hint:'캐릭터 설정에 맞춰 둘만 아는 사건을 새로 만들어도 됩니다.',answer:'기억',giveup:'기억 장치의 전원을 뽑아 수동 잠금을 해제했다.'},
+    {title:'제5구역 · 연구소 자폭',scene:'자폭까지 90초. 출구와 연구 자료가 반대편에 있어 두 사람이 역할을 나눠야 한다.',clue:'한 사람은 냉각 레버를 유지하고 다른 사람은 카드키를 회수해야 최종문이 열린다.',actionMission:'역할을 정하고 다시 합류해 함께 문을 통과하는 장면을 쓴 뒤 [귀환]을 입력하세요.',hint:'레버 담당과 카드키 담당으로 나뉘세요.',answer:'귀환',giveup:'자료를 포기하고 폭발 방지 셔터가 닫히기 직전 함께 뛰쳐나왔다.'}
+  ],
+  last_train:[
+    {title:'1호차 · 멈추지 않는 열차',scene:'두 사람은 폭주 열차 테마에 입장한다. 차창 영상이 터널로 바뀌고 기관실까지 20분 안에 도달하라는 안내가 나온다.',clue:'첫 객실 문은 승차권의 출발 시각 네 자리로 열린다.',actionMission:'좌석 아래 흩어진 승차권을 찾아 가장 이른 시각 [1840]을 입력하세요.',hint:'18:40 승차권이 첫 출발편입니다.',answer:'1840',giveup:'차창 세트의 비상 손잡이를 당겨 옆 통로로 이동했다.'},
+    {title:'2호차 · 기울어진 식당칸',scene:'열차가 급격히 기울며 식기와 가구가 한쪽으로 쏟아진다. 반대편 문까지 서로를 지지하며 건너야 한다.',clue:'천장의 손잡이는 한 번에 한 사람의 무게만 견딘다.',actionMission:'한 사람이 아래에서 받치고 다른 사람이 손잡이를 옮겨 잡은 뒤 역할을 바꾸는 장면을 쓰고 [교대]를 입력하세요.',hint:'동시에 매달리지 말고 한 명씩 건너세요.',answer:'교대',giveup:'테이블을 미끄럼틀처럼 이용해 다음 칸으로 내려갔다.'},
+    {title:'3호차 · 사라진 승객',scene:'불이 꺼졌다 켜질 때마다 마네킹 승객 하나가 사라지고 출구 비밀번호의 숫자가 좌석에 남는다.',clue:'사라진 좌석 번호를 순서대로 읽으면 2, 6, 1이다.',actionMission:'한 사람은 불을 조작하고 다른 사람은 좌석을 확인해 [261]을 입력하세요.',hint:'빈 좌석 번호를 시간 순서대로 입력하세요.',answer:'261',giveup:'마네킹을 문틈에 끼워 잠금 장치를 강제로 열었다.'},
+    {title:'4호차 · 끊어진 연결부',scene:'다음 차량과의 연결판이 사라져 좁은 틈을 건너야 한다. 안전줄은 하나뿐이다.',clue:'안전줄을 먼저 건넌 사람이 반대편 고리에 고정하면 두 사람 모두 이동할 수 있다.',actionMission:'누가 먼저 건널지 정하고 상대를 끌어올리는 장면을 쓴 뒤 [연결]을 입력하세요.',hint:'줄을 몸이 아니라 반대편 고리에 먼저 고정하세요.',answer:'연결',giveup:'객실 천장으로 올라가 열차 외부 점검로를 이용했다.'},
+    {title:'기관실 · 최후의 제동',scene:'기관실에는 멀리 떨어진 두 개의 제동 레버가 있다. 같은 순간 당기지 않으면 열차가 다시 가속한다.',clue:'경적이 세 번 울린 직후가 유일한 제동 타이밍이다.',actionMission:'서로 눈빛과 구호로 타이밍을 맞춰 레버를 당기는 장면을 쓴 뒤 [정지]를 입력하세요.',hint:'세 번째 경적 직후 동시에 당기세요.',answer:'정지|STOP',giveup:'비상 탈출 캡슐을 작동해 선로 옆 안전 구역으로 빠져나왔다.'}
+  ],
+  variety:[
+    {title:'ROUND 1 · 입장부터 분장 벌칙',scene:'두 사람은 인기 방탈출 예능 특집에 게스트로 참가했다. 문이 닫히자 제작진이 우스꽝스러운 머리띠와 조끼를 착용해야 첫 문제가 공개된다고 알린다.',clue:'의상 바구니 밑에 [둘 다 착용해야 인정]이라는 카드가 있다.',actionMission:'각자 상대에게 가장 웃긴 소품을 골라 씌우고 리액션하는 장면을 쓴 뒤 [착용]을 입력하세요.',hint:'한 사람만 입으면 다음 화면이 켜지지 않습니다.',answer:'착용',giveup:'분장을 거부해 시작부터 물대포 벌칙을 받고 옆문으로 퇴장했다.'},
+    {title:'ROUND 2 · 몸으로 말해요',scene:'방음 헤드폰을 쓴 상대에게 제시어를 말없이 설명해야 한다. 제한 시간은 60초다.',clue:'제시어는 [고양이 / 라면 / 우주선] 세 가지다.',actionMission:'한 사람이 세 제시어를 몸짓으로 표현하고 다른 사람이 맞히는 대화를 쓴 뒤 [성공]을 입력하세요.',hint:'정답보다 두 캐릭터의 망가지는 리액션이 핵심입니다.',answer:'성공',giveup:'세 문제를 모두 틀려 밀가루 폭탄을 맞고 다음 방으로 밀려났다.'},
+    {title:'ROUND 3 · 배신자 투표',scene:'제작진이 둘 중 한 명은 몰래 배신자 카드를 받았다고 거짓말한다. 서로를 심문해 같은 버튼을 골라야 한다.',clue:'카드 봉투 두 개 모두 안쪽에 [일반 참가자]라고 적혀 있다.',actionMission:'서로 의심하고 변명하다가 봉투를 바꾸어 확인하는 장면을 쓴 뒤 [둘다]를 입력하세요.',hint:'실제로는 배신자가 없습니다.',answer:'둘다|둘 다',giveup:'서로를 끝까지 의심해 양쪽에서 슬라임 세례를 받았다.'},
+    {title:'ROUND 4 · 웃음 참기 감옥',scene:'상대가 웃으면 문이 열리지만 본인이 웃으면 전기 쿠션 벌칙이 작동한다.',clue:'소품 상자에는 우스운 가발, 변조 마이크, 고무 닭이 들어 있다.',actionMission:'각자 캐릭터답게 상대를 웃기려는 장면을 쓴 뒤 [웃음]을 입력하세요.',hint:'진짜로 웃겨야 하는 건 캐릭터이지 오너가 아닙니다.',answer:'웃음',giveup:'둘 다 웃음을 참아 제작진이 직접 문을 열고 야유했다.'},
+    {title:'FINAL · 엔딩 포즈',scene:'마지막 문은 두 사람이 동시에 정답 포즈를 취해야 열린다. 화면에는 지금까지 사용한 소품들의 실루엣이 빠르게 지나간다.',clue:'첫 방에서 서로에게 골라 준 소품을 다시 착용하고 같은 포즈를 취해야 한다.',actionMission:'소품을 다시 쓰고 가장 과장된 엔딩 포즈와 소감을 말한 뒤 [퇴근]을 입력하세요.',hint:'처음 착용한 소품을 기억하세요.',answer:'퇴근',giveup:'마지막까지 실패해 엔딩 크레딧 뒤에서 청소 벌칙을 수행했다.'}
+  ],
+  tentacle_19:[
+    {title:'제1구역 · 제어권 지정',scene:'성인 전용 생체 실험 테마를 예약한 두 사람이 방에 들어서자 문이 잠긴다. 천장에서 검은 제어 링 하나가 내려오고, 벽의 촉수들은 링을 받은 사람의 손짓에만 반응한다. 누가 제어자이고 누가 피실험자가 될지는 오너끼리 협의해 정한다. 역할이 등록되는 순간 여러 갈래의 촉수가 피실험자의 손목과 발목을 붙잡고, 옷자락 안으로 파고들어 단추와 지퍼를 한꺼번에 풀어헤친다. 천 조각을 훑어 벗겨낸 촉수는 알몸이 드러난 피실험자를 제어자 앞에 세워 둔다.',clue:'패널의 세 문양 중 촉수를 뜻하는 문양은 서로 얽힌 여덟 개의 선이다. 해당 문양을 선택하면 제어권이 등록된다.',actionMission:'두 캐릭터가 역할을 정하고, 피실험자의 옷이 순식간에 벗겨졌을 때 각자가 보이는 반응을 묘사한 뒤 [8]을 입력하세요.',hint:'촉수 문양의 선 개수를 세면 됩니다.',answer:'8|여덟',giveup:'제어자가 링을 세 번 두드리자 촉수가 옷을 돌려주고 입구가 다시 열렸다.',rp:'피실험자는 급히 몸을 가리려 하는지, 제어자를 노려보며 버티는지, 이미 흥분해 숨기지 못하는지 정해 보세요. 제어자는 시선을 피할지, 그대로 훑어볼지, 촉수에게 자세를 바꾸라고 명령할 수 있습니다.',gauge:0},
+    {title:'제2구역 · 최음성 배양액',scene:'피실험자를 세운 채 고정한 촉수 끝이 천천히 부풀더니 미지근하고 끈적한 최음성 배양액을 아랫배와 허리 위에 길게 쏟아낸다. 액체는 피부를 타고 허벅지 안쪽까지 흘러내리며 닿은 부위의 감각을 과도하게 예민하게 만든다. 제어 링에는 [닦아내기 / 손으로 펴 바르기 / 촉수로 문지르기] 세 가지 선택지가 열린다.',clue:'반응 측정 그래프에서 가장 빠르게 게이지가 오르는 선택은 세 번째 칸에 표시된다.',actionMission:'피실험자가 갑자기 달아오른 감각에 어떻게 반응하는지 먼저 묘사하고, 제어자가 액체를 어떻게 처리할지 정한 뒤 [3]을 입력하세요.',hint:'그래프 최고점과 선택지 순서를 맞춰 보세요.',answer:'3|세번째|세 번째',giveup:'정지권을 누르자 중화제가 분사되어 피부의 열기가 가라앉았다.',rp:'피실험자는 제어자에게 닦아 달라고 부탁할 수도, 손대지 말라고 버틸 수도 있습니다. 제어자는 손으로 직접 배와 허리를 문지를지, 촉수에게 허벅지 안쪽까지 액체를 펴 바르게 할지 선택하세요.',gauge:25},
+    {title:'제3구역 · 반응 탐색',scene:'최음성 배양액이 퍼지자 가느다란 촉수들이 가슴과 허벅지 안쪽, 성기 주변을 느리게 훑으며 가장 민감한 지점을 찾아낸다. 굵은 촉수는 허리를 감아 피실험자가 몸을 빼지 못하게 붙든다. 제어자는 진동과 흡착 강도를 각각 조절해 게이지를 65%까지 올리되 아직 절정시키면 안 된다.',clue:'조명은 짧게 두 번, 길게 한 번, 짧게 세 번 깜박인다. 같은 리듬으로 제어 링을 움직이면 절정 유예 잠금이 열린다.',actionMission:'제어자가 반응이 큰 부위를 골라 촉수를 집중시키고, 피실험자를 절정 직전에서 멈추게 한 뒤 [213]을 입력하세요.',hint:'점멸의 묶음 개수를 차례대로 읽으세요.',answer:'213',giveup:'정지권을 길게 누르자 모든 촉수가 몸에서 떨어졌다.',rp:'피실험자가 어느 순간 처음으로 허리를 움직이거나 목소리를 흘리는지 정하세요. 제어자는 애원할 때까지 멈출지, 반응을 보자마자 강도를 낮춰 줄지 선택할 수 있습니다.',gauge:65},
+    {title:'제4구역 · 삽입 실험',scene:'게이지가 65%를 넘자 끝이 매끄럽게 젖은 삽입형 촉수들이 깨어난다. 하나는 피실험자의 다리를 벌려 고정하고, 다른 하나는 입구를 문지르며 천천히 밀고 들어갈 준비를 한다. 제어 링은 삽입할 촉수의 굵기와 깊이, 왕복 속도를 전부 제어자에게 넘긴다. 최음성 액체 때문에 작은 움직임도 그대로 게이지에 반영된다.',clue:'패널의 안전 표시에는 [처음에는 가장 가는 촉수, 심박 안정 후 한 단계씩 증가]라고 적혀 있다. 세 굵기 중 시작 번호를 고른다.',actionMission:'제어자가 피실험자에게 원하는 굵기와 속도를 직접 확인하고, 가는 촉수부터 삽입해 반응에 따라 깊이와 움직임을 조절한 뒤 [1]을 입력하세요.',hint:'안전 표시가 지시한 첫 번째 굵기입니다.',answer:'1|하나|첫번째|첫 번째',giveup:'제어 링을 벗기자 삽입형 촉수가 즉시 빠져나와 바닥으로 물러났다.',rp:'피실험자는 처음 들어오는 순간 제어자의 손이나 이름을 찾을 수 있습니다. 제어자는 직접 몸을 붙잡아 안정시킬지, 촉수만 움직이며 표정을 관찰할지 정하세요. 더 굵은 촉수로 바꿀지도 두 사람의 대화로 결정합니다.',gauge:90},
+    {title:'최종구역 · 100% 해방 조건',scene:'마지막 문에는 [피실험자의 절정 게이지 100% 달성 시 개방]이라고 적혀 있다. 제어 링은 촉수의 수, 굵기, 삽입 깊이와 진동을 모두 제어자에게 맡긴다. 피실험자가 절정하는 순간에만 출구 잠금이 풀리며, 제어자는 끝까지 관찰하고 조절해야 한다.',clue:'게이지 옆 네 개의 표시등은 25, 50, 75, 100을 뜻한다. 마지막 표시등이 켜질 때 해제어를 입력한다.',actionMission:'제어자가 피실험자에게 원하는 자극을 직접 말하게 하고 촉수의 움직임을 조절해 절정에 이르게 한 뒤 [100]을 입력하세요.',hint:'마지막 표시등이 뜻하는 숫자입니다.',answer:'100|백',giveup:'안전어와 함께 게이지가 꺼지고 비상문이 열렸다.',rp:'절정 직전 제어자가 일부러 속도를 늦추는지, 부탁을 듣고 곧장 끝까지 올리는지 선택하세요. 피실험자는 마지막 순간 누구의 이름을 부르는지도 정할 수 있습니다.',gauge:100}
+  ]
+};
+
+const ESCAPE_RP_HOOKS={
+  haunted:[
+    '저택에 들어오기 전 둘 중 누가 공포 테마를 우습게 봤는지, 문이 잠긴 뒤 태도가 어떻게 바뀌는지 보여 주세요.',
+    '인형을 무서워하는 쪽과 놀리는 쪽을 정하세요. 놀리던 사람이 먼저 이상 현상을 발견해도 좋습니다.',
+    '벽 속 목소리가 상대의 목소리까지 흉내 냅니다. 진짜 상대를 구분할 둘만의 질문을 하나 만들어 보세요.',
+    '식탁에 두 사람의 이름이 적힌 새 접시가 생깁니다. 누가 먼저 발견하고 숨길지 정해 보세요.',
+    '관 안에서 둘 중 한 사람과 닮은 시체가 발견됩니다. 이름을 입력하기 전에 서로를 확인하는 장면을 이어가세요.'
+  ],
+  laboratory:[
+    'AI가 둘 중 한 사람만 오염됐다고 발표합니다. 서로를 의심할지 먼저 상태를 확인할지 선택하세요.',
+    '정상 마스크가 하나뿐인 동안 누가 먼저 상대에게 양보하는지, 혹은 빼앗으려 하는지 보여 주세요.',
+    '도주한 실험체가 한 사람의 목소리에만 반응합니다. 과거 실험과 관련 있다는 가설을 세워 보세요.',
+    '공통 기억 중 서로 다르게 기억하는 사건 하나가 나타납니다. 누가 진짜인지 논쟁해 보세요.',
+    '자료에는 두 사람의 이름이 피험자로 기록되어 있습니다. 자료를 챙길지 태울지 함께 결정하세요.'
+  ],
+  last_train:[
+    '승차권에는 목적지가 서로 다르게 적혀 있습니다. 각자 어디로 가고 있었는지 즉석에서 설정해 보세요.',
+    '기울어진 객실에서 한 사람이 상대 위로 넘어집니다. 민망함을 수습하는 방식은 관계에 맞게 정하세요.',
+    '사라진 마네킹 자리에 두 사람 중 한 명의 소지품이 놓입니다. 왜 거기 있는지 추측해 보세요.',
+    '한 명이 먼저 건넌 뒤 안전줄이 끊어질 듯 흔들립니다. 돌아갈지 상대에게 뛰라고 할지 선택하세요.',
+    '열차를 멈추면 둘의 원래 목적지에는 도착하지 못합니다. 그래도 함께 내릴지 마지막 대화를 나누세요.'
+  ],
+  variety:[
+    '서로에게 가장 안 어울리는 소품을 골라 주고 카메라 앞 소개 멘트를 시켜 보세요.',
+    '몸으로 말하는 동안 제작진이 일부러 민망한 오답 자막을 띄웁니다. 두 캐릭터의 반응을 이어가세요.',
+    '배신자가 없다는 사실을 알기 전까지 상대를 얼마나 믿는지 심문해 보세요.',
+    '상대가 절대 웃지 않을 것 같은 말이나 행동을 캐릭터 설정에서 끌어내 보세요.',
+    '엔딩 인터뷰에서 오늘 상대 때문에 가장 억울했던 순간과 의외로 좋았던 순간을 하나씩 말하세요.'
+  ],
+  tentacle_19:[]
+};
+
+/* ---------- 4. OMEGAVERSE DROP ---------- */
+const OV_MISSIONS={
+  '친구':[
+    {title:'1단계 · 미묘한 위화감과 체취',scene:'평소처럼 함께 대화를 나누며 걷던 오후, 갑자기 머리가 어지럽고 주변 공기의 밀도가 달라진 듯한 위화감이 스친다. 서로에게서 난생처음 맡아보는 짙고 선명한 체취가 느껴진다.',cond:'평소와 다른 공기와 서로에게서 나는 낯선 향기에 의아해하며 대화를 나눈다.'},
+    {title:'2단계 · 오메가버스 세계관 자각',scene:'휴대폰 뉴스와 주변 간판, 약국 진열대의 [페로몬 억제제]를 보고 두 사람이 본래 세계가 아닌 오메가버스 세계관으로 넘어왔음을 깨닫는다. 목덜미 뒤쪽 선(Gland)이 욱신거린다.',cond:'서로의 발현 형질(알파/오메가)을 확인하며 이 세계의 규칙에 당황하는 반응을 나눈다.'},
+    {title:'3단계 · 억제제 없는 실내의 밤',scene:'신분증이 없어 억제제를 구하지 못한 채 일단 실내 숙소로 들어왔다. 밀폐된 공간 안에서 시간이 흐를수록 본능적인 페로몬이 통제되지 않고 새어 나온다.',cond:'거칠어지는 호흡을 억누르며 상대의 페로몬 향이 어떻게 느껴지는지 솔직하게 털어놓는다.'},
+    {title:'4단계 · 본능과 이성의 경계',scene:'세계관의 강제력이 두 사람의 감각을 예민하게 자극한다. 친구라는 이성적인 선과 본능적인 끌림이 충돌한다.',cond:'이성을 붙잡으려 애쓰면서도 결국 상대의 곁으로 가까이 다가선다.'},
+    {title:'5단계 · 동시에 시작된 사이클',scene:'한 사람의 히트와 다른 사람의 러트가 연쇄적으로 발현한다. 서로의 페로몬 외에는 증상을 가라앉힐 방법이 없다는 안내가 뜬다.',cond:'친구라는 선을 넘게 될 것을 알면서도 서로를 끌어안고 키스와 애무로 급한 열기를 가라앉힌다.'},
+    {title:'6단계 · 친구로는 끝낼 수 없는 밤',scene:'페로몬이 완전히 공명하면서 떨어지는 순간 통증이 밀려온다. 이제 두 사람은 서로를 받아들여 결합하지 않고는 사이클을 끝낼 수 없다.',cond:'서로의 의사를 확인한 뒤 삽입하고, 억눌러 온 욕망과 본능을 모두 풀어낼 때까지 관계한다.'},
+    {title:'7단계 · 귀환',scene:'두 사람의 사이클이 함께 끝나는 순간 주변 풍경이 빛에 잠긴다. 눈을 뜨자 전이되기 전의 장소와 시간이 돌아와 있다.',cond:'이제 원래 세상으로 돌아왔다. 달라진 관계를 확인하는 마지막 대화를 나눈다.'}
+  ],
+  '라이벌':[
+    {title:'1단계 · 설명할 수 없는 압박감',scene:'함께 있던 대기실의 공기가 순식간에 무거워진다. 이유 없이 심장이 빠르게 뛰고 상대의 존재감이 평소보다 몇 배는 날카롭게 신경을 긁는다.',cond:'상대가 일부러 기 싸움을 거는 것인지 의심하며 날 선 첫마디를 건넨다.'},
+    {title:'2단계 · 형질 발현의 자각',scene:'창밖의 풍경과 통신망 정보를 확인한 순간, 두 사람이 오메가버스 세계관으로 전이되었다는 사실을 알게 된다. 자존심 강한 두 사람에게 본능적인 페로몬 반응은 당혹스럽기만 하다.',cond:'서로의 형질(알파/오메가)을 확인하고 흔들리지 않는 척 허세를 부린다.'},
+    {title:'3단계 · 페로몬 신경전',scene:'좁은 실내에서 누구도 먼저 물러서지 않으려 페로몬을 억누르거나 맞부딪치며 팽팽한 긴장감을 이어간다.',cond:'상대의 페로몬에 호흡이 흐트러지면서도 끝까지 눈을 피하지 않는다.'},
+    {title:'4단계 · 무너지는 평정심',scene:'시간이 경과하면서 체내 열기가 급상승한다. 억제제 없이 버틸 수 있는 한계 시간이 다가온다.',cond:'자존심을 굽히고 상대에게 도움을 청하거나 먼저 접촉을 시도한다.'},
+    {title:'5단계 · 누가 먼저 무너지는가',scene:'히트와 러트가 동시에 폭주한다. 상대의 페로몬을 받지 않으면 의식을 잃는다는 경고가 떠도 누구도 먼저 패배를 인정하지 않는다.',cond:'상대를 제압해 먼저 키스하고, 누가 주도할지를 두고 거친 전희와 힘겨루기를 이어간다.'},
+    {title:'6단계 · 본능의 승부',scene:'두 사람의 형질이 완전히 맞물린다. 결합하지 않으면 사이클이 계속 반복되는 상황에서 승패를 가릴 마지막 방법은 상대를 먼저 절정시키는 것뿐이다.',cond:'삽입한 상태로 주도권을 빼앗고 되찾으며, 결국 두 사람 모두 절정할 때까지 관계한다.'},
+    {title:'7단계 · 귀환',scene:'마지막 절정과 함께 페로몬 수치가 0이 되고 전이된 세계가 무너진다. 두 사람은 원래 있던 대기실로 돌아와 서로를 마주 본다.',cond:'이제 원래 세상으로 돌아왔다. 이번 승부의 결과를 어떻게 정할지 마지막 대화를 나눈다.'}
+  ],
+  '혐관':[
+    {title:'1단계 · 불쾌한 감각의 전이',scene:'어쩔 수 없이 같은 공간에 머물던 중, 갑자기 현기증과 함께 주변 환경이 미세하게 뒤바뀐다. 무엇보다 가장 거슬리는 상대의 체취가 코끝을 강하게 찌른다.',cond:'상대에게 이상한 향수라도 뿌렸냐며 짜증 섞인 반응을 보인다.'},
+    {title:'2단계 · 최악의 세계관 확인',scene:'TV 뉴스와 거리 표지판을 통해 이곳이 오메가버스 세계관임을 깨닫는다. 하필 가장 엮이기 싫은 상대와 함께 떨어졌다는 사실에 머리가 아파 온다.',cond:'이 상황이 상대 탓이라며 쏘아붙이다가 문득 끼쳐 오는 상대의 페로몬에 멈칫한다.'},
+    {title:'3단계 · 거부할 수 없는 본능',scene:'싫어하는 상대인데도 몸이 먼저 반응한다. 목덜미가 뜨거워지고 심장이 불쾌할 정도로 빠르게 뛴다.',cond:'혐오감을 드러내면서도 본능적으로 상대 쪽으로 시선이 가는 모순된 반응을 보인다.'},
+    {title:'4단계 · 밀폐된 방의 열기',scene:'바깥의 소란을 피해 문을 잠근 실내. 두 사람의 페로몬이 엉키며 숨이 막힐 듯한 열기가 차오른다.',cond:'증오와 끌림이 뒤섞인 채 상대와 거리를 좁히는 장면을 이어간다.'},
+    {title:'5단계 · 거부할수록 심해지는 발열',scene:'서로를 밀어낼 때마다 히트와 러트의 통증이 더 거세진다. 상대의 페로몬과 직접 접촉하는 것만이 유일한 진정 방법이다.',cond:'싫다는 말과 달리 상대를 붙잡고 거칠게 키스하며 몸의 반응을 확인한다.'},
+    {title:'6단계 · 증오와 본능의 결합',scene:'페로몬 폭주가 한계에 이른다. 둘 중 누구도 상대를 좋아한다고 인정하지 않지만, 결합하지 않으면 이 세계에서 벗어날 수 없다는 사실은 분명하다.',cond:'서로의 허용 범위를 확인한 뒤 욕설과 도발을 주고받으며 삽입하고, 함께 절정할 때까지 멈추지 않는다.'},
+    {title:'7단계 · 귀환',scene:'엉킨 페로몬이 가라앉는 순간 방이 사라지고 두 사람은 원래 세계의 같은 장소에 쓰러져 있다.',cond:'이제 원래 세상으로 돌아왔다. 방금 전 일을 부정하지 않은 채 상대에게 마지막 한마디를 건넨다.'}
+  ],
+  '로맨스':[
+    {title:'1단계 · 선명해진 서로의 온기',scene:'나란히 걷던 저녁 무렵, 문득 주변 소음이 잦아들며 두 사람 사이의 공기만 유독 짙고 따뜻하게 변한다. 평소보다 훨씬 선명한 상대의 체취가 감각을 파고든다.',cond:'갑자기 가까워진 듯한 상대의 체취와 분위기에 조심스럽게 안부를 묻는다.'},
+    {title:'2단계 · 낯선 세계에서의 의지',scene:'주변 풍경과 정보를 통해 두 사람이 오메가버스 세계관으로 넘어왔음을 알게 된다. 혼란스러운 상황 속에서도 가장 먼저 확인한 것은 곁에 있는 상대의 상태다.',cond:'서로의 형질(알파/오메가)을 확인하고 손을 맞잡으며 서로를 안심시킨다.'},
+    {title:'3단계 · 스며드는 페로몬',scene:'조용한 실내에 단둘이 머무르며 시간이 흐른다. 서로의 페로몬이 달콤하고 짙게 공명하며 스치기만 해도 전율이 인다.',cond:'상대의 목덜미나 손목 가까이 다가가 페로몬 향을 느끼며 진심을 속삭인다.'},
+    {title:'4단계 · 밤의 열기',scene:'체온이 평소보다 뜨겁게 달아오르며 두 사람의 숨결이 얽힌다.',cond:'망설임 없이 상대를 품에 안고 깊은 교감을 나눈다.'},
+    {title:'5단계 · 함께 찾아온 히트와 러트',scene:'두 사람의 사이클이 동시에 시작되고 서로의 페로몬만이 고통을 가라앉힌다. 이미 연인인 두 사람에게 망설일 이유는 없다.',cond:'서로가 가장 좋아하는 방식으로 오래 키스하고 손과 입을 사용해 충분히 전희한다.'},
+    {title:'6단계 · 각인되는 밤',scene:'완전히 공명한 페로몬이 결합과 절정을 요구한다. 떨어지면 곧바로 발열이 되살아나 두 사람은 밤이 끝날 때까지 서로를 놓을 수 없다.',cond:'원하는 자세로 깊이 삽입하고 여러 번 절정하며, 마지막에는 목덜미에 서로의 흔적을 남긴다.'},
+    {title:'7단계 · 귀환',scene:'마지막 열기가 가라앉자 두 사람을 감싸던 낯선 공간이 사라진다. 눈을 뜨면 전이되기 전의 저녁으로 돌아와 있다.',cond:'이제 원래 세상으로 돌아왔다. 서로의 몸에 남은 흔적을 확인하고 평소처럼 함께 돌아간다.'}
+  ],
+  '파트너':[
+    {title:'1단계 · 임무 중 발생한 이상 현상',scene:'함께 현장 조사를 진행하던 중, 정전과 함께 공기의 흐름이 뒤바뀐다. 평소 익숙하던 파트너의 체취가 전혀 다른 압박감(또는 달콤함)으로 변해 코끝을 스친다.',cond:'주변 이상 징후를 경계하며 파트너의 상태부터 먼저 확인한다.'},
+    {title:'2단계 · 전이된 세계의 법칙 파악',scene:'통신 단말기와 주변 환경을 분석한 결과, 두 사람이 오메가버스 세계관으로 넘어왔음을 확인한다. 동료로만 지내온 두 사람 사이에 형질이라는 변수가 생겼다.',cond:'각자의 발현 형질(알파/오메가)을 공유하고 안전가옥을 확보하기 위해 움직인다.'},
+    {title:'3단계 · 안전가옥 내부의 페로몬',scene:'외부 시선을 피해 문을 걸어 잠근 안전가옥. 억제제가 없는 상태에서 둘만의 공간에 페로몬이 짙게 고인다.',cond:'동료로서의 선을 지키려 애쓰면서도 흐트러지는 호흡을 감추지 못한다.'},
+    {title:'4단계 · 무너지는 동료의 경계',scene:'시간이 흐르며 본능적인 발열과 충동이 한계에 달한다.',cond:'파트너의 손목이나 목덜미를 붙잡으며 본능에 솔직해지는 장면을 이어간다.'},
+    {title:'5단계 · 격리실의 수갑',scene:'폭주 위험을 막기 위해 서로의 손목을 연결한 수갑이 채워진다. 그러나 가까워질수록 페로몬이 안정되어 수갑을 풀 필요조차 사라진다.',cond:'수갑으로 연결된 채 서로의 상태를 확인하고, 파트너의 지시에 따라 키스와 애무를 시작한다.'},
+    {title:'6단계 · 생존을 위한 결합',scene:'안전가옥 시스템은 두 사람의 사이클을 끝내려면 완전한 결합과 동시 절정이 필요하다고 알린다. 임무를 완수하려면 더는 동료의 선을 지킬 수 없다.',cond:'안전어와 역할을 정한 뒤 수갑을 찬 채 삽입하고, 서로의 페로몬이 안정될 때까지 관계를 이어간다.'},
+    {title:'7단계 · 귀환',scene:'두 사람의 생체 수치가 정상으로 돌아오는 순간 안전가옥이 사라지고 원래 임무 현장으로 되돌아온다.',cond:'이제 원래 세상으로 돌아왔다. 장비와 옷매무새를 정리한 뒤 앞으로의 관계를 짧게 확인한다.'}
+  ]
+};
+
+/* 단계마다 대화와 행동을 더 만들 수 있는 추가 변수 */
+const OV_HOOKS={
+  '친구':[
+    '주변 사람은 두 사람을 이미 한 쌍으로 오해한다. 부정하려 할수록 서로의 페로몬이 더 짙어진다.',
+    '낯선 세계의 신분증에는 두 사람이 같은 주소에 사는 보호자로 등록되어 있다. 왜 그렇게 기록됐는지 추측해 본다.',
+    '억제제 한 알을 겨우 구했지만 둘 중 한 사람만 먹을 수 있다. 누가 복용할지 서로 결정한다.',
+    '체온을 낮추려면 상대의 옷이나 향이 밴 물건을 가까이 두어야 한다는 안내를 발견한다.',
+    '먼저 사이클이 시작된 쪽이 평소 친구에게는 절대 하지 못할 부탁 하나를 꺼낸다.',
+    '결합 직전, 원래 세계로 돌아가면 오늘 일을 기억할지 묻는 메시지가 화면에 뜬다.',
+    '귀환 뒤 두 사람의 목덜미에는 같은 모양의 희미한 흔적이 남아 있다.'
+  ],
+  '라이벌':[
+    '페로몬 수치가 공개 점수처럼 화면에 표시된다. 더 동요한 쪽이 누구인지 숨길 수 없다.',
+    '이 세계에서는 형질 우열로 순위가 정해져 있다. 둘의 검사 결과가 완벽한 동률로 나온다.',
+    '억제제는 승자 한 사람에게만 지급된다. 어떤 승부로 복용자를 정할지 직접 고른다.',
+    '상대의 페로몬을 눌러 보려 할수록 오히려 자신의 호흡과 체온이 먼저 무너진다.',
+    '먼저 도움을 청하는 사람이 패배라는 약속 때문에 둘 다 한계까지 버티려 한다.',
+    '결합 도중에도 주도권과 먼저 절정하는 쪽을 두고 끝까지 승부가 이어진다.',
+    '귀환 뒤 점수판에는 승패 대신 [PAIR MATCHED]라는 문구만 남아 있다.'
+  ],
+  '혐관':[
+    '서로에게서 가장 싫어하는 사람의 체취가 아니라, 이상할 만큼 안정되는 향이 난다는 사실을 인정해야 한다.',
+    '이 세계의 기록에는 두 사람이 높은 적합도의 예정 상대라고 표시되어 있다. 둘 다 기록 오류라고 우긴다.',
+    '억제제를 구하려면 상대를 보호자라고 등록하고 손을 잡은 채 검사를 받아야 한다.',
+    '한 사람이 쓰러지자 다른 사람의 페로몬을 직접 공급해야만 의식을 되찾는다는 경고가 뜬다.',
+    '입으로는 밀어내면서도 상대가 멀어지는 순간 발열과 통증이 급격히 심해진다.',
+    '관계 도중 서로를 원한다고 말하지 않으려 버티지만 거짓말을 할 때마다 페로몬이 더 폭주한다.',
+    '귀환 뒤 서로에게 남은 흔적을 가리려다 눈이 마주친다. 먼저 시선을 피하는 쪽을 정한다.'
+  ],
+  '로맨스':[
+    '이 세계의 숙소는 두 사람을 정식 반려로 인식해 한 방과 한 침대만 배정한다.',
+    '형질 검사 결과 서로의 페로몬 적합도가 측정 불가 수준으로 높게 나온다.',
+    '억제제보다 상대의 품에 안겨 있는 편이 훨씬 빠르게 체온을 낮춘다는 사실을 확인한다.',
+    '서로의 향이 밴 옷을 바꿔 입으면 안정된다는 안내에 자연스럽게 옷을 나누어 입는다.',
+    '사이클 도중 평소 말하지 못했던 독점욕과 원하는 각인 위치를 서로 고백한다.',
+    '이 세계에 남으면 완전한 반려가 될 수 있다는 선택지가 잠시 나타난다. 돌아갈지 함께 결정한다.',
+    '귀환 뒤에도 서로의 페로몬 향이 희미하게 느껴져 상대가 곁에 있는지 바로 알 수 있다.'
+  ],
+  '파트너':[
+    '임무 단말기가 두 사람의 페로몬을 생체 인증 수단으로 등록해 일정 거리 이상 떨어질 수 없게 만든다.',
+    '안전가옥 출입에는 두 사람의 형질과 관계를 한 쌍으로 등록해야 한다. 임시 관계명을 직접 정한다.',
+    '억제제 한 세트가 있지만 서로의 형질에 맞는 약이 뒤섞여 있다. 상대의 상태를 보고 약을 구분해야 한다.',
+    '정찰 중 한 사람의 사이클이 시작된다. 임무를 계속할지 즉시 철수할지 판단을 내려야 한다.',
+    '수갑형 안전 장치가 두 사람을 연결하고, 생체 수치가 안정될 때까지 풀리지 않는다.',
+    '귀환 조건과 임무 성공 조건이 완전한 결합으로 겹친다. 누가 먼저 작전 명령을 내릴지 정한다.',
+    '원래 세계로 돌아온 단말기에는 존재하지 않던 공동 임무 기록과 페어 코드가 남아 있다.'
+  ]
+};
+
+
+/* 보드게임 19+ 추가 미션 (손 · 입 · 발 · 가슴) */
+(function(){
+  const ACTS=[
+    [7,'[19+ 미션] 옷 안으로 손을 넣어 상대의 성기를 손으로 애무해 절정(손으로 빼주기)까지 이끌기'],
+    [9,'[19+ 미션] 상대의 상의를 걷어 올리고 유두를 입술과 혀로 빨아주며 반응 살피기'],
+    [11,'[19+ 미션] 발로 상대의 허벅지 안쪽과 성기를 천천히 문질러 자극하기 (풋잡 1분)'],
+    [13,'[19+ 미션] 상대의 뒤에서 안아 한 손은 유두를, 다른 손은 성기를 동시에 자극하기'],
+    [15,'[19+ 미션] 상대가 신음을 참지 못할 때까지 손과 입으로 번갈아 애무하기'],
+    [17,'[19+ 미션] 손으로 상대를 절정 직전까지 몰아붙이고, 원하면 그대로 끝까지 이끌기']
+  ];
+  ['친구','라이벌','혐관','로맨스','파트너'].forEach(rel=>{
+    ACTS.forEach(a=>{if(BD_19[rel]&&BD_19[rel].length>a[0])BD_19[rel][a[0]]=a[1]});
+  });
+})();
+
+function defBoard(){
+  let n=0;const o=[];
+  GEN.forEach(t=>(BD_GEN[t]||[]).forEach((x,idx)=>o.push({id:'b'+(++n),tag:t,adult:false,step:idx+1,text:x})));
+  GEN.forEach(t=>(BD_19[t]||[]).forEach((x,idx)=>o.push({id:'ba'+(++n),tag:t,adult:true,step:idx+1,text:x})));
+  return o;
+}
+function defRoom(){
+  let n=0;const o=[];
+  GEN.forEach(t=>buildLockedRoomDeck(t,false,'mission_lock','').forEach(x=>o.push(Object.assign({id:'r'+(++n),tag:t,adult:false},x))));
+  GEN.forEach(t=>buildLockedRoomDeck(t,true,'mission_lock','').forEach(x=>o.push(Object.assign({id:'ra'+(++n),tag:t,adult:true},x))));
+  return o;
+}
+function defEscape(){return ESC_DEFAULT.map(x=>Object.assign({},x))}
+const DEFB=defBoard(),DEFR=defRoom(),DEFE=defEscape();
+
+/* ---------- state ---------- */
+const S={
+  db:null,uid:null,canWrite:null,initDone:false,
+  account:null,
+  authMode:'login',
+  chars:[],lib:null,selChar:ls.get('interlude.char')||'tut-a',
+  mode:null,rel:null,adult:false,adultOk:ls.get('interlude.adult')==='1',
+  roomRule:'mission_lock',customRule:'',
+  escapeTheme:'haunted',
+  myTrait:'alpha',
+  view:'lobby',room:null,roomDoc:null,roomLoaded:false,roomSlow:false,
+  tutorial:false,
+  players:{},state:null,msgs:[],roomRefs:[],tab:'rp',unsubs:[],adv:{},slowT:null,
+  editingMsgId:null,showHint:false,showChecklist:false,
+  chkState:JSON.parse(ls.get('interlude.chk')||'{}'),
+  edTab:'board',edFilter:'all',editChar:null,editCharAvatar:null,editItem:null,pendingAdult:null
+};
+const P={
+  user:u=>'data/users/'+u,
+  roomRef:(u,c)=>'data/users/'+u+'/room-'+c,
+  room:c=>'rooms/'+c,
+  state:c=>'rooms/'+c+'/state/main',
+  players:c=>'rooms/'+c+'/players',
+  player:(c,u)=>'rooms/'+c+'/players/'+u,
+  msgs:c=>'rooms/'+c+'/msgs'
+};
+const ready=()=>!!(S.db&&S.uid);
+function allChars(){
+  return S.chars||[];
+}
+const curChar=()=>allChars().find(c=>c.id===S.selChar)||allChars()[0]||null;
+function lib(){
+  return{
+    board:(S.lib&&Array.isArray(S.lib.board))?S.lib.board:DEFB,
+    room:(S.lib&&Array.isArray(S.lib.room))?S.lib.room:DEFR,
+    escape:(S.lib&&Array.isArray(S.lib.escape))?S.lib.escape:DEFE
+  };
+}
+async function safe(fn,msg){
+  try{return await fn()}
+  catch(e){
+    console.error(e);
+    toast(e&&e.code==='invalid_argument'?'이 계정은 저장 권한이 없어요. 공유 설정에서 기여자 이상으로 초대해야 해요.':(msg||'저장하지 못했어요. 잠시 후 다시 시도해 주세요.'));
+    return undefined;
+  }
+}
+
+/* ---------- Auth (Sign Up / Log In with Local Account + User Code) ---------- */
+function renderMemberBar(){
+  const bar=$('#member-bar');
+  const btn=$('#btn-auth');
+  if(S.account){
+    btn.textContent='내 계정 ('+S.account.nick+')';
+    bar.replaceChildren(
+      h('div',{class:'member-info'},
+        h('span',{class:'lab',text:'MEMBER'}),
+        h('strong',{text:S.account.nick}),
+        h('span',{class:'muted',text:'(@'+S.account.id+')'}),
+        h('span',{class:'member-code',title:'회원 고유 코드',text:S.account.userCode})
+      ),
+      h('div',{class:'row'},
+        h('button',{class:'btn xs',text:'회원코드 복사',onclick:async()=>{
+          try{await navigator.clipboard.writeText(S.account.userCode);toast('회원 코드를 복사했어요.')}catch(e){}
+        }}),
+        h('button',{class:'btn xs warn',text:'로그아웃',onclick:()=>{
+          sb.auth.signOut().then(()=>location.reload());
+        }})
+      )
+    );
+  }else{
+    btn.textContent='회원가입 / 로그인';
+    bar.replaceChildren(
+      h('div',{class:'member-info'},
+        h('span',{class:'lab',text:'GUEST'}),
+        h('span',{class:'muted',text:'비로그인 상태입니다. 회원가입 시 고유 회원 코드가 발급되며 캐릭터와 기록을 관리할 수 있습니다.'})
+      ),
+      h('button',{class:'btn xs pri',text:'회원가입 / 로그인',onclick:()=>openAuth('signup')})
+    );
+  }
+}
+
+function setAuthTab(m){
+  S.authMode=m;
+  $('#tab-login').setAttribute('aria-selected',m==='login'?'true':'false');
+  $('#tab-signup').setAttribute('aria-selected',m==='signup'?'true':'false');
+  $('#au-nick-wrap').hidden=m!=='signup';
+  $('#au-submit').textContent=m==='signup'?'회원가입 완료':'로그인';
+}
+function openAuth(mode){
+  setAuthTab(mode||'login');
+  $('#au-id').value=S.account?S.account.id:'';
+  $('#au-nick').value='';
+  $('#au-pw').value='';
+  $('#ov-auth').hidden=false;
+  setTimeout(()=>$('#au-id').focus(),30);
+}
+$('#btn-auth').addEventListener('click',()=>openAuth(S.account?'login':'signup'));
+$('#tab-login').addEventListener('click',()=>setAuthTab('login'));
+$('#tab-signup').addEventListener('click',()=>setAuthTab('signup'));
+$('#au-cancel').addEventListener('click',()=>{$('#ov-auth').hidden=true});
+
+const URL='https://rxkdrsbtwxmccefgobkb.supabase.co', KEY='sb_publishable_1M6u6MLoI4F6du_6Nc1vDw_VbQtnp9V';
+const sb=supabase.createClient(URL,KEY,{auth:{storageKey:'interlude-server-session'}});
+async function api(fn,body,auth=true){const session=(await sb.auth.getSession()).data.session;const res=await fetch(URL+'/functions/v1/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',...(auth&&session?{Authorization:'Bearer '+session.access_token}:{})},body:JSON.stringify(body)});const d=await res.json();if(!res.ok)throw Error(d.error||'서버 오류');return d;}
+async function roomApi(action,extra={}){return api('interlude-room',{action,...extra});}
+function checked(r){if(r.error)throw Error(r.error.message);return r.data;}
+const snap=(id,x)=>({id,exists:!!x,data:()=>x});
+const roomMap=r=>({...r.settings,code:r.code,mode:r.mode,rel:r.relation,adult:r.adult,hostId:r.host_id,guestId:r.guest_id,createdAt:Date.parse(r.created_at)});
+const msgMap=r=>({by:r.sender_id,ch:r.channel,name:r.character_name,avatar:r.avatar_url,text:r.content,ts:Date.parse(r.created_at),edited:!!r.edited_at});
+function adapter(){
+ function doc(path){const p=path.split('/'),c=p[1],id=p.at(-1);const user=p[0]==='data';
+ async function get(){let x;if(user){const q=await collection(p.slice(0,-1).join('/')).read();return q.docs.find(d=>d.id===id)||snap(id,null);}
+ if(p.length===2)x=roomMap(checked(await sb.from('rooms').select('*').eq('code',c).single()));
+ else if(p[2]==='state'){const r=checked(await sb.from('room_states').select('*').eq('room_code',c).single());x=r.state;}
+ else if(p[2]==='players'){const r=checked(await sb.from('room_players').select('*').eq('room_code',c).eq('user_id',id).maybeSingle());x=r?.character_data;}
+ return snap(id,x);}
+ async function set(v,merge=false){if(user){if(id==='lib')checked(await sb.from('user_content').upsert({user_id:S.uid,content:v}));else if(id.startsWith('room-'))checked(await sb.from('room_refs').upsert({user_id:S.uid,room_code:id.slice(5),hidden:false,updated_at:new Date().toISOString()}));else checked(await sb.from('characters').upsert({id:id.replace('char-',''),owner_id:S.uid,name:v.name,profile:v.profile,memo:v.memo,avatar_url:v.avatar}));return;}
+ if(p[2]==='state'){const r=checked(await sb.from('room_states').select('*').eq('room_code',c).single());await roomApi('save_state',{code:c,state:merge?{...r.state,...v}:v,version:r.updated_at});}
+ else if(p[2]==='players'){if(id!==S.uid)throw Error('권한 없음');const old=merge?(await get()).data():{};await roomApi('save_player',{code:c,characterData:{...old,...v}});}
+ else if(p[2]==='msgs')checked(await sb.from('messages').update({content:v.text,edited_at:new Date().toISOString()}).eq('id',id));}
+ async function del(){if(user){if(id==='lib')checked(await sb.from('user_content').delete().eq('user_id',S.uid));else if(id.startsWith('room-'))checked(await sb.from('room_refs').update({hidden:true}).eq('user_id',S.uid).eq('room_code',id.slice(5)));else checked(await sb.from('characters').delete().eq('id',id.replace('char-','')));}else checked(await sb.from('messages').delete().eq('id',id));}
+ return {get,set,update:v=>set(v,true),delete:del,onSnapshot:(cb,err)=>watch(get,cb,err)};}
+ function watch(read,cb,err){let live=true,last='',running=false;async function tick(){if(!live||running)return;running=true;try{const x=await read();const key=JSON.stringify(x.docs?x.docs.map(d=>[d.id,d.data()]):x.data());if(live&&key!==last){last=key;cb(x);}}catch(e){if(live)err?.(e);}finally{running=false;}}tick();const t=setInterval(tick,2000);return ()=>{live=false;clearInterval(t);};}
+ function collection(path){const p=path.split('/'),c=p[1];let lim=400;async function read(){let docs=[];if(p[0]==='data'){const [cs,rs,lib,refs]=await Promise.all([sb.from('characters').select('*').eq('owner_id',S.uid),sb.from('rooms').select('*'),sb.from('user_content').select('*').eq('user_id',S.uid).maybeSingle(),sb.from('room_refs').select('*').eq('user_id',S.uid)]);docs=checked(cs).map(r=>snap('char-'+r.id,{name:r.name,profile:r.profile,memo:r.memo,avatar:r.avatar_url,createdAt:Date.parse(r.created_at)}));const rr=checked(refs);for(const r of checked(rs)){const ref=rr.find(x=>x.room_code===r.code);if(!ref?.hidden)docs.push(snap('room-'+r.code,{...roomMap(r),updatedAt:Date.parse(ref?.updated_at||r.created_at)}));}if(checked(lib))docs.push(snap('lib',lib.data.content));}else if(p[2]==='players'){docs=checked(await sb.from('room_players').select('*').eq('room_code',c)).map(r=>snap(r.user_id,r.character_data));}else{docs=checked(await sb.from('messages').select('*').eq('room_code',c).order('created_at',{ascending:false}).limit(lim)).map(r=>snap(r.id,msgMap(r)));}return {docs};}
+ const obj={read,doc:id=>doc(path+'/'+id),orderBy:()=>obj,limit:n=>{lim=n;return obj;},onSnapshot:(cb,err)=>watch(read,cb,err),add:async v=>checked(await sb.from('messages').insert({room_code:c,sender_id:S.uid,channel:v.ch,character_name:v.name,avatar_url:v.avatar,content:v.text}))};return obj;}
+ return {doc,collection};}
+async function activate(){const u=(await sb.auth.getUser()).data.user;if(!u)return;const m=checked(await sb.from('members').select('*').eq('id',u.id).single());if(m.suspended)throw Error('이용 정지 계정');S.uid=u.id;S.account={id:m.username,nick:m.nickname,userCode:m.member_code};S.db=adapter();subUser();renderLobby();}
+$('#f-auth').addEventListener('submit',async e=>{e.preventDefault();const username=$('#au-id').value.trim().toLowerCase(),password=$('#au-pw').value,nickname=$('#au-nick').value.trim();try{if(S.authMode==='signup'){const d=await api('interlude-auth',{action:'signup',username,password,nickname},false);alert('복구 코드를 안전하게 보관하세요: '+d.recoveryCode);}const d=await api('interlude-auth',{action:'login',username,password},false);checked(await sb.auth.setSession(d.session));$('#ov-auth').hidden=true;await activate();}catch(e){toast(e.message);}});
+const recover=h('button',{type:'button',class:'btn',text:'비밀번호 복구',onclick:async()=>{const username=prompt('아이디');if(!username)return;const recoveryCode=prompt('복구 코드');if(!recoveryCode)return;const password=prompt('새 비밀번호 (8자 이상)');if(!password)return;try{const d=await api('interlude-auth',{action:'recover',username,password,recoveryCode},false);alert('새 복구 코드: '+d.recoveryCode);}catch(e){toast(e.message);}}});$('#au-cancel').before(recover);
+/* ---------- views ---------- */
+function show(v){
+  S.view=v;
+  $('#v-lobby').hidden=v!=='lobby';
+  $('#v-game').hidden=v!=='game';
+  $('#v-editor').hidden=v!=='editor';
+  $('#btn-edit').hidden=v!=='lobby';
+  $('#btn-tut').hidden=v!=='lobby';
+  $('#btn-back').hidden=v==='lobby';
+  $('#hdr-status').textContent=v==='lobby'?'ARCHIVE READY':(v==='game'?(S.tutorial?'TUTORIAL · A×B':'ACTIVE SESSION'):'CONTENT EDITOR');
+  window.scrollTo(0,0);
+}
+
+/* ---------- lobby ---------- */
+function renderLobby(){renderMemberBar();renderNotice();renderResume();renderChars();renderModes();renderRoomConds();renderEscapeThemes();renderOmegaSetup();renderRels();renderAction();renderRoomList()}
+
+function renderNotice(){
+  const n=$('#notice');let t='';
+  if(!S.account)t='로그인하면 서버에 캐릭터와 게임 기록이 저장됩니다.';
+  else if(!S.initDone)t='연결 중이에요… (기다리지 않고 [튜토리얼 체험]으로 바로 둘러볼 수 있습니다)';
+  else if(!S.db||!S.uid)t='플랫폼 로그인 시 실시간 방 생성이 가능하며, 비로그인 상태에서도 [튜토리얼 체험]을 이용할 수 있습니다.';
+  else if(S.canWrite===false)t='보기 전용 계정입니다. [튜토리얼 체험]은 정상 작동합니다.';
+  n.hidden=!t;n.textContent=t;
+}
+
+function renderResume(){
+  $('#resume').hidden=true;
+}
+
+function renderChars(){
+  const box=$('#chars');
+  const list=allChars();
+  $('#char-badge').textContent='MY CHARACTERS · '+S.chars.length;
+  if(!list.length){
+    box.replaceChildren(h('div',{class:'notice',text:'아직 만든 캐릭터가 없습니다. 아래에서 내 캐릭터를 먼저 만들어 주세요.'}));
+    return;
+  }
+  box.replaceChildren(...list.map(c=>{
+    return h('div',{class:'char','aria-current':c.id===(curChar()&&curChar().id)?'true':'false'},
+      h('button',{class:'pick',onclick:()=>{S.selChar=c.id;ls.set('interlude.char',c.id);renderLobby()}},
+        avatarNode(c.avatar,c.name,''),
+        h('div',{class:'char-meta'},
+          h('span',{text:c.name||'이름 없음'}),
+          h('span',{class:'char-sub',text:c.memo||'내 캐릭터'})
+        )
+      ),
+      h('button',{class:'ed',text:'편집',onclick:()=>openChar(c.id)})
+    );
+  }));
+}
+
+function modeName(m){return {board:'보드게임',room:'갇힌 방',escape:'방탈출',omega:'오메가버스 전이'}[m]||m||'세션'}
+function restoreCodeOf(r){return r&&r.restoreKey?('IR-'+r.code+'-'+r.restoreKey):''}
+function renderRoomList(){
+  const box=$('#room-list'),refs=(S.roomRefs||[]).slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
+  $('#room-count').textContent=refs.length+' ROOMS';
+  if(!refs.length){
+    box.replaceChildren(h('p',{class:'hint',text:'만든 방이나 코드로 추가한 방이 여기에 쌓입니다. 방마다 채팅과 진행 기록이 따로 저장됩니다.'}));
+    return;
+  }
+  box.replaceChildren(...refs.map(x=>h('div',{class:'resume',style:'margin-bottom:8px'},
+    h('div',{},h('span',{class:'lab',text:modeName(x.mode)+(x.adult?' · 19+':'')}),h('div',{style:'font-weight:700;margin-top:3px',text:(x.rel||'세션')+' · '+x.code})),
+    h('span',{class:'sp'}),
+    h('button',{class:'btn xs pri',text:'열기',onclick:()=>joinRoom(x.code,false)}),
+    h('button',{class:'btn xs',text:'코드 복사',onclick:async()=>{try{await navigator.clipboard.writeText(x.code);toast('초대 코드를 복사했어요.')}catch(e){}}}),
+    x.restoreKey?h('button',{class:'btn xs slate',text:'복원코드',onclick:async()=>{try{await navigator.clipboard.writeText(restoreCodeOf(x));toast('로그 복원 코드를 복사했어요.')}catch(e){}}}):null,
+    h('button',{class:'btn xs warn',text:'목록에서 숨기기',onclick:()=>removeRoomRef(x.code)})
+  )));
+}
+
+function renderModes(){
+  $('#m-board').setAttribute('aria-pressed',S.mode==='board'?'true':'false');
+  $('#m-room').setAttribute('aria-pressed',S.mode==='room'?'true':'false');
+  $('#m-escape').setAttribute('aria-pressed',S.mode==='escape'?'true':'false');
+  $('#m-omega').setAttribute('aria-pressed',S.mode==='omega'?'true':'false');
+}
+
+function renderRoomConds(){
+  $('#condblk').hidden=S.mode!=='room';
+  if(S.mode!=='room')return;
+  $('#room-conds').replaceChildren(...ROOM_RULES.map(r=>
+    h('button',{class:'ccard','aria-pressed':S.roomRule===r.id?'true':'false',onclick:()=>{
+      if(r.id==='sex_only')needAdult(()=>{S.roomRule='sex_only';S.adult=true;renderLobby()});
+      else{if(S.roomRule==='sex_only')S.adult=false;S.roomRule=r.id;renderLobby()}
+    }},
+      h('div',{class:'ct'},h('span',{text:r.title}),S.roomRule===r.id?h('span',{class:'mono',style:'font-size:10.5px',text:'SELECTED'}):null),
+      h('div',{class:'cs',text:r.desc})
+    )
+  ));
+  $('#sexroom-warning').hidden=S.roomRule!=='sex_only';
+}
+
+function renderEscapeThemes(){
+  $('#escapeblk').hidden=S.mode!=='escape';
+  if(S.mode!=='escape')return;
+  if(!ESCAPE_THEMES.some(t=>t.id===S.escapeTheme))S.escapeTheme='haunted';
+  $('#escape-themes').replaceChildren(...ESCAPE_THEMES.map(t=>h('button',{
+    class:'ccard',
+    'aria-pressed':S.escapeTheme===t.id?'true':'false',
+    onclick:()=>{
+      const choose=()=>{S.escapeTheme=t.id;S.adult=!!t.adult;renderEscapeThemes();renderAction()};
+      if(t.adult)needAdult(choose);else choose();
+    }
+  },
+    h('div',{class:'ct'},h('span',{text:t.title}),t.adult?h('span',{class:'mono',style:'font-size:10.5px',text:'19+ ONLY'}):null),
+    h('div',{class:'cs',text:t.desc})
+  )));
+  const chosen=ESCAPE_THEMES.find(t=>t.id===S.escapeTheme);
+  $('#escape-adult-warning').hidden=!(chosen&&chosen.adult);
+}
+
+function renderOmegaSetup(){
+  $('#omegablk').hidden=S.mode!=='omega';
+  if(S.mode!=='omega')return;
+  $('#tr-alpha').setAttribute('aria-pressed',S.myTrait==='alpha'?'true':'false');
+  $('#tr-omega').setAttribute('aria-pressed',S.myTrait==='omega'?'true':'false');
+}
+$('#tr-alpha').addEventListener('click',()=>{S.myTrait='alpha';renderOmegaSetup()});
+$('#tr-omega').addEventListener('click',()=>{S.myTrait='omega';renderOmegaSetup()});
+
+function adultForced(){return S.mode==='omega'||(S.mode==='room'&&S.roomRule==='sex_only')}
+function renderRels(){
+  $('#relblk').hidden=!S.mode||S.mode==='escape';
+  if(!S.mode||S.mode==='escape')return;
+  const rels=(S.mode==='board'||S.mode==='room')?GEN:GEN_BASE;
+  if(!rels.includes(S.rel))S.rel=null;
+  if(S.rel==='19++'||adultForced())S.adult=true;
+  $('#adult-row').hidden=S.mode==='omega';
+  $('#rel-badge').textContent=S.rel==='19++'?'19++ · FIXED':(S.adult?'19+ · 기존 관계 유지':'STANDARD');
+  $('#rels').replaceChildren(...rels.map(t=>h('button',{
+    class:'chip'+(S.adult||t==='19++'?' slate':''),
+    text:t,
+    'aria-pressed':S.rel===t?'true':'false',
+    onclick:()=>{
+      if(t==='19++')needAdult(()=>{S.rel=t;S.adult=true;renderRels();renderAction()});
+      else{S.rel=t;renderRels();renderAction()}
+    }
+  })));
+  $('#adult').setAttribute('aria-checked',S.adult?'true':'false');
+  $('#adult').toggleAttribute('disabled',S.rel==='19++'||adultForced());
+  $('#adult-note').textContent=S.adult
+    ?(adultForced()?'이 방식은 19+ 고정입니다.':S.rel==='19++'?'19++는 성인 모드 고정이며 별도의 고수위 전용 덱을 사용합니다.':'선택한 ['+(S.rel||'관계')+'] 기준의 19+ 미션이 열립니다.')
+    :'기존 관계(친구·라이벌·혐관·로맨스·파트너)를 유지한 채 19+ 미션이 열립니다.';
+}
+
+function renderAction(){
+  let miss='';
+  if(!ready())miss='실시간 방 생성은 플랫폼 로그인이 필요하며, 상단 [튜토리얼 체험] 버튼으로 즉시 테스트할 수 있습니다.';
+  else if(!curChar())miss='캐릭터를 선택해 주세요.';
+  else if(!S.mode)miss='진행 방식을 골라 주세요.';
+  else if(S.mode==='escape'&&!S.escapeTheme)miss='방탈출 테마를 골라 주세요.';
+  else if(S.mode!=='escape'&&!S.rel)miss='관계를 골라 주세요.';
+  $('#btn-create').disabled=!!miss;
+  $('#hint').textContent=miss;
+}
+
+/* ---------- adult confirm ---------- */
+function needAdult(cb){
+  if(S.adultOk){cb();return}
+  S.pendingAdult=cb;$('#ov-adult').hidden=false;
+}
+$('#a-yes').addEventListener('click',()=>{S.adultOk=true;ls.set('interlude.adult','1');$('#ov-adult').hidden=true;const cb=S.pendingAdult;S.pendingAdult=null;if(cb)cb()});
+$('#a-no').addEventListener('click',()=>{$('#ov-adult').hidden=true;S.pendingAdult=null});
+
+/* ---------- character headshot image compression & modal ---------- */
+function updateAvaPreview(){
+  const box=$('#c-ava-prev');
+  if(S.editCharAvatar){
+    box.replaceChildren(h('img',{src:S.editCharAvatar,alt:'두상 미리보기'}));
+    $('#c-ava-clr').hidden=false;
+  }else{
+    const nm=$('#c-name').value.trim();
+    box.textContent=nm?nm.slice(0,1):'?';
+    $('#c-ava-clr').hidden=true;
+  }
+}
+$('#c-name').addEventListener('input',()=>{if(!S.editCharAvatar)updateAvaPreview()});
+$('#c-ava-btn').addEventListener('click',()=>$('#c-ava-file').click());
+$('#c-ava-clr').addEventListener('click',()=>{S.editCharAvatar=null;$('#c-ava-file').value='';updateAvaPreview()});
+$('#c-ava-file').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    const img=new Image();
+    img.onload=()=>{
+      const size=180;
+      const canvas=document.createElement('canvas');
+      canvas.width=size;canvas.height=size;
+      const ctx=canvas.getContext('2d');
+      const minSide=Math.min(img.width,img.height);
+      const sx=(img.width-minSide)/2;
+      const sy=(img.height-minSide)/2;
+      ctx.drawImage(img,sx,sy,minSide,minSide,0,0,size,size);
+      S.editCharAvatar=canvas.toDataURL('image/jpeg',0.82);
+      updateAvaPreview();
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+function openChar(id){
+  S.editChar=id||null;
+  const c=id?S.chars.find(x=>x.id===id):null;
+  $('#c-title').textContent=c?'캐릭터 편집':'캐릭터 만들기';
+  $('#c-name').value=c?c.name||'':'';
+  $('#c-profile').value=c?c.profile||'':'';
+  $('#c-memo').value=c?c.memo||'':'';
+  S.editCharAvatar=c?(c.avatar||null):null;
+  $('#c-ava-file').value='';
+  updateAvaPreview();
+  $('#c-del').hidden=!c;
+  updCnt();
+  $('#ov-char').hidden=false;
+  setTimeout(()=>$('#c-name').focus(),30);
+}
+function updCnt(){$('#c-cnt').textContent=$('#c-profile').value.length.toLocaleString('en-US')+' / 20,000'}
+$('#c-profile').addEventListener('input',updCnt);
+$('#btn-newchar').addEventListener('click',()=>{
+  if(!ready()){toast('실시간 DB 연결이 되어야 커스텀 캐릭터를 서버에 저장할 수 있어요. 기본 A·B 캐릭터로 튜토리얼 체험은 바로 가능합니다.');return}
+  openChar(null);
+});
+$('#c-cancel').addEventListener('click',()=>{$('#ov-char').hidden=true});
+$('#f-char').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const name=$('#c-name').value.trim();
+  if(!name){toast('이름을 입력해 주세요.');return}
+  if(!ready()){toast('연결 중이에요.');return}
+  const profile=$('#c-profile').value.slice(0,20000),memo=$('#c-memo').value.trim().slice(0,300);
+  const id=S.editChar||('char-'+crypto.randomUUID());
+  const old=S.chars.find(c=>c.id===id);
+  const ok=await safe(async()=>{
+    await S.db.collection(P.user(S.uid)).doc(id).set({
+      name,profile,memo,avatar:S.editCharAvatar||null,
+      createdAt:old?old.createdAt:Date.now(),updatedAt:Date.now()
+    });
+    return true;
+  });
+  if(ok){S.selChar=id;ls.set('interlude.char',id);$('#ov-char').hidden=true}
+});
+$('#c-del').addEventListener('click',()=>{
+  if(!S.editChar)return;
+  const id=S.editChar;
+  askConfirm('캐릭터 삭제','이 캐릭터와 프로필을 정말 삭제하시겠어요?','삭제하기',async()=>{
+    const ok=await safe(async()=>{await S.db.collection(P.user(S.uid)).doc(id).delete();return true});
+    if(ok){if(S.selChar===id){const next=S.chars.find(c=>c.id!==id);S.selChar=next?next.id:null;if(next)ls.set('interlude.char',next.id);else ls.del('interlude.char')}$('#ov-char').hidden=true;toast('캐릭터를 삭제했어요.')}
+  });
+});
+
+/* ---------- mode / rel / adult controls ---------- */
+function resetAdultOnLeave(){if(S.mode==='escape'||adultForced())S.adult=false}
+$('#m-board').addEventListener('click',()=>{resetAdultOnLeave();S.mode='board';renderLobby()});
+$('#m-room').addEventListener('click',()=>{if(S.mode!=='room')resetAdultOnLeave();S.mode='room';renderLobby()});
+$('#m-escape').addEventListener('click',()=>{resetAdultOnLeave();S.mode='escape';const t=ESCAPE_THEMES.find(x=>x.id===S.escapeTheme);S.adult=!!(t&&t.adult);renderLobby()});
+$('#m-omega').addEventListener('click',()=>{
+  if(S.mode==='omega')return;
+  needAdult(()=>{resetAdultOnLeave();S.mode='omega';S.adult=true;renderLobby()});
+});
+$('#adult').addEventListener('click',()=>{
+  if(S.rel==='19++')return;
+  if(S.adult){S.adult=false;renderLobby();return}
+  needAdult(()=>{S.adult=true;renderLobby()});
+});
+$('#btn-edit').addEventListener('click',()=>{show('editor');renderEditor()});
+$('#btn-back').addEventListener('click',()=>{
+  if(S.view==='game')leaveRoom();
+  show('lobby');renderLobby();
+});
+
+/* ---------- TUTORIAL DEMO MODE (A = 내캐, B = 상대캐) ---------- */
+function startTutorial(forcedMode,forcedAdult){
+  leaveRoom();
+  S.tutorial=true;
+  S.room='TUTOR1';
+  S.tab='rp';
+  S.editingMsgId=null;
+  S.showHint=false;
+  S.showChecklist=false;
+
+  const mode=forcedMode||S.mode||'board';
+  const theme=ESCAPE_THEMES.find(t=>t.id===S.escapeTheme)||ESCAPE_THEMES[0];
+  const rel=mode==='escape'?theme.title:(S.rel||'파트너');
+  const lockAdult=mode==='omega'||(mode==='room'&&S.roomRule==='sex_only');
+  const adult=mode==='escape'?!!theme.adult:(lockAdult?true:(typeof forcedAdult==='boolean'?forcedAdult:!!S.adult));
+  const deck=buildDeck(mode,rel,adult,S.roomRule,S.customRule,S.escapeTheme);
+
+  const sel=curChar();
+  const meChar=sel||TUT_CHARS[0];
+  const partnerChar=TUT_CHARS[1];
+
+  const myUid=S.uid||'tut-me';
+  const otUid='tut-partner';
+  S._tutMyUid=myUid;
+  S._tutOtUid=otUid;
+
+  const ruleObj=ROOM_RULES.find(x=>x.id===S.roomRule)||ROOM_RULES[0];
+  const ruleText=ruleObj.title+' — '+ruleObj.desc;
+
+  S.roomDoc={
+    code:'TUTOR1',mode,rel,adult,escapeTheme:mode==='escape'?S.escapeTheme:null,
+    roomRule:S.roomRule,
+    roomRuleText:mode==='room'?ruleText:'',
+    hostId:myUid,guestId:otUid,deck
+  };
+  S.roomLoaded=true;
+  S.players={
+    [myUid]:{uid:myUid,name:meChar.name,profile:meChar.profile,memo:meChar.memo,avatar:meChar.avatar||null,roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:S.myTrait||'alpha'},
+    [otUid]:{uid:otUid,name:partnerChar.name,profile:partnerChar.profile,memo:partnerChar.memo,avatar:partnerChar.avatar||null,roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:'omega'}
+  };
+  S.state={
+    round:1,visitedTiles:[],boardPhase:'order',turnUid:null,orderAttempt:1,idx:0,gen:0,giveup:false,
+    refusals:0,blackout:false,ovElapsed:0,ovTrigger:null
+  };
+  const now=Date.now();
+  S.msgs=[
+    {id:'tm1',by:otUid,ch:'rp',name:partnerChar.name,avatar:partnerChar.avatar||null,text:'(말판과 주사위를 테이블 위에 올려두며 장난스럽게 웃는다.) 먼저 20칸에 도착하는 사람이 소원 하나 빌기다? 중간에 못 하겠다고 3번 빼면 바로 패배야.',ts:now-120000},
+    {id:'tm2',by:myUid,ch:'rp',name:meChar.name,avatar:meChar.avatar||null,text:'(주사위를 집어 들며 차분히 고개를 끄덕인다.) 알겠어. 뺄 생각 없으니까 먼저 굴려 봐.',ts:now-60000}
+  ];
+  show('game');
+  setTab('rp');
+  renderGame();
+  renderChat(true);
+  toast('튜토리얼 체험방(A × B)에 입장했습니다.');
+}
+$('#btn-tut').addEventListener('click',()=>startTutorial());
+$('#btn-tut-inline').addEventListener('click',()=>startTutorial());
+$('#tut-switch-mode').addEventListener('click',()=>{
+  if(!S.tutorial||!S.roomDoc)return;
+  const order=['board','room','escape','omega'];
+  const next=order[(order.indexOf(S.roomDoc.mode)+1)%order.length];
+  startTutorial(next,S.roomDoc.adult);
+});
+$('#tut-toggle-19').addEventListener('click',()=>{
+  if(!S.tutorial||!S.roomDoc)return;
+  startTutorial(S.roomDoc.mode,!S.roomDoc.adult);
+});
+
+/* ---------- room: create / join ---------- */
+const ALPHA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function genCode(){
+  const a=new Uint32Array(6);
+  (window.crypto||window.msCrypto).getRandomValues(a);
+  let s='';for(let i=0;i<6;i++)s+=ALPHA[a[i]%ALPHA.length];
+  return s;
+}
+function buildDeck(mode,rel,adult,ruleId,customRuleText,escapeTheme){
+  const L=lib();
+  if(mode==='escape'){
+    const themeId=escapeTheme||S.escapeTheme||'haunted';
+    const themed=ESCAPE_THEME_DECKS[themeId]||ESCAPE_THEME_DECKS.haunted;
+    const hooks=ESCAPE_RP_HOOKS[themeId]||[];
+    return themed.map((i,idx)=>({
+      id:themeId+'-'+(idx+1),
+      title:i.title,scene:i.scene,rp:i.rp||hooks[idx]||'',gauge:typeof i.gauge==='number'?i.gauge:null,
+      clue:i.clue,actionMission:i.actionMission||'',hint:i.hint,answer:i.answer,giveup:i.giveup
+    }));
+  }
+  if(mode==='omega'){
+    const list=OV_MISSIONS[rel]||OV_MISSIONS['친구'];
+    const hooks=OV_HOOKS[rel]||OV_HOOKS['친구'];
+    return list.map((x,idx)=>({id:'ov'+(idx+1),title:x.title,scene:x.scene,cond:x.cond,event:hooks[idx]||''}));
+  }
+  if(mode==='room'){
+    if(ruleId==='sex_only')return buildSexRoomDeck();
+    if(S.lib&&Array.isArray(S.lib.room)){
+      const pool=S.lib.room.filter(i=>i.tag===rel && !!i.adult===!!adult);
+      if(pool.length)return pool.map(i=>({id:i.id,stage:i.stage||'',title:i.title,scene:i.scene,cond:i.cond,cosplay:!!i.cosplay}));
+    }
+    return buildLockedRoomDeck(rel,adult,ruleId||'mission_lock',customRuleText||'').map((x,idx)=>Object.assign({id:'dr'+(idx+1)},x));
+  }
+  const pool=L.board.filter(i=>i.tag===rel && !!i.adult===!!adult);
+  const fallback=pool.length?pool:L.board.filter(i=>i.tag===rel);
+  return fallback.slice(0,20).map((i,idx)=>({id:i.id,step:idx+1,text:i.text}));
+}
+async function writePlayer(code,ch,trait){
+  await S.db.doc(P.player(code,S.uid)).set({
+    uid:S.uid,name:ch.name||'이름 없음',profile:ch.profile||'',memo:ch.memo||'',avatar:ch.avatar||null,
+    roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:trait||'alpha',joinedAt:Date.now()
+  });
+}
+async function saveRoomRef(code,r){
+  if(!ready()||!r)return;
+  await S.db.doc(P.roomRef(S.uid,code)).set({
+    code,mode:r.mode||'',rel:r.rel||'',adult:!!r.adult,escapeTheme:r.escapeTheme||null,
+    restoreKey:r.restoreKey||'',role:r.hostId===S.uid?'host':'guest',updatedAt:Date.now()
+  });
+}
+async function removeRoomRef(code){
+  if(!ready())return;
+  const ok=await safe(async()=>{await S.db.doc(P.roomRef(S.uid,code)).delete();return true});
+  if(ok)toast('방 목록에서 숨겼어요. 서버의 대화 로그는 삭제되지 않습니다.');
+}
+let busy=false;
+async function createRoom(){
+  if(busy||!ready())return;
+  const ch=curChar();if(!ch||!S.mode||(S.mode!=='escape'&&!S.rel)|| (S.mode==='escape'&&!S.escapeTheme))return;
+  const theme=ESCAPE_THEMES.find(t=>t.id===S.escapeTheme)||ESCAPE_THEMES[0];
+  const roomRel=S.mode==='escape'?theme.title:S.rel;
+  const roomAdult=S.mode==='escape'?!!theme.adult:(adultForced()?true:S.adult);
+  const deck=buildDeck(S.mode,roomRel,roomAdult,S.roomRule,S.customRule,S.escapeTheme);
+  if(!deck.length){toast('이 조합에 내용이 없어요. 콘텐츠 편집에서 추가해 주세요.');return}
+  const ruleObj=ROOM_RULES.find(x=>x.id===S.roomRule)||ROOM_RULES[0];
+  const roomRuleText=S.mode==='room'
+    ?(ruleObj.title+' — '+ruleObj.desc)
+    :'';
+  busy=true;$('#btn-create').disabled=true;
+  try{
+    const d=await roomApi('create',{mode:S.mode,relation:roomRel,adult:roomAdult,settings:{escapeTheme:S.escapeTheme,roomRule:S.roomRule,roomRuleText,deck}});const code=d.code;
+    await S.db.doc(P.state(code)).set({round:1,visitedTiles:[],boardPhase:'order',turnUid:null,orderAttempt:1,idx:0,gen:0,giveup:false,refusals:0,blackout:false,ovElapsed:0,ovTrigger:null});await writePlayer(code,ch,S.myTrait);await saveRoomRef(code,roomMap(d.room));toast('방이 생성되었습니다. '+code);renderLobby();
+  }catch(e){console.error(e);toast('방을 만들지 못했어요.')}
+  finally{busy=false;renderAction()}
+}
+async function joinRoom(raw,addOnly){if(busy||!ready())return;const code=String(raw||'').trim().toUpperCase();if(!/^[A-F0-9]{24}$/.test(code)){toast('24자리 방 코드를 확인하세요.');return;}if(!curChar()){toast('캐릭터를 먼저 만들어 주세요.');return;}if(!S.adultOk){needAdult(()=>joinRoom(code,addOnly));return;}busy=true;try{await roomApi('join',{code});const d=await roomApi('get',{code});const p=d.players.find(x=>x.user_id===S.uid);if(!p?.character_data?.name)await writePlayer(code,curChar(),S.myTrait);await saveRoomRef(code,roomMap(d.room));if(addOnly){$('#code-in').value='';renderLobby();toast('방 추가 완료');}else enterRoom(code);}catch(e){toast(e.message);}finally{busy=false;}}
+$('#btn-create').addEventListener('click',createRoom);
+$('#btn-join').addEventListener('click',()=>joinRoom($('#code-in').value,true));
+$('#code-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinRoom($('#code-in').value,true)}});
+async function restoreRoom(raw){await joinRoom(raw,true);}
+$('#btn-restore').addEventListener('click',()=>restoreRoom($('#restore-in').value));
+$('#restore-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();restoreRoom($('#restore-in').value)}});
+
+/* ---------- room: live ---------- */
+function leaveRoom(){
+  S.unsubs.forEach(u=>{try{u()}catch(e){}});S.unsubs=[];
+  clearTimeout(S.slowT);
+  S.room=null;S.roomDoc=null;S.roomLoaded=false;S.roomSlow=false;S.tutorial=false;
+  S.players={};S.state=null;S.msgs=[];S.adv={};S.editingMsgId=null;S.showHint=false;S.showChecklist=false;
+}
+function enterRoom(code){
+  leaveRoom();
+  S.room=code;S.tab='rp';ls.set('interlude.room',code);
+  show('game');
+  setTab('rp');
+  renderGame();renderChat();
+  S.slowT=setTimeout(()=>{if(!S.roomLoaded){S.roomSlow=true;renderGame()}},10000);
+  const onErr=e=>{console.error(e);if(S.view==='game')toast('연결이 끊겼어요. 로비로 나갔다가 다시 들어와 주세요.')};
+  S.unsubs.push(S.db.doc(P.room(code)).onSnapshot(s=>{S.roomDoc=s.exists?s.data():null;S.roomLoaded=true;renderGame()},onErr));
+  S.unsubs.push(S.db.collection(P.players(code)).onSnapshot(q=>{const m={};q.docs.forEach(d=>{m[d.id]=d.data()});S.players=m;renderGame()},onErr));
+  S.unsubs.push(S.db.doc(P.state(code)).onSnapshot(s=>{S.state=s.exists?s.data():null;renderGame()},onErr));
+  S.unsubs.push(S.db.collection(P.msgs(code)).orderBy('ts','desc').limit(400).onSnapshot(q=>{
+    S.msgs=q.docs.map(d=>Object.assign({id:d.id},d.data())).reverse();renderChat();
+  },onErr));
+}
+
+const activeUid=()=>S.tutorial?S._tutMyUid:S.uid;
+const otherOf=r=>r.hostId===activeUid()?r.guestId:r.hostId;
+const nameOf=id=>(id&&S.players[id]&&S.players[id].name)||'상대';
+
+function pcard(side,id,r){
+  const p=id?S.players[id]:null,me=id&&id===activeUid();
+  const c=h('div',{class:'pc '+side+(p?'':' empty')});
+  if(p)c.append(avatarNode(p.avatar,p.name,'lg'));
+  const info=h('div',{class:'pc-info'});
+  info.append(h('div',{class:'pc-tag',text:'PLAYER '+(side==='a'?'A':'B')+(me?' · 나':'')}));
+  info.append(h('div',{class:'pc-name',text:p?p.name:(id?'불러오는 중…':'입장 대기 중')}));
+  let st='',stCls='';
+  if(p&&r.guestId){
+    const ss=S.state||{};
+    if(r.mode==='board'){
+      const pos=p.pos||0;
+      const total=r.deck.length||20;
+      const gu=p.giveups||0;
+      if(p.boardFailed){st='미션 실패 (포기 3회 초과)';stCls='warn'}
+      else if(pos>=total){st='FINISH 도착! ('+total+'칸)';stCls='ok'}
+      else st='위치: '+pos+'/'+total+'칸 · 포기 '+gu+'/3';
+    }else if(r.mode==='room'){
+      const key=(ss.gen||0)+':'+(ss.idx||0);
+      if(ss.blackout){st='영구 감금 (탈출 실패)';stCls='warn'}
+      else if(p.done===key){st='조건 달성';stCls='ok'}
+      else if(p.outfit){const oObj=COSPLAY_OUTFITS.find(x=>x.id===p.outfit);if(oObj)st='착용: '+oObj.name}
+    }else if(r.mode==='omega'){
+      const tr=p.trait==='omega'?'오메가 (Ω)':'알파 (α)';
+      const trig=ss.ovTrigger&&ss.ovTrigger.targetId===id;
+      if(trig){st=tr+' · '+(p.trait==='omega'?'히트사이클 발현!':'러트 발현!');stCls='warn'}
+      else st='형질: '+tr;
+    }else{
+      st='추리 및 행동 수행 중';
+    }
+  }
+  info.append(h('div',{class:'pc-st'+(stCls?' '+stCls:''),text:st}));
+  c.append(info);
+  if(p)c.append(h('button',{class:'btn xs',text:'프로필',onclick:()=>openProf(id)}));
+  return c;
+}
+
+/* Pair Checklist Drawer */
+function renderChecklist(){
+  const dr=$('#chk-drawer'),r=S.roomDoc;
+  dr.hidden=!S.showChecklist||!r;
+  if(dr.hidden)return;
+  const rel=r.rel||'친구';
+  const group=CHECKLISTS[rel]||CHECKLISTS['친구'];
+  const items=r.adult?group.adu:group.gen;
+  $('#chk-title').textContent='PAIR CHECKLIST · '+rel+(r.adult?' (19+)':'');
+  $('#chk-list').replaceChildren(...items.map((txt,idx)=>{
+    const key=rel+':'+(r.adult?'19':'gen')+':'+idx;
+    const checked=!!S.chkState[key];
+    return h('div',{class:'chk-item'},
+      h('label',{class:'chk-left'},
+        h('input',{type:'checkbox',checked,onchange:e=>{
+          S.chkState[key]=e.target.checked;
+          ls.set('interlude.chk',JSON.stringify(S.chkState));
+          renderChecklist();
+        }}),
+        h('span',{class:checked?'chk-done':'',text:txt})
+      ),
+      h('button',{class:'btn xs',text:'입력창에 넣기',onclick:()=>{
+        const ta=$('#msg');
+        ta.value=(ta.value?ta.value+' ':'')+'('+txt+') ';
+        ta.focus();
+        $('#msg-cnt').textContent=ta.value.length.toLocaleString('en-US')+' / 4,000';
+      }})
+    );
+  }));
+}
+$('#g-chk-btn').addEventListener('click',()=>{S.showChecklist=!S.showChecklist;renderChecklist()});
+$('#chk-close').addEventListener('click',()=>{S.showChecklist=false;renderChecklist()});
+
+function renderGame(){
+  if(S.view!=='game'&&!S.room)return;
+  const r=S.roomDoc;
+  $('#tut-banner').hidden=!S.tutorial;
+  $('#tut-toggle-19').hidden=!!(r&&(r.mode==='omega'||(r.mode==='room'&&r.roomRule==='sex_only')));
+  $('#g-code').textContent=S.room||'';
+  const pl=$('#g-players'),pn=$('#g-panel'),meta=$('#g-meta');
+  if(!r){
+    pl.replaceChildren();meta.textContent='';
+    pn.replaceChildren(h('p',{class:'muted',text:S.roomLoaded?'방을 찾을 수 없어요.':(S.roomSlow?'연결이 늦어지고 있어요. 잠시만 기다려 주세요.':'불러오는 중…')}));
+    return;
+  }
+  const modeLabel={board:'보드게임',room:'갇힌 방',escape:'방탈출',omega:'오메가버스 전이'}[r.mode]||r.mode;
+  const safeRel=r.rel||(r.mode==='escape'?(ESCAPE_THEMES.find(t=>t.id===r.escapeTheme)||{}).title:'')||'';
+  meta.textContent=modeLabel+(safeRel?' · '+safeRel:'')+(r.adult?' · 19+':'');
+  pl.replaceChildren(pcard('a',r.hostId,r),pcard('b',r.guestId,r));
+  renderChecklist();
+  if(!r.guestId){
+    pn.replaceChildren(h('div',{class:'panel'},h('p',{class:'muted',style:'margin:0',text:'상대가 위 코드로 입장하면 시작돼요.'})));
+    return;
+  }
+  if(r.mode==='board')pn.replaceChildren(panelBoard(r));
+  else if(r.mode==='room'){pn.replaceChildren(panelRoom(r));maybeAdvance(r)}
+  else if(r.mode==='escape')pn.replaceChildren(panelEscape(r));
+  else pn.replaceChildren(panelOmega(r));
+}
+
+/* ---------- 1. BOARD GAME PANEL (3-GiveUp Limit + Back 1 Step + Retry Alone) ---------- */
+const PIPS={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+function die(v,side){
+  const d=h('div',{class:'die '+side+(v?'':' off'),role:'img','aria-label':v?('주사위 '+v):'주사위 대기'});
+  for(let i=0;i<9;i++)d.append(h('i',{class:v&&PIPS[v].includes(i)?'on':''}));
+  return d;
+}
+
+function panelBoard(r){
+  const me=activeUid(),st=S.state||{round:1,visitedTiles:[]},round=st.round||1;
+  const phase=st.boardPhase||'order',turnUid=st.turnUid||null,attempt=st.orderAttempt||1;
+  const total=r.deck.length||20;
+  const pA=S.players[r.hostId]||{},pB=S.players[r.guestId]||{};
+  const posA=pA.pos||0,posB=pB.pos||0;
+  const rollA=pA.roll&&pA.roll.round===round?pA.roll:null;
+  const rollB=pB.roll&&pB.roll.round===round?pB.roll:null;
+  const myRoll=me===r.hostId?rollA:rollB;
+  const visited=Array.isArray(st.visitedTiles)?st.visitedTiles:[];
+
+  const w=h('div',{class:'panel'});
+  w.append(h('div',{class:'ph'},
+    h('span',{class:'lab',text:'BOARD GAME · ROUND '+pad(round)}),
+    h('span',{class:'pill-tag',text:'총 '+total+'칸 · 포기 최대 3회 · 선착순 소원권'})
+  ));
+
+  w.append(h('div',{class:'brief-box'},
+    h('span',{class:'lab',text:'BOARD GAME RULE'}),
+    h('p',{text:'첫 주사위는 선공 결정용으로 두 사람이 동시에 굴립니다. 높은 숫자가 먼저 시작하고, 이후에는 선공부터 한 사람씩 번갈아 주사위를 굴려 도착한 칸의 미션을 수행합니다. 동점이면 선공 주사위만 다시 굴립니다. 미션 포기 시 1칸 후퇴하며, 포기를 3회 초과하면 즉시 패배합니다.'})
+  ));
+
+  if(pA.boardFailed || pB.boardFailed){
+    const loserName=pA.boardFailed?nameOf(r.hostId):nameOf(r.guestId);
+    const winnerName=pA.boardFailed?nameOf(r.guestId):nameOf(r.hostId);
+    w.append(h('div',{class:'mcard fail-card'},
+      h('span',{class:'lab',text:'MISSION FAILED · GAME OVER'}),
+      h('div',{class:'mtitle',text:loserName+' 미션 실패! ('+winnerName+' 승리)'}),
+      h('p',{class:'mscene',text:loserName+' 쪽이 미션 포기 한도(3회)를 모두 소진하고도 수행하지 못해 최종 미션 실패 처리되었습니다. 승리한 '+winnerName+' 쪽이 소원권을 획득합니다.'}),
+      h('div',{class:'row'},
+        h('button',{class:'btn sm',text:'보드게임 처음부터 다시 하기',onclick:()=>resetBoardGame()})
+      )
+    ));
+    return w;
+  }
+
+  if(posA>=total || posB>=total){
+    const winnerName=posA>=total&&posB>=total
+      ?(nameOf(r.hostId)+' & '+nameOf(r.guestId)+' (공동 완주)')
+      :(posA>=total?nameOf(r.hostId):nameOf(r.guestId));
+    w.append(h('div',{class:'mcard'},
+      h('span',{class:'lab',text:'FINISH · WINNER'}),
+      h('div',{class:'mtitle',text:winnerName+' 먼저 골인! 소원권 1회 획득'}),
+      h('p',{class:'mscene',text:'20칸 완주에 성공했습니다. 승자는 상대에게 원하는 소원 한 가지를 요청할 수 있으며, 채팅창에서 소원권을 사용해 역극을 이어가세요.'}),
+      h('div',{class:'row'},
+        h('button',{class:'btn sm',text:'보드게임 처음부터 다시 하기',onclick:()=>resetBoardGame()})
+      )
+    ));
+  }
+
+  if(phase==='order'){
+    const orderA=pA.orderRoll&&pA.orderRoll.attempt===attempt?pA.orderRoll:null;
+    const orderB=pB.orderRoll&&pB.orderRoll.attempt===attempt?pB.orderRoll:null;
+    const myOrder=me===r.hostId?orderA:orderB;
+    const bothOrder=!!(orderA&&orderB);
+    w.append(h('div',{class:'mcard'},
+      h('span',{class:'lab',text:'FIRST ROLL · 선공 결정'}),
+      h('div',{class:'mtitle',text:bothOrder&&orderA.v===orderB.v?'동점입니다. 선공 주사위를 다시 굴립니다.':'높은 숫자가 먼저 시작합니다.'}),
+      h('div',{class:'dice-pair'},
+        h('div',{class:'die-unit'},die(orderA?orderA.v:null,'a'),h('span',{class:'mono',style:'font-size:11px',text:'A · '+nameOf(r.hostId)})),
+        h('div',{class:'die-unit'},die(orderB?orderB.v:null,'b'),h('span',{class:'mono',style:'font-size:11px',text:'B · '+nameOf(r.guestId)}))
+      ),
+      h('div',{class:'row'},
+        h('button',{class:'btn sm pri',disabled:!!myOrder,text:myOrder?('선공 주사위 '+myOrder.v+' 완료'):'선공 주사위 굴리기',onclick:()=>doBoardOrderRoll(attempt,r)}),
+        h('span',{class:'muted',style:'font-size:12.5px',text:myOrder?(bothOrder?'선공을 정하는 중…':'상대의 선공 주사위를 기다리는 중…'):'이 주사위로는 이동하지 않습니다.'})
+      )
+    ));
+    if(bothOrder)maybeResolveBoardOrder(r,attempt,orderA,orderB);
+  }else{
+    const actorId=turnUid||r.hostId;
+    const actorP=actorId===r.hostId?pA:pB;
+    const actorSide=actorId===r.hostId?'a':'b';
+    const actorPos=actorP.pos||0;
+    const actorRoll=actorP.roll&&actorP.roll.round===round?actorP.roll:null;
+    const isMyTurn=me===actorId;
+    const canAct=isMyTurn||S.tutorial;
+
+    w.append(h('div',{class:'dice-area'},
+      h('div',{class:'mcard-top'},
+        h('div',{class:'mtitle',text:nameOf(actorId)+'의 '+round+'번째 턴'}),
+        h('span',{class:'pill-tag',text:isMyTurn?'MY TURN':'WAIT'})
+      ),
+      round===1?h('div',{class:'brief-box'},
+        h('span',{class:'lab',text:'선공 결정 결과'}),
+        h('p',{text:nameOf(r.hostId)+' '+((pA.orderRoll&&pA.orderRoll.v)||'-')+' · '+nameOf(r.guestId)+' '+((pB.orderRoll&&pB.orderRoll.v)||'-')+' → '+nameOf(actorId)+' 선공'})
+      ):null,
+      h('div',{class:'dice-pair'},
+        h('div',{class:'die-unit'},die(actorRoll?actorRoll.v:null,actorSide),h('span',{class:'mono',style:'font-size:11px',text:nameOf(actorId)+' · '+actorPos+'칸'}))
+      ),
+      h('div',{class:'row'},
+        h('button',{class:'btn sm pri',disabled:!canAct||!!actorRoll||posA>=total||posB>=total,text:actorRoll?('주사위 '+actorRoll.v+' · 이동 완료'):(isMyTurn?'내 턴 주사위 굴리기':(S.tutorial?'상대 턴 자동 진행':'상대 턴 진행 중…')),onclick:()=>doBoardTurnRoll(round,total,r)}),
+        actorRoll&&canAct&&posA<total&&posB<total
+          ?h('button',{class:'btn sm slate',text:'미션 수행 완료 · 상대 턴으로 →',onclick:()=>nextBoardTurn(round,r)})
+          :h('span',{class:'muted',style:'font-size:12.5px',text:actorRoll?'미션 수행이 끝나면 다음 턴으로 넘겨 주세요.':(isMyTurn?'주사위를 굴릴 차례예요.':'상대가 주사위를 굴리고 미션을 수행하는 중입니다.')})
+      )
+    ));
+
+    if(actorRoll){
+      const idx=Math.max(0,Math.min(total-1,actorPos-1));
+      const tile=r.deck[idx];
+      const gu=actorP.giveups||0;
+      const card=h('div',{class:'task-card '+actorSide},
+        h('div',{class:'task-who'},h('span',{text:'CURRENT PLAYER · '+nameOf(actorId)}),h('span',{text:'포기 '+gu+'/3회'})),
+        h('div',{class:'task-pos',text:actorPos+'칸 도착'+(actorP.retrySolo?' (1칸 후퇴 · 단독 재수행 중)':' (주사위 +'+actorRoll.v+')')}),
+        actorP.retrySolo?h('div',{class:'retry-tag',text:'[패널티] 미션 포기로 1칸 뒤로 물러났습니다. 이 칸의 미션을 혼자 수행하세요!'}):null,
+        h('div',{class:'task-body',text:tile?tile.text:''})
+      );
+      if(canAct&&actorPos<total){
+        card.append(h('div',{class:'row',style:'margin-top:4px'},h('button',{
+          class:'btn xs warn',
+          text:gu>=3?'포기 한도 초과 (미션 실패 처리)':'미션 못하겠음 (1칸 후퇴 · '+(gu+1)+'/3)',
+          onclick:()=>{
+            const nextGu=gu+1;
+            const msg=nextGu>3?'이미 포기 3회를 모두 사용했습니다. 한 번 더 포기하면 즉시 패배합니다. 포기하시겠어요?':'1칸 뒤로 돌아가 그 칸의 미션을 혼자 수행합니다. (포기 누적 '+nextGu+'/3회)';
+            askConfirm('보드게임 미션 포기',msg,'포기하기',()=>giveUpBoardMission(total,actorId));
+          }
+        })));
+      }
+      w.append(card);
+    }
+  }
+
+  const boardWrap=h('div',{class:'board-wrap'},
+    h('div',{class:'sec-head',style:'padding-bottom:6px'},
+      h('span',{class:'lab',text:'전체 보드판 ('+total+'칸)'}),
+      h('span',{class:'sec-code',text:'도착한 칸만 공개 · 미도착/통과 칸은 ???'})
+    ),
+    h('div',{class:'board-pos-bar'},
+      h('div',{text:'[A] '+nameOf(r.hostId)+': '+(posA===0?'출발(START)':posA+'칸')+' (포기 '+(pA.giveups||0)+'/3)'}),
+      h('div',{text:'[B] '+nameOf(r.guestId)+': '+(posB===0?'출발(START)':posB+'칸')+' (포기 '+(pB.giveups||0)+'/3)'})
+    ),
+    h('div',{class:'tile-grid'},...r.deck.map((item,idx)=>{
+      const num=idx+1;
+      const isA=posA===num,isB=posB===num,isFin=num===total;
+      const isRevealed=visited.includes(num) || isA || isB;
+      const cls='tile'+(isRevealed?' visited':'')+(isA&&isB?' cur-both':(isA?' cur-a':(isB?' cur-b':'')))+(isFin?' finish':'');
+      const pawns=h('div',{class:'tile-pawns'});
+      if(isA)pawns.append(h('span',{class:'pawn a',text:'A'}));
+      if(isB)pawns.append(h('span',{class:'pawn b',text:'B'}));
+      return h('div',{class:cls},
+        h('div',{class:'tile-top'},
+          h('span',{text:isFin?('20 · FINISH'):pad(num)}),
+          pawns
+        ),
+        isRevealed
+          ? h('div',{class:'tile-txt',text:item.text})
+          : h('div',{class:'tile-txt hid',text:'???'})
+      );
+    }))
+  );
+  w.append(boardWrap);
+  return w;
+}
+
+async function doBoardOrderRoll(attempt,r){
+  const me=activeUid(),v=1+Math.floor(Math.random()*6);
+  if(S.tutorial){
+    const myP=S.players[S._tutMyUid],otP=S.players[S._tutOtUid];
+    myP.orderRoll={attempt,v};
+    otP.orderRoll={attempt,v:1+Math.floor(Math.random()*6)};
+    renderGame();return;
+  }
+  await safe(async()=>{await S.db.doc(P.player(S.room,me)).update({orderRoll:{attempt,v}});return true});
+}
+
+async function maybeResolveBoardOrder(r,attempt,a,b){
+  const key='order:'+attempt+':'+a.v+':'+b.v;
+  if(S.adv[key])return;
+  if(S.tutorial){
+    S.adv[key]=1;
+    if(a.v===b.v){
+      S.state.orderAttempt=attempt+1;
+    }else{
+      S.state.boardPhase='play';S.state.turnUid=a.v>b.v?r.hostId:r.guestId;S.state.round=1;
+    }
+    setTimeout(()=>renderGame(),350);return;
+  }
+  if(r.hostId!==S.uid)return;
+  S.adv[key]=1;
+  await safe(async()=>{
+    if(a.v===b.v)await S.db.doc(P.state(S.room)).update({orderAttempt:attempt+1});
+    else await S.db.doc(P.state(S.room)).update({boardPhase:'play',turnUid:a.v>b.v?r.hostId:r.guestId,round:1});
+    return true;
+  });
+}
+
+async function doBoardTurnRoll(round,total,r){
+  const me=activeUid();
+  const actorId=S.tutorial?(S.state.turnUid||r.hostId):me;
+  if(!S.tutorial&&S.state.turnUid!==me)return;
+  const v=1+Math.floor(Math.random()*6),pObj=S.players[actorId]||{};
+  const nextPos=Math.min(total,(pObj.pos||0)+v);
+  const vis=new Set((S.state&&S.state.visitedTiles)||[]);vis.add(nextPos);
+  if(S.tutorial){
+    pObj.roll={round,v};pObj.pos=nextPos;pObj.retrySolo=false;S.state.visitedTiles=Array.from(vis);renderGame();return;
+  }
+  await safe(async()=>{
+    await S.db.doc(P.player(S.room,actorId)).update({roll:{round,v},pos:nextPos,retrySolo:false});
+    await S.db.doc(P.state(S.room)).update({visitedTiles:Array.from(vis)});
+    return true;
+  });
+}
+
+async function giveUpBoardMission(total,actorId){
+  const me=actorId||activeUid();
+  const pObj=S.players[me]||{};
+  const nextGu=(pObj.giveups||0)+1;
+  const failed=nextGu>3;
+  const backPos=Math.max(1,(pObj.pos||1)-1);
+
+  if(S.tutorial){
+    pObj.giveups=nextGu;
+    if(failed){
+      pObj.boardFailed=true;
+      toast('포기 3회 초과로 미션 실패 처리되었습니다.');
+    }else{
+      pObj.pos=backPos;
+      pObj.retrySolo=true;
+      const vis=new Set(S.state.visitedTiles||[]);
+      vis.add(backPos);
+      S.state.visitedTiles=Array.from(vis);
+      toast('1칸 후퇴('+backPos+'칸)했습니다. 해당 칸 미션을 혼자 한 번 더 수행하세요! (포기 '+nextGu+'/3)');
+    }
+    renderGame();return;
+  }
+
+  const vis=new Set((S.state&&S.state.visitedTiles)||[]);
+  vis.add(backPos);
+  await safe(async()=>{
+    await S.db.doc(P.player(S.room,me)).update({
+      giveups:nextGu,
+      boardFailed:failed,
+      pos:failed?(pObj.pos||0):backPos,
+      retrySolo:!failed
+    });
+    await S.db.doc(P.state(S.room)).update({visitedTiles:Array.from(vis)});
+    return true;
+  });
+}
+
+async function nextBoardTurn(round,r){
+  if(!S.state||(S.state.round||1)!==round)return;
+  const actorId=S.state.turnUid||r.hostId;
+  const nextUid=actorId===r.hostId?r.guestId:r.hostId;
+  if(!S.tutorial&&actorId!==S.uid)return;
+  if(S.tutorial){
+    S.state.round=round+1;
+    S.state.turnUid=nextUid;
+    S.players[actorId].retrySolo=false;
+    renderGame();return;
+  }
+  await safe(async()=>{
+    await S.db.doc(P.state(S.room)).update({round:round+1,turnUid:nextUid});
+    await S.db.doc(P.player(S.room,actorId)).update({retrySolo:false});
+    return true;
+  });
+}
+
+async function resetBoardGame(){
+  if(S.tutorial){
+    S.state.round=1;S.state.visitedTiles=[];S.state.boardPhase='order';S.state.turnUid=null;S.state.orderAttempt=(S.state.orderAttempt||1)+1;
+    [S._tutMyUid,S._tutOtUid].forEach(id=>{
+      S.players[id].pos=0;S.players[id].roll=null;S.players[id].orderRoll=null;S.players[id].giveups=0;S.players[id].retrySolo=false;S.players[id].boardFailed=false;
+    });
+    renderGame();return;
+  }
+  await safe(async()=>{
+    await S.db.doc(P.state(S.room)).update({round:1,visitedTiles:[],boardPhase:'order',turnUid:null,orderAttempt:((S.state&&S.state.orderAttempt)||1)+1});
+    await S.db.doc(P.player(S.room,S.uid)).update({pos:0,roll:null,orderRoll:null,giveups:0,retrySolo:false,boardFailed:false});
+    return true;
+  });
+}
+
+/* ---------- 2. LOCKED ROOM PANEL ---------- */
+function panelRoom(r){
+  const st=S.state||{idx:0,gen:0,refusals:0,blackout:false},i=st.idx||0,gen=st.gen||0,key=gen+':'+i,deck=r.deck,me=activeUid(),oid=otherOf(r);
+  const refusals=st.refusals||0;
+  const w=h('div',{class:'panel'});
+
+  if(st.blackout||refusals>=3){
+    w.append(h('div',{class:'ph'},
+      h('span',{class:'lab',text:'BLACKOUT · ESCAPE FAILED'}),
+      h('span',{class:'refuse-meter',text:'거부 누적 3 / 3 · 영구 감금'})
+    ));
+    w.append(h('div',{class:'mcard blackout-card'},
+      h('span',{class:'lab',text:'PERMANENT LOCKDOWN'}),
+      h('div',{class:'mtitle',text:'조명이 완전히 꺼졌습니다. 이제 영원히 이 방에서 나갈 수 없습니다.'}),
+      h('p',{class:'mscene',text:'미션을 3회 이상 거부해 모든 출구가 영구 폐쇄되었습니다. 한 치 앞도 보이지 않는 어둠 속에 두 사람이 영원히 갇히게 되었습니다. (탈출 실패)'}),
+      h('div',{class:'row',style:'margin-top:6px'},
+        h('button',{class:'btn sm',text:'새 회차로 다시 시작하기',onclick:()=>restartRooms()})
+      )
+    ));
+    return w;
+  }
+
+  if(i>=deck.length){
+    w.append(h('div',{class:'ph'},h('span',{class:'lab',text:'CLEAR · ESCAPE SUCCESS'})));
+    w.append(h('div',{class:'mcard'},
+      h('div',{class:'mtitle',text:'모든 방의 미션을 완수하고 탈출했습니다.'}),
+      h('p',{class:'mscene',text:'거부 한도 내에 모든 단계를 통과해 마지막 출구가 열렸습니다. 채팅창에서 후일담을 이어가세요.'})
+    ));
+    w.append(h('div',{class:'row'},h('button',{class:'btn sm',text:'처음부터 다시',onclick:()=>restartRooms()})));
+    return w;
+  }
+
+  const c=deck[i];
+  const myP=S.players[me]||{},otP=S.players[oid]||{};
+  const mine=myP.done===key,theirs=otP.done===key;
+
+  w.append(h('div',{class:'ph'},
+    h('span',{class:'lab',text:'ROOM '+pad(i+1)+' / '+pad(deck.length)}),
+    h('div',{class:'row'},
+      r.roomRuleText?h('div',{class:'env-badge'},h('span',{text:'RULE'}),r.roomRuleText):null,
+      h('span',{class:'refuse-meter',text:'거부 누적: '+refusals+' / 3'})
+    )
+  ));
+
+  const card=h('div',{class:'mcard'});
+  if(c.stage){
+    card.append(h('div',{class:'mcard-top'},h('span',{class:'stage-badge',text:c.stage})));
+  }
+  card.append(
+    h('div',{class:'mtitle',text:c.title}),
+    h('p',{class:'mscene',text:c.scene})
+  );
+
+  if(r.adult && c.cosplay){
+    const myOutfit=myP.outfit||null;
+    const otOutfit=otP.outfit||null;
+    const myOutObj=COSPLAY_OUTFITS.find(x=>x.id===myOutfit);
+    const otOutObj=COSPLAY_OUTFITS.find(x=>x.id===otOutfit);
+
+    const cosBox=h('div',{class:'cos-box'},
+      h('span',{class:'lab',text:'양측 필수 의상 선택 (둘 다 착용해야 통과)'}),
+      h('div',{class:'cos-grid'},...COSPLAY_OUTFITS.map(o=>
+        h('button',{
+          type:'button',class:'cos-btn',
+          'aria-pressed':myOutfit===o.id?'true':'false',
+          onclick:()=>selectOutfit(o.id)
+        },
+          h('strong',{text:o.name}),
+          h('span',{class:'muted',style:'font-size:10.5px',text:o.desc})
+        )
+      )),
+      h('div',{class:'cos-status'},
+        h('div',{text:'나 ('+nameOf(me)+'): '+(myOutObj?myOutObj.name+' 착용 완료':'미선택')}),
+        h('div',{text:'상대 ('+nameOf(oid)+'): '+(otOutObj?otOutObj.name+' 착용 완료':'선택 대기 중')})
+      )
+    );
+    card.append(cosBox);
+  }
+
+  card.append(h('div',{class:'cond'},h('span',{class:'lab',text:'탈출 조건'}),h('p',{text:c.cond})));
+  w.append(card);
+
+  const cosplayReady=!(r.adult && c.cosplay) || (!!myP.outfit && !!otP.outfit);
+  w.append(h('div',{class:'row',style:'justify-content:space-between'},
+    h('div',{class:'row'},
+      h('button',{
+        class:'btn sm pri'+(mine?' on':''),
+        disabled:!cosplayReady && !mine,
+        text:mine?'달성 취소':(cosplayReady?'조건 달성':'양측 의상 착용 후 달성 가능'),
+        onclick:()=>toggleDone(key,i,!mine)
+      }),
+      h('span',{class:'muted',style:'font-size:12.5px',text:theirs?'상대는 달성했어요.':'상대는 아직이에요.'})
+    ),
+    h('button',{
+      class:'btn sm warn',
+      text:'미션 거부 ('+(refusals+1)+'/3)',
+      onclick:()=>{
+        const nextRef=refusals+1;
+        const msg=nextRef>=3
+          ?'이번이 3번째 거부입니다. 거부하는 즉시 불이 꺼지고 영원히 방에서 나갈 수 없게(탈출 실패) 됩니다. 정말 거부하시겠어요?'
+          :'미션을 거부하면 누적 거부 횟수가 '+nextRef+'/3회가 됩니다. (3회 이상 거부 시 영구 감금) 정말 거부하시겠어요?';
+        askConfirm('미션 거부 확인',msg,'거부하기',()=>refuseRoomMission(i));
+      }
+    })
+  ));
+  return w;
+}
+
+async function selectOutfit(outfitId){
+  const oObj=COSPLAY_OUTFITS.find(x=>x.id===outfitId);
+  if(S.tutorial){
+    S.players[S._tutMyUid].outfit=outfitId;
+    if(!S.players[S._tutOtUid].outfit){
+      const alt=COSPLAY_OUTFITS.find(x=>x.id!==outfitId)||COSPLAY_OUTFITS[0];
+      S.players[S._tutOtUid].outfit=alt.id;
+      toast('내 의상('+(oObj?oObj.name:'')+')과 상대 의상('+alt.name+')이 착용되었습니다.');
+    }
+    renderGame();return;
+  }
+  await safe(async()=>{await S.db.doc(P.player(S.room,S.uid)).update({outfit:outfitId});return true});
+}
+
+async function refuseRoomMission(i){
+  const st=S.state||{idx:0,refusals:0};
+  const nextRef=(st.refusals||0)+1;
+  const isBlackout=nextRef>=3;
+  if(S.tutorial){
+    S.state.refusals=nextRef;
+    if(isBlackout){
+      S.state.blackout=true;
+      toast('거부 3회 누적! 조명이 꺼지고 영구 감금되었습니다.');
+    }else{
+      S.state.idx=i+1;
+      S.players[S._tutMyUid].done=null;S.players[S._tutOtUid].done=null;
+      S.players[S._tutMyUid].outfit=null;S.players[S._tutOtUid].outfit=null;
+      toast('미션을 거부했습니다. (누적 '+nextRef+'/3회)');
+    }
+    renderGame();return;
+  }
+  await safe(async()=>{
+    await S.db.doc(P.state(S.room)).update({refusals:nextRef,blackout:isBlackout,idx:isBlackout?i:(i+1)});
+    await S.db.doc(P.player(S.room,S.uid)).update({done:null,outfit:null});
+    return true;
+  });
+}
+
+async function toggleDone(key,i,on){
+  if(S.tutorial){
+    S.players[S._tutMyUid].done=on?key:null;
+    if(on){
+      S.players[S._tutOtUid].done=key;
+      toast('양측 조건 달성! 다음 방으로 이동합니다.');
+      setTimeout(()=>{
+        S.state.idx=i+1;
+        S.players[S._tutMyUid].outfit=null;
+        S.players[S._tutOtUid].outfit=null;
+        renderGame();
+      },600);
+    }
+    renderGame();return;
+  }
+  const ok=await safe(async()=>{await S.db.doc(P.player(S.room,S.uid)).update({done:on?key:null});return true});
+  if(ok&&on&&S.roomDoc){
+    const o=S.players[otherOf(S.roomDoc)];
+    if(o&&o.done===key)advanceRoom(i);
+  }
+}
+async function advanceRoom(i){
+  if(!S.state||(S.state.idx||0)!==i)return;
+  await safe(async()=>{
+    await S.db.doc(P.state(S.room)).update({idx:i+1});
+    await S.db.doc(P.player(S.room,S.uid)).update({outfit:null});
+    return true;
+  });
+}
+function maybeAdvance(r){
+  const st=S.state;if(!st||r.hostId!==S.uid||!r.guestId||S.tutorial||st.blackout)return;
+  const i=st.idx||0;if(i>=r.deck.length)return;
+  const key=(st.gen||0)+':'+i,a=S.players[r.hostId],b=S.players[r.guestId];
+  if(a&&b&&a.done===key&&b.done===key&&!S.adv[key]){S.adv[key]=1;advanceRoom(i)}
+}
+async function restartRooms(){
+  const st=S.state||{gen:0};
+  if(S.tutorial){
+    S.state.idx=0;S.state.gen=(st.gen||0)+1;S.state.giveup=false;
+    S.state.refusals=0;S.state.blackout=false;S.state.ovElapsed=0;S.state.ovTrigger=null;
+    S.players[S._tutMyUid].done=null;S.players[S._tutOtUid].done=null;
+    S.players[S._tutMyUid].outfit=null;S.players[S._tutOtUid].outfit=null;
+    S.showHint=false;renderGame();return;
+  }
+  await safe(async()=>{
+    await S.db.doc(P.state(S.room)).update({
+      idx:0,gen:(st.gen||0)+1,giveup:false,refusals:0,blackout:false,ovElapsed:0,ovTrigger:null
+    });
+    await S.db.doc(P.player(S.room,S.uid)).update({done:null,outfit:null});
+    return true;
+  });
+}
+
+/* ---------- 3. ESCAPE ROOM PANEL ---------- */
+function checkEscapeAnswer(input,expected){
+  const norm=s=>String(s||'').trim().toUpperCase().replace(/\s+/g,'');
+  const u=norm(input);
+  if(!u)return false;
+  return String(expected||'').split('|').some(alt=>norm(alt)===u);
+}
+
+function panelEscape(r){
+  const st=S.state||{idx:0,gen:0,giveup:false},i=st.idx||0,deck=r.deck;
+  const w=h('div',{class:'panel'});
+  if(i>=deck.length){
+    const isTentacle=r.escapeTheme==='tentacle_19';
+    w.append(h('div',{class:'ph'},h('span',{class:'lab',text:'ESCAPE COMPLETE'})));
+    w.append(h('div',{class:'mcard'},
+      h('div',{class:'mtitle',text:isTentacle?'그런 테마는 없었는데요.':'모든 방탈출 스테이지를 클리어했습니다.'}),
+      h('p',{class:'mscene',text:isTentacle
+        ?'출구를 통과하자 평범한 로비였다. 두 사람이 직원에게 생체 실험 구역의 촉수 장치에 관해 항의하거나 묻자, 직원은 당황한 얼굴로 예약 내역을 다시 확인했다. “저희 매장에는 그런 방도, 그런 테마도 운영한 적이 없는데요.” 돌아본 복도에는 방금 나온 문조차 사라져 있다. 제어자의 손목에는 검은 링 자국이, 피실험자의 몸에는 촉수가 감겼던 희미한 흔적이 그대로 남아 있었다.'
+        :'단서와 선택을 따라 최종 출구로 빠져나왔습니다. 방 안에서 새로 드러난 감정이나 설정을 이어 후일담을 나눠 보세요.'})
+    ));
+    w.append(h('div',{class:'row'},h('button',{class:'btn sm',text:'처음부터 다시 도전',onclick:()=>restartRooms()})));
+    return w;
+  }
+
+  const c=deck[i];
+  const gaveUp=!!st.giveup;
+  w.append(h('div',{class:'ph'},
+    h('span',{class:'lab',text:'STAGE '+pad(i+1)+' / '+pad(deck.length)}),
+    h('span',{class:'pill-tag',text:gaveUp?'EMERGENCY EXIT':'PUZZLE & ACTION'})
+  ));
+
+  const card=h('div',{class:'mcard'+(gaveUp?' giveup-card':'')},
+    h('div',{class:'mcard-top'},
+      h('div',{class:'mtitle',text:c.title}),
+      h('button',{class:'btn xs',text:S.showHint?'힌트 닫기':'힌트 보기',onclick:()=>{S.showHint=!S.showHint;renderGame()}})
+    ),
+    h('p',{class:'mscene',text:c.scene||''}),
+    Number.isFinite(c.gauge)?h('div',{class:'time-meter'},
+      h('span',{text:'절정 게이지 · '+c.gauge+'%'}),
+      h('span',{class:'mono',text:c.gauge>=100?'UNLOCK READY':'CONTROL ACTIVE'})
+    ):null,
+    c.rp?h('div',{class:'brief-box'},
+      h('span',{class:'lab',text:'역극 소재'}),
+      h('p',{text:c.rp})
+    ):null,
+    h('div',{class:'clue-box'},
+      h('span',{class:'lab',text:'단서'}),
+      h('p',{style:'margin:0;font-size:13.5px',text:c.clue||'주변을 자세히 살펴보세요.'})
+    ),
+    c.actionMission?h('div',{class:'brief-box'},
+      h('span',{class:'lab',text:'진행 조건'}),
+      h('p',{text:c.actionMission})
+    ):null
+  );
+
+  if(S.showHint){
+    card.append(h('div',{class:'hint-box'},h('b',{text:'[힌트] '}),c.hint||'단서의 핵심 숫자나 영단어를 조합해 보세요.'));
+  }
+
+  if(gaveUp){
+    card.append(h('div',{class:'giveup-ending'},
+      h('b',{text:'[중도 포기 · 비상 탈출] '}),
+      c.giveup||'결국 암호를 풀지 못한 채 비상 탈출 레버를 당겨 방을 빠져나왔다.'
+    ));
+    card.append(h('div',{class:'row'},
+      h('button',{class:'btn sm pri',text:'다음 방으로 이동 →',onclick:()=>advanceEscape(i)})
+    ));
+  }else{
+    const ansIn=h('input',{placeholder:'정답 입력 (숫자 또는 영문)',autocomplete:'off'});
+    const submitAns=async()=>{
+      const val=ansIn.value;
+      if(!val.trim()){toast('정답을 입력해 주세요.');return}
+      if(checkEscapeAnswer(val,c.answer)){
+        toast('정답입니다. 잠금이 해제되었습니다.');
+        S.showHint=false;
+        await advanceEscape(i);
+      }else{
+        toast('오답입니다. 힌트를 확인하거나 다시 추리해 보세요.');
+      }
+    };
+    ansIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitAns()}});
+    card.append(
+      h('div',{class:'esc-solve'},
+        ansIn,
+        h('button',{class:'btn sm pri',text:'잠금 해제',onclick:submitAns})
+      ),
+      h('div',{class:'row',style:'justify-content:space-between;margin-top:4px'},
+        h('span',{class:'muted',style:'font-size:12px',text:'막히면 상단 [힌트 보기]를 쓰거나 중도 포기할 수 있습니다.'}),
+        h('button',{class:'btn xs warn',text:'중도 포기하기',onclick:()=>{
+          askConfirm('방탈출 중도 포기','이 방의 퍼즐을 포기하고 비상 탈출 엔딩으로 넘어가시겠어요?','중도 포기',()=>giveUpEscape());
+        }})
+      )
+    );
+  }
+  w.append(card);
+  return w;
+}
+
+async function advanceEscape(i){
+  S.showHint=false;
+  if(S.tutorial){
+    S.state.idx=i+1;S.state.giveup=false;
+    renderGame();return;
+  }
+  await safe(async()=>{await S.db.doc(P.state(S.room)).update({idx:i+1,giveup:false});return true});
+}
+async function giveUpEscape(){
+  if(S.tutorial){
+    S.state.giveup=true;
+    renderGame();return;
+  }
+  await safe(async()=>{await S.db.doc(P.state(S.room)).update({giveup:true});return true});
+}
+
+/* ---------- 4. OMEGAVERSE DROP PANEL ---------- */
+function panelOmega(r){
+  const st=S.state||{idx:0,gen:0,ovElapsed:0,ovTrigger:null},i=st.idx||0,deck=r.deck;
+  const me=activeUid(),oid=otherOf(r);
+  const myP=S.players[me]||{},otP=S.players[oid]||{};
+  const myTr=myP.trait==='omega'?'omega':'alpha';
+  const otTr=otP.trait==='omega'?'omega':'alpha';
+  const elapsed=st.ovElapsed||0;
+
+  const pairCombo=(myTr==='alpha'&&otTr==='omega')||(myTr==='omega'&&otTr==='alpha')
+    ?'알파 × 오메가 (극성 페로몬 공명)'
+    :(myTr==='alpha'&&otTr==='alpha'
+      ?'알파 × 알파 (지배욕과 페로몬 충돌)'
+      :'오메가 × 오메가 (달콤한 페로몬과 이중 발열)');
+
+  const w=h('div',{class:'panel'});
+  if(i>=deck.length){
+    w.append(h('div',{class:'ph'},h('span',{class:'lab',text:'OMEGAVERSE DROP · COMPLETE'})));
+    w.append(h('div',{class:'mcard'},
+      h('div',{class:'mtitle',text:'원래 세상으로 돌아왔다.'}),
+      h('p',{class:'mscene',text:'전이되기 직전의 장소와 시간으로 돌아왔습니다. 오메가버스에서 있었던 기억과 몸에 남은 흔적은 사라지지 않습니다.'})
+    ));
+    w.append(h('div',{class:'row'},h('button',{class:'btn sm',text:'처음부터 다시 시작',onclick:()=>restartRooms()})));
+    return w;
+  }
+  w.append(h('div',{class:'ph'},
+    h('span',{class:'lab',text:'OMEGAVERSE DROP · PHASE '+pad(i+1)+' / '+pad(deck.length)}),
+    h('span',{class:'pill-tag',text:pairCombo})
+  ));
+
+  w.append(h('div',{class:'ov-status-bar'},
+    h('div',{class:'ov-trait-box'},
+      h('div',{class:'ov-trait-head'},
+        h('strong',{style:'font-size:13px',text:nameOf(me)+' (나)'}),
+        h('span',{class:'trait-pill'+(myTr==='omega'?' omega':''),text:myTr==='omega'?'오메가 (Ω)':'알파 (α)'})
+      ),
+      h('div',{class:'row',style:'margin-top:4px'},
+        h('button',{class:'btn xs'+(myTr==='alpha'?' pri':''),text:'알파 설정',onclick:()=>setMyTrait('alpha')}),
+        h('button',{class:'btn xs'+(myTr==='omega'?' pri':''),text:'오메가 설정',onclick:()=>setMyTrait('omega')})
+      )
+    ),
+    h('div',{class:'ov-trait-box'},
+      h('div',{class:'ov-trait-head'},
+        h('strong',{style:'font-size:13px',text:nameOf(oid)+' (상대)'}),
+        h('span',{class:'trait-pill'+(otTr==='omega'?' omega':''),text:otTr==='omega'?'오메가 (Ω)':'알파 (α)'})
+      ),
+      h('span',{class:'muted',style:'font-size:11.5px;margin-top:4px',text:otTr==='omega'?'페로몬 감응 · 히트사이클 잠재':'페로몬 압박 · 러트 잠재'})
+    )
+  ));
+
+  const hoursPassed=(elapsed+1)*2;
+  const trigger=st.ovTrigger;
+  w.append(h('div',{class:'time-meter'},
+    h('span',{text:'세계관 전이 경과 시간: 약 '+hoursPassed+'시간 경과 (페로몬 농도 상승 중)'}),
+    h('button',{class:'btn xs slate',text:'시간 경과 / 랜덤 발현 판정',onclick:()=>advanceOmegaTime(i,deck.length)})
+  ));
+
+  if(trigger){
+    const targetName=nameOf(trigger.targetId);
+    const isOmega=trigger.trait==='omega';
+    const cycleName=isOmega?'돌발 히트사이클 (HEAT CYCLE)':'돌발 러트 (RUT CYCLE)';
+    const cycleDesc=isOmega
+      ?targetName+'에게 갑작스러운 히트사이클이 찾아왔습니다. 체온이 급격히 오르고 달콤한 오메가 페로몬이 실내를 가득 채워 이성을 유지하기 어렵습니다.'
+      :targetName+'에게 갑작스러운 러트(발정기)가 터졌습니다. 거친 호흡과 함께 짙은 알파 페로몬이 폭주하며 상대를 독점하려는 본능이 극대화됩니다.';
+    w.append(h('div',{class:'heat-alert'},
+      h('div',{class:'heat-alert-title'},h('span',{text:'[돌발 · '+cycleName+']'})),
+      h('p',{text:cycleDesc})
+    ));
+  }
+
+  const c=deck[i];
+  w.append(h('div',{class:'mcard'},
+    h('div',{class:'mcard-top'},
+      h('div',{class:'mtitle',text:c.title}),
+      h('span',{class:'env-badge'},h('span',{text:'WORLD'}),'오메가버스 전이')
+    ),
+    h('p',{class:'mscene',text:c.scene}),
+    c.event?h('div',{class:'brief-box'},
+      h('span',{class:'lab',text:'추가 변수'}),
+      h('p',{text:c.event})
+    ):null,
+    h('div',{class:'cond'},h('span',{class:'lab',text:'상황 미션'}),h('p',{text:c.cond}))
+  ));
+
+  w.append(h('div',{class:'row'},
+    h('button',{class:'btn sm pri',text:'다음 시간대 / 다음 미션 →',onclick:()=>advanceOmegaTime(i,deck.length)})
+  ));
+  return w;
+}
+
+async function setMyTrait(tr){
+  S.myTrait=tr;
+  if(S.tutorial){
+    S.players[S._tutMyUid].trait=tr;
+    renderGame();return;
+  }
+  await safe(async()=>{await S.db.doc(P.player(S.room,S.uid)).update({trait:tr});return true});
+}
+
+async function advanceOmegaTime(i,len){
+  const st=S.state||{ovElapsed:0};
+  const nextElapsed=(st.ovElapsed||0)+1;
+  const r=S.roomDoc;
+  let ovTrigger=null;
+  if(r&&r.hostId&&r.guestId && (nextElapsed>=1 && Math.random()<0.65)){
+    const targetId=Math.random()<0.5?r.hostId:r.guestId;
+    const tTrait=(S.players[targetId]&&S.players[targetId].trait)||'omega';
+    ovTrigger={targetId,trait:tTrait,step:nextElapsed};
+    toast(nameOf(targetId)+'에게 '+(tTrait==='omega'?'히트사이클':'러트')+'가 발현되었습니다!');
+  }
+  if(S.tutorial){
+    S.state.idx=i+1;
+    S.state.ovElapsed=nextElapsed;
+    S.state.ovTrigger=ovTrigger;
+    renderGame();return;
+  }
+  await safe(async()=>{
+    await S.db.doc(P.state(S.room)).update({idx:i+1,ovElapsed:nextElapsed,ovTrigger});
+    return true;
+  });
+}
+
+/* profile viewer */
+function openProf(id){
+  const p=S.players[id];if(!p)return;
+  $('#p-ava').replaceChildren();
+  if(p.avatar)$('#p-ava').append(h('img',{src:p.avatar,alt:p.name}));
+  else $('#p-ava').textContent=(p.name||'?').slice(0,1);
+  $('#p-name').textContent=p.name||'이름 없음';
+  $('#p-memo').textContent=p.memo||'';
+  $('#p-memo').hidden=!p.memo;
+  $('#p-body').textContent=p.profile||'프로필이 비어 있어요.';
+  $('#ov-prof').hidden=false;
+}
+$('#p-close').addEventListener('click',()=>{$('#ov-prof').hidden=true});
+
+/* ---------- chat ---------- */
+function setTab(t){
+  S.tab=t;
+  $('#t-rp').setAttribute('aria-selected',t==='rp'?'true':'false');
+  $('#t-ooc').setAttribute('aria-selected',t==='ooc'?'true':'false');
+  $('#msg').placeholder=t==='rp'?'캐릭터로 말하기 · 행동 지문은 (괄호) 안에 적어 주세요':'오너로 말하기';
+}
+$('#t-rp').addEventListener('click',()=>{setTab('rp');renderChat(true)});
+$('#t-ooc').addEventListener('click',()=>{setTab('ooc');renderChat(true)});
+
+function renderFormattedBody(text){
+  const box=h('div',{class:'msg-b'});
+  const raw=String(text||'');
+  const parts=raw.split(/(\([^()\n]+\)|（[^（）\n]+）)/g);
+  parts.forEach(part=>{
+    if(!part)return;
+    if((part.startsWith('(')&&part.endsWith(')'))||(part.startsWith('（')&&part.endsWith('）'))){
+      box.append(h('span',{class:'rp-act',text:part}));
+    }else{
+      box.append(document.createTextNode(part));
+    }
+  });
+  return box;
+}
+
+function msgNode(m){
+  const myId=activeUid();
+  const side=S.roomDoc&&m.by===S.roomDoc.hostId?'a':'b',mine=m.by===myId;
+  const pInfo=S.players[m.by]||{};
+  const avaUrl=m.avatar||pInfo.avatar||null;
+
+  const who=h('div',{class:'msg-who'},
+    h('span',{text:m.name||''}),
+    h('span',{class:'msg-time',text:fmtTime(m.ts)+(m.edited?' (수정됨)':'')})
+  );
+
+  const head=h('div',{class:'msg-h'},who);
+  if(mine){
+    const acts=h('div',{class:'msg-acts'},
+      h('button',{type:'button',text:'수정',onclick:()=>{S.editingMsgId=m.id;renderChat()}}),
+      h('button',{type:'button',class:'del',text:'삭제',onclick:()=>{
+        askConfirm('지문 삭제','이 메시지를 정말 삭제하시겠어요?','삭제',()=>delMsg(m.id));
+      }})
+    );
+    head.append(acts);
+  }
+
+  const main=h('div',{class:'msg-main'},head);
+  if(S.editingMsgId===m.id){
+    const edTa=h('textarea',{rows:3,maxlength:4000});
+    edTa.value=m.text||'';
+    const saveEd=async()=>{
+      const next=edTa.value.trim();
+      if(!next){toast('내용을 입력해 주세요.');return}
+      await updateMsg(m.id,next);
+    };
+    edTa.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();saveEd()}});
+    main.append(h('div',{class:'msg-edit-box'},
+      edTa,
+      h('div',{class:'row',style:'justify-content:flex-end'},
+        h('button',{type:'button',class:'btn xs',text:'취소',onclick:()=>{S.editingMsgId=null;renderChat()}}),
+        h('button',{type:'button',class:'btn xs pri',text:'저장',onclick:saveEd})
+      )
+    ));
+  }else{
+    main.append(m.ch==='rp'?renderFormattedBody(m.text):h('div',{class:'msg-b',text:m.text}));
+  }
+
+  const row=h('div',{class:'msg '+side+(mine?' me':'')});
+  if(m.ch==='rp')row.append(avatarNode(avaUrl,m.name,'sm'));
+  row.append(main);
+  return row;
+}
+
+function renderChat(force){
+  const log=$('#log');
+  const near=log.scrollHeight-log.scrollTop-log.clientHeight<90;
+  const list=S.msgs.filter(m=>m.ch===S.tab);
+  log.replaceChildren(...(list.length?list.map(msgNode):[h('p',{class:'muted empty',text:S.tab==='rp'?'아직 대사가 없어요. (행동 지문)과 대사를 함께 보내 보세요.':'아직 오너 채팅이 없어요.'})]));
+  if(near||force)log.scrollTop=log.scrollHeight;
+}
+
+async function updateMsg(id,text){
+  S.editingMsgId=null;
+  if(S.tutorial){
+    const item=S.msgs.find(x=>x.id===id);
+    if(item){item.text=text;item.edited=true}
+    renderChat();toast('수정했어요.');return;
+  }
+  await safe(async()=>{
+    await S.db.doc(P.msgs(S.room)+'/'+id).update({text,edited:true,editedAt:Date.now()});
+    return true;
+  });
+}
+
+async function delMsg(id){
+  if(S.editingMsgId===id)S.editingMsgId=null;
+  if(S.tutorial){
+    S.msgs=S.msgs.filter(x=>x.id!==id);
+    renderChat();toast('삭제했어요.');return;
+  }
+  await safe(async()=>{await S.db.doc(P.msgs(S.room)+'/'+id).delete();return true});
+}
+
+async function sendMsg(){
+  const ta=$('#msg'),text=ta.value.trim();
+  if(!text||!S.room)return;
+  const ch=S.tab;
+  const myId=activeUid();
+  const mePlayer=S.players[myId]||{};
+  const name=ch==='rp'?(mePlayer.name||nameOf(myId)):'오너 '+(S.roomDoc&&S.roomDoc.hostId===myId?'A':'B');
+  ta.value='';$('#msg-cnt').textContent='0 / 4,000';
+
+  if(S.tutorial){
+    S.msgs.push({id:'tm'+Date.now(),by:myId,ch,name,avatar:mePlayer.avatar||null,text,ts:Date.now()});
+    renderChat(true);
+    return;
+  }
+  const ok=await safe(async()=>{
+    await S.db.collection(P.msgs(S.room)).add({
+      by:S.uid,ch,name,avatar:mePlayer.avatar||null,text,ts:Date.now()
+    });
+    return true;
+  },'보내지 못했어요.');
+  if(!ok){ta.value=text;$('#msg-cnt').textContent=text.length.toLocaleString('en-US')+' / 4,000'}
+}
+
+$('#btn-ins-act').addEventListener('click',()=>{
+  const ta=$('#msg');
+  const start=ta.selectionStart||0,end=ta.selectionEnd||0;
+  const sel=ta.value.slice(start,end);
+  const ins='('+(sel||'행동 묘사')+') ';
+  ta.value=ta.value.slice(0,start)+ins+ta.value.slice(end);
+  ta.focus();
+  if(!sel)ta.setSelectionRange(start+1,start+6);
+  $('#msg-cnt').textContent=ta.value.length.toLocaleString('en-US')+' / 4,000';
+});
+
+$('#compose').addEventListener('submit',e=>{e.preventDefault();sendMsg()});
+$('#msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendMsg()}});
+$('#msg').addEventListener('input',()=>{$('#msg-cnt').textContent=$('#msg').value.length.toLocaleString('en-US')+' / 4,000'});
+
+/* ---------- Copy & Backup Export ---------- */
+$('#g-copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(S.room||'');toast('코드를 복사했어요.')}
+  catch(e){toast('코드를 길게 눌러 복사해 주세요.')}
+});
+$('#g-restore-code').addEventListener('click',async()=>{
+  const code=restoreCodeOf(S.roomDoc);
+  if(!code){toast('이전 버전에서 만든 방이라 복원 코드가 없습니다. 초대 코드를 사용해 주세요.');return}
+  try{await navigator.clipboard.writeText(code);toast('로그 복원 코드를 복사했어요. 안전한 곳에 보관해 주세요.')}
+  catch(e){toast(code)}
+});
+
+async function triggerDownload(filename,content,mime){
+  try{
+    if(window.claude&&window.claude.use){
+      const dl=await window.claude.use('downloads');
+      if(dl){await dl.save({filename,data:content});return}
+    }
+  }catch(e){
+    if(e&&e.code==='declined')return;
+  }
+  const blob=new Blob([content],{type:mime||'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast(filename+' 파일을 저장했어요.');
+}
+
+$('#g-save-txt').addEventListener('click',()=>{
+  const r=S.roomDoc;
+  const modeStr=r?({board:'보드게임',room:'갇힌 방',escape:'방탈출',omega:'오메가버스 전이'}[r.mode]||''):'';
+  const lines=[
+    '========================================',
+    'INTERLUDE ARCHIVE · '+(S.room||''),
+    r?(modeStr+' · '+r.rel+(r.adult?' · 19+':'')):'',
+    '백업 일시: '+new Date().toLocaleString('ko-KR'),
+    '========================================'
+  ];
+  S.msgs.forEach(m=>{
+    const tStr=m.ts?' ('+fmtTime(m.ts)+')':'';
+    lines.push('['+(m.ch==='rp'?'캐릭터':'오너')+'] '+(m.name||'')+tStr+'\n'+m.text);
+  });
+  triggerDownload('interlude-'+(S.room||'log')+'.txt',lines.join('\n\n'),'text/plain;charset=utf-8');
+});
+
+$('#g-save-html').addEventListener('click',()=>{
+  const r=S.roomDoc;
+  const modeStr=r?({board:'보드게임',room:'갇힌 방',escape:'방탈출',omega:'오메가버스 전이'}[r.mode]||''):'';
+  const fmtActionHtml=txt=>escHtml(txt).replace(/(\([^()\n]+\)|（[^（）\n]+）)/g,'<span class="act">$1</span>');
+  const msgHtml=S.msgs.map(m=>{
+    const isB=r&&m.by===r.guestId;
+    const isOoc=m.ch!=='rp';
+    const body=isOoc?escHtml(m.text):fmtActionHtml(m.text);
+    return `<div class="entry ${isB?'b':'a'} ${isOoc?'ooc':''}">
+      <div class="meta"><b>${escHtml(m.name||'')}</b><span>${isOoc?'오너 채팅':'캐릭터'} · ${fmtTime(m.ts)}</span></div>
+      <div class="body">${body}</div>
+    </div>`;
+  }).join('\n');
+
+  const doc=`<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>INTERLUDE 백업 - ${escHtml(S.room||'')}</title>
+<style>
+  body{margin:0;padding:24px 16px;background:#F5F4F0;color:#092052;font-family:'IBM Plex Sans KR',-apple-system,sans-serif;line-height:1.75}
+  .wrap{max-width:740px;margin:0 auto;background:#FAF9F6;border:1px solid #092052}
+  header{background:#FFFFFF;border-bottom:1px solid #092052;padding:20px 24px}
+  header h1{margin:0;font-size:22px;letter-spacing:.18em;font-family:Georgia,serif;color:#092052}
+  header p{margin:6px 0 0;font-size:12.5px;color:#596682}
+  .list{padding:20px 24px;display:flex;flex-direction:column;gap:14px}
+  .entry{background:#FFFFFF;border:1px solid rgba(9,32,82,.22);border-left:3.5px solid #092052;padding:12px 15px}
+  .entry.b{border-left-color:#7D3B46}
+  .entry.ooc{background:#F5F4F0;border-style:dashed}
+  .meta{display:flex;justify-content:space-between;font-size:12px;color:#596682;margin-bottom:6px}
+  .meta b{color:#092052;font-size:13.5px}
+  .body{white-space:pre-wrap;word-break:break-word;font-size:14.5px}
+  .act{font-family:'Nanum Myeongjo',Georgia,serif;font-style:italic;color:#596682;background:rgba(111,131,178,.13);padding:1px 5px}
+</style></head><body><div class="wrap">
+<header><h1>INTERLUDE</h1><p>방 코드: ${escHtml(S.room||'')} · ${escHtml(modeStr)} · ${escHtml(r?r.rel:'')}${r&&r.adult?' · 19+':''} · 백업일: ${escHtml(new Date().toLocaleString('ko-KR'))}</p></header>
+<div class="list">${msgHtml||'<p>저장된 대화가 없습니다.</p>'}</div>
+</div></body></html>`;
+  triggerDownload('interlude-'+(S.room||'log')+'.html',doc,'text/html;charset=utf-8');
+});
+
+/* ---------- editor ---------- */
+function renderEditor(){
+  const L=lib();
+  const tabs=$('#e-tabs');
+  tabs.replaceChildren(
+    h('button',{class:'chip',text:'보드게임','aria-pressed':S.edTab==='board'?'true':'false',onclick:()=>{S.edTab='board';S.edFilter='all';renderEditor()}}),
+    h('button',{class:'chip',text:'갇힌 방','aria-pressed':S.edTab==='room'?'true':'false',onclick:()=>{S.edTab='room';S.edFilter='all';renderEditor()}}),
+    h('button',{class:'chip',text:'방탈출','aria-pressed':S.edTab==='escape'?'true':'false',onclick:()=>{S.edTab='escape';S.edFilter='all';renderEditor()}})
+  );
+  const fl=[h('button',{class:'chip',text:'전체','aria-pressed':S.edFilter==='all'?'true':'false',onclick:()=>{S.edFilter='all';renderEditor()}})];
+  GEN.forEach(t=>fl.push(h('button',{class:'chip',text:t,'aria-pressed':S.edFilter===t?'true':'false',onclick:()=>{S.edFilter=t;renderEditor()}})));
+  if(!S.adultOk&&S.edTab!=='escape')fl.push(h('button',{class:'chip',text:'19+ 항목 보기',onclick:()=>needAdult(()=>renderEditor())}));
+  $('#e-filter').replaceChildren(...fl);
+
+  const items=L[S.edTab].filter(i=>{
+    if(!S.adultOk&&i.adult)return false;
+    if(S.edFilter==='all')return true;
+    return i.tag===S.edFilter||i.tag==='ALL';
+  });
+  $('#e-stat').textContent='보드게임 '+L.board.length+' · 갇힌 방 '+L.room.length+' · 방탈출 '+L.escape.length;
+  const list=$('#e-list');
+  if(!items.length){list.replaceChildren(h('p',{class:'muted',text:'항목이 없어요.'}));return}
+  list.replaceChildren(...items.map(it=>{
+    const del=h('button',{class:'btn xs warn',text:'삭제',onclick:()=>{
+      askConfirm('항목 삭제','이 콘텐츠 항목을 삭제하시겠어요?','삭제하기',()=>removeItem(it.id));
+    }});
+    let body;
+    if(S.edTab==='board')body=[h('p',{text:it.text})];
+    else if(S.edTab==='room')body=[h('p',{style:'font-weight:600',text:it.title}),h('p',{text:it.scene}),h('p',{class:'sub',text:'조건 · '+it.cond})];
+    else body=[h('p',{style:'font-weight:600',text:it.title}),h('p',{text:it.scene}),h('p',{class:'sub',text:'단서 · '+(it.clue||'')+' / 정답 · '+(it.answer||'')})];
+
+    return h('div',{class:'it'},
+      h('div',{class:'it-h'},h('span',{class:'tag'+(it.adult?' adu':''),text:it.tag+(it.adult?' · 19+':'')})),
+      body,
+      h('div',{class:'it-b'},h('button',{class:'btn xs',text:'수정',onclick:()=>openItem(it.id)}),del)
+    );
+  }));
+}
+async function saveLib(next){
+  if(!ready()){toast('로그인 연결 후 저장할 수 있어요.');return false}
+  const ok=await safe(async()=>{
+    await S.db.doc(P.user(S.uid)+'/lib').set({board:next.board,room:next.room,escape:next.escape,updatedAt:Date.now()});
+    return true;
+  });
+  if(ok){S.lib={board:next.board,room:next.room,escape:next.escape};renderEditor()}
+  return !!ok;
+}
+function cloneLib(){
+  const L=lib();
+  return{
+    board:L.board.map(x=>Object.assign({},x)),
+    room:L.room.map(x=>Object.assign({},x)),
+    escape:L.escape.map(x=>Object.assign({},x))
+  };
+}
+async function removeItem(id){const n=cloneLib();n[S.edTab]=n[S.edTab].filter(i=>i.id!==id);await saveLib(n)}
+function openItem(id){
+  S.editItem=id||null;
+  const L=lib(),it=id?L[S.edTab].find(x=>x.id===id):null,isB=S.edTab==='board',isE=S.edTab==='escape';
+  $('#i-title-h').textContent=it?'항목 수정':'새 항목';
+  const sel=$('#i-tag');
+  const opts=GEN.map(t=>h('option',{value:t+'|0',text:t}));
+  if(S.adultOk&&!isE){
+    GEN.forEach(t=>opts.push(h('option',{value:t+'|1',text:t+' (19+)'})));
+  }
+  sel.replaceChildren(...opts);
+  sel.value=it?(it.tag==='ALL'?'친구|0':it.tag+'|'+(it.adult?'1':'0')):((S.edFilter!=='all'?S.edFilter:GEN[0])+'|0');
+  $('#l-title').hidden=isB;$('#l-cond').hidden=isB;
+  $('#i-text-l').textContent=isB?'칸 질문 / 미션 내용':'지문 / 상황 설명';
+  $('#i-title').value=it&&!isB?it.title:'';
+  $('#i-text').value=it?(isB?it.text:it.scene):'';
+  $('#i-cond').value=it&&!isB?(isE?(it.answer||''):(it.cond||'')):'';
+  $('#ov-item').hidden=false;
+  setTimeout(()=>(isB?$('#i-text'):$('#i-title')).focus(),30);
+}
+$('#e-add').addEventListener('click',()=>openItem(null));
+$('#i-cancel').addEventListener('click',()=>{$('#ov-item').hidden=true});
+$('#f-item').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const isB=S.edTab==='board',isE=S.edTab==='escape';
+  const [tag,aduFlag]=$('#i-tag').value.split('|');
+  const adult=aduFlag==='1';
+  const text=$('#i-text').value.trim();
+  const title=$('#i-title').value.trim(),cond=$('#i-cond').value.trim();
+  if(!text||(!isB&&(!title||!cond))){toast('빈 칸을 채워 주세요.');return}
+  const n=cloneLib(),arr=n[S.edTab];
+  const rec=isB?{tag,adult,text}:(isE?{tag,adult:false,title,scene:text,clue:'단서를 조합해 정답을 입력하세요.',hint:'정답은 '+cond+' 입니다.',answer:cond,giveup:'비상 레버를 당겨 방을 빠져나왔습니다.'}:{tag,adult,title,scene:text,cond});
+  if(S.editItem){const k=arr.findIndex(x=>x.id===S.editItem);if(k>=0)arr[k]=Object.assign({id:S.editItem},rec)}
+  else arr.push(Object.assign({id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)},rec));
+  if(await saveLib(n))$('#ov-item').hidden=true;
+});
+$('#e-reset').addEventListener('click',()=>{
+  askConfirm('기본값 복원','직접 수정한 콘텐츠를 모두 초기화하고 기본값으로 되돌리시겠어요?','되돌리기',async()=>{
+    if(!ready()){toast('연결 중이에요.');return}
+    const ok=await safe(async()=>{await S.db.doc(P.user(S.uid)+'/lib').delete();return true});
+    if(ok){S.lib=null;renderEditor();toast('기본값으로 되돌렸어요.')}
+  });
+});
+
+/* ---------- overlays: esc ---------- */
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  ['ov-auth','ov-char','ov-item','ov-adult','ov-prof','ov-confirm'].forEach(id=>{$('#'+id).hidden=true});
+  S.pendingAdult=null;confirmCb=null;
+});
+
+/* ---------- init ---------- */
+function subUser(){
+  if(!ready())return;
+  if(S.userUnsub)S.userUnsub();S.userUnsub=S.db.collection(P.user(S.uid)).onSnapshot(q=>{
+    const cs=[],rooms=[];let lb=null;
+    q.docs.forEach(d=>{
+      const x=d.data();
+      if(d.id==='lib')lb=x;
+      else if(d.id.indexOf('char-')===0)cs.push(Object.assign({id:d.id},x));
+      else if(d.id.indexOf('room-')===0)rooms.push(Object.assign({id:d.id},x));
+    });
+    cs.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+    S.chars=cs;S.lib=lb;S.roomRefs=rooms;
+    if(!curChar())S.selChar=cs[0]?cs[0].id:null;
+    if(S.view==='lobby')renderLobby();
+    if(S.view==='editor')renderEditor();
+  },e=>{console.error(e)});
+}
+async function init(){ls.del('interlude.users');ls.del('interlude.account');S.initDone=true;renderLobby();try{if((await sb.auth.getSession()).data.session)await activate();}catch(e){toast(e.message);}}
+init();
+})();
+</script>
+</body>
+</html>
