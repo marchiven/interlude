@@ -1918,7 +1918,7 @@ function renderRoomList(){
       h('div',{style:'font-weight:700;margin-top:3px',text:roomPairName(x)+' 방'})
     ),
     h('span',{class:'sp'}),
-    h('button',{class:'btn xs pri',text:'열기',onclick:()=>joinRoom(x.code,false)}),
+    h('button',{class:'btn xs pri',text:'열기',onclick:()=>openSavedRoom(x)}),
     h('button',{class:'btn xs',text:'코드 복사',onclick:async()=>{try{await navigator.clipboard.writeText(x.code);toast('초대 코드를 복사했어요.')}catch(e){}}}),
     x.restoreKey?h('button',{class:'btn xs slate',text:'복원코드',onclick:async()=>{try{await navigator.clipboard.writeText(restoreCodeOf(x));toast('로그 복원 코드를 복사했어요.')}catch(e){}}}):null,
     h('button',{class:'btn xs warn',text:'방 나가기',onclick:()=>confirmLeaveRoom(x)})
@@ -1932,6 +1932,16 @@ function confirmLeaveRoom(room){
     '방 나가기',
     ()=>removeRoomRef(room.code)
   );
+}
+
+function openSavedRoom(room){
+  if(!ready()){
+    toast('로그인 연결을 확인해 주세요.');
+    return;
+  }
+  // 마이 세션에 이미 저장된 방은 서버 함수 재확인을 기다리지 않고
+  // 저장된 방 정보로 화면부터 연 뒤 최신 데이터는 백그라운드에서 동기화합니다.
+  enterRoom(room.code,{room});
 }
 
 function renderModes(){
@@ -2292,13 +2302,20 @@ function leaveRoom(){
   S.room=null;S.roomDoc=null;S.roomLoaded=false;S.roomSlow=false;S.tutorial=false;
   S.players={};S.state=null;S.msgs=[];S.adv={};S.editingMsgId=null;S.showHint=false;S.showChecklist=false;
 }
-function enterRoom(code){
+function enterRoom(code,initial){
   leaveRoom();
   S.room=code;S.tab='rp';ls.set('interlude.room',code);
+  if(initial&&initial.room){
+    S.roomDoc=initial.room;
+    S.roomLoaded=true;
+  }
+  if(initial&&initial.state)S.state=initial.state;
+  if(initial&&initial.players)S.players=initial.players;
+  if(initial&&initial.msgs)S.msgs=initial.msgs;
   show('game');
   setTab('rp');
   renderGame();renderChat();
-  S.slowT=setTimeout(()=>{if(!S.roomLoaded){S.roomSlow=true;renderGame()}},10000);
+  if(!S.roomLoaded)S.slowT=setTimeout(()=>{if(!S.roomLoaded){S.roomSlow=true;renderGame()}},10000);
   const onErr=e=>{console.error(e);if(S.view==='game')toast('연결이 끊겼어요. 로비로 나갔다가 다시 들어와 주세요.')};
   S.unsubs.push(S.db.doc(P.room(code)).onSnapshot(s=>{S.roomDoc=s.exists?s.data():null;S.roomLoaded=true;renderGame()},onErr));
   S.unsubs.push(S.db.collection(P.players(code)).onSnapshot(q=>{const m={};q.docs.forEach(d=>{m[d.id]=d.data()});S.players=m;renderGame()},onErr));
