@@ -245,7 +245,7 @@ h2{font-size:19px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em
 .sw span{font-family:var(--m);font-weight:600;letter-spacing:.08em}
 
 .join{display:flex;gap:8px;width:100%}
-.join input{flex:1;min-width:0;font-family:var(--m);font-size:16px;letter-spacing:.3em;text-transform:uppercase;text-align:center;border:1px solid var(--line);background:var(--paper);padding:8px}
+.join input{flex:1;min-width:0;font-family:var(--f);font-size:14px;letter-spacing:.04em;text-transform:uppercase;text-align:center;border:1px solid var(--line);background:var(--paper);padding:8px}
 .hint{font-size:12.5px;color:var(--mute);margin:0}
 
 /* Game View */
@@ -439,7 +439,7 @@ h2{font-size:19px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em
 .msg-acts button:hover{background:var(--slate-soft);color:var(--navy)}
 .msg-acts button.del:hover{color:var(--warn)}
 
-.msg-b{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;font-size:14.5px}
+.msg-b{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.72;font-size:13.5px}
 .rp-act{font-family:var(--act);color:var(--mute);font-style:italic;letter-spacing:-.01em;background:var(--slate-soft);padding:1px 5px}
 
 .msg-edit-box{display:flex;flex-direction:column;gap:6px;margin-top:4px}
@@ -447,6 +447,7 @@ h2{font-size:19px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em
 
 .empty{text-align:center;margin:auto;padding:24px 0}
 .compose{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.compose textarea{font-size:13.5px;line-height:1.65}
 textarea,.fld{width:100%;border:1px solid var(--line-soft);border-radius:0;background:var(--paper);padding:10px 12px;resize:vertical}
 textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);outline:none}
 .compose .row{justify-content:space-between}
@@ -1899,6 +1900,11 @@ function renderChars(){
 
 function modeName(m){return {board:'보드게임',room:'갇힌 방',escape:'방탈출',omega:'오메가버스 전이'}[m]||m||'세션'}
 function restoreCodeOf(r){return r&&r.restoreKey?('IR-'+r.code+'-'+r.restoreKey):''}
+function roomPairName(x){
+  const mine=x.myCharacterName||'내 캐릭터';
+  const other=x.partnerCharacterName||'상대 대기 중';
+  return mine+' × '+other;
+}
 function renderRoomList(){
   const box=$('#room-list'),refs=(S.roomRefs||[]).slice().sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));
   $('#room-count').textContent=refs.length+' ROOMS';
@@ -1907,13 +1913,25 @@ function renderRoomList(){
     return;
   }
   box.replaceChildren(...refs.map(x=>h('div',{class:'resume',style:'margin-bottom:8px'},
-    h('div',{},h('span',{class:'lab',text:modeName(x.mode)+(x.adult?' · 19+':'')}),h('div',{style:'font-weight:700;margin-top:3px',text:(x.rel||'세션')+' · '+x.code})),
+    h('div',{},
+      h('span',{class:'lab',text:modeName(x.mode)+' · '+(x.rel||'세션')+(x.adult?' · 19+':'')}),
+      h('div',{style:'font-weight:700;margin-top:3px',text:roomPairName(x)+' 방'})
+    ),
     h('span',{class:'sp'}),
     h('button',{class:'btn xs pri',text:'열기',onclick:()=>joinRoom(x.code,false)}),
     h('button',{class:'btn xs',text:'코드 복사',onclick:async()=>{try{await navigator.clipboard.writeText(x.code);toast('초대 코드를 복사했어요.')}catch(e){}}}),
     x.restoreKey?h('button',{class:'btn xs slate',text:'복원코드',onclick:async()=>{try{await navigator.clipboard.writeText(restoreCodeOf(x));toast('로그 복원 코드를 복사했어요.')}catch(e){}}}):null,
-    h('button',{class:'btn xs warn',text:'목록에서 숨기기',onclick:()=>removeRoomRef(x.code)})
+    h('button',{class:'btn xs warn',text:'방 나가기',onclick:()=>confirmLeaveRoom(x)})
   )));
+}
+
+function confirmLeaveRoom(room){
+  askConfirm(
+    '방 나가기',
+    roomPairName(room)+' 방을 마이 세션 목록에서 삭제할까요? 상대방의 방과 대화 기록은 삭제되지 않으며, 같은 초대 코드로 다시 추가할 수 있습니다.',
+    '방 나가기',
+    ()=>removeRoomRef(room.code)
+  );
 }
 
 function renderModes(){
@@ -2237,7 +2255,7 @@ async function saveRoomRef(code,r){
 async function removeRoomRef(code){
   if(!ready())return;
   const ok=await safe(async()=>{await S.db.doc(P.roomRef(S.uid,code)).delete();return true});
-  if(ok)toast('방 목록에서 숨겼어요. 서버의 대화 로그는 삭제되지 않습니다.');
+  if(ok)toast('방에서 나갔어요. 상대방의 방과 대화 기록은 그대로 유지됩니다.');
 }
 let busy=false;
 async function createRoom(){
@@ -3455,7 +3473,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- init ---------- */
 function subUser(){
   if(!ready())return;
-  if(S.userUnsub)S.userUnsub();S.userUnsub=S.db.collection(P.user(S.uid)).onSnapshot(q=>{
+  if(S.userUnsub)S.userUnsub();S.userUnsub=S.db.collection(P.user(S.uid)).onSnapshot(async q=>{
     const cs=[],rooms=[];let lb=null;
     q.docs.forEach(d=>{
       const x=d.data();
@@ -3463,6 +3481,18 @@ function subUser(){
       else if(d.id.indexOf('char-')===0)cs.push(Object.assign({id:d.id},x));
       else if(d.id.indexOf('room-')===0)rooms.push(Object.assign({id:d.id},x));
     });
+    try{
+      const playerRows=checked(await sb.from('room_players').select('room_code,user_id,character_data'))||[];
+      rooms.forEach(room=>{
+        const roomPlayers=playerRows.filter(p=>p.room_code===room.code);
+        const mine=roomPlayers.find(p=>p.user_id===S.uid);
+        const other=roomPlayers.find(p=>p.user_id!==S.uid);
+        room.myCharacterName=mine&&mine.character_data&&mine.character_data.name||'';
+        room.partnerCharacterName=other&&other.character_data&&other.character_data.name||'';
+      });
+    }catch(e){
+      console.error('세션 캐릭터 이름을 불러오지 못했어요.',e);
+    }
     cs.sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
     S.chars=cs;S.lib=lb;S.roomRefs=rooms;
     if(!curChar())S.selChar=cs[0]?cs[0].id:null;
