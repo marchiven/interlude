@@ -230,6 +230,18 @@ h2{font-size:19px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em
 .ccard .ct{font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--navy)}
 .ccard .cs{font-size:12px;color:var(--mute);line-height:1.4}
 .ccard[aria-pressed="true"]{border:1.5px solid var(--navy);background:var(--surface);padding:9.5px 11.5px}
+.isekai-intro{margin-bottom:15px!important}
+.isekai-role-section{margin-top:18px;padding-top:17px;border-top:1px solid var(--line)}
+.isekai-role-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.isekai-role-head .role-title{font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--navy)}
+.isekai-role-head .role-note{font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--mute)}
+.isekai-role-desc{font-size:12px;color:var(--mute);line-height:1.55;margin:0 0 12px}
+.isekai-role-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.ccard.role-card,.ccard.trait-card{background:var(--slate-soft);border-style:dashed;padding:11px 12px}
+.ccard.role-card .ct,.ccard.trait-card .ct{font-size:12.5px}
+.ccard.role-card .cs,.ccard.trait-card .cs{font-size:11.5px}
+.ccard.role-card[aria-pressed="true"],.ccard.trait-card[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);border-style:solid;padding:11px 12px}
+.ccard.role-card[aria-pressed="true"] .ct,.ccard.role-card[aria-pressed="true"] .cs,.ccard.trait-card[aria-pressed="true"] .ct,.ccard.trait-card[aria-pressed="true"] .cs{color:#fff}
 
 .rule-alert{
   width:100%;border:1px solid var(--warn);background:var(--b-soft);
@@ -481,7 +493,7 @@ textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);out
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 12px));z-index:80;background:var(--navy);color:var(--bg);border:1px solid var(--line);padding:9px 16px;font-size:13.5px;max-width:min(92vw,440px);text-align:center}
 
 @media (max-width:640px){
-  .modes,.cond-grid,.dual-cards,.ov-status-bar{grid-template-columns:1fr}
+  .modes,.cond-grid,.dual-cards,.ov-status-bar,.isekai-role-grid{grid-template-columns:1fr}
   .tile-grid{grid-template-columns:repeat(2,1fr)}
   .cos-grid{grid-template-columns:repeat(2,1fr)}
   .botbar{grid-template-columns:repeat(3,1fr)}
@@ -583,7 +595,7 @@ textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);out
           </div>
           <div class="cond-grid" id="room-conds"></div>
           <div class="rule-alert" id="sexroom-warning" hidden>
-            <b>[19+ 취향 경고]</b> 이 방은 <b>정말 섹스만 하는 방</b>입니다. 스토리·추리·감정선 없이 5개 방(만원 지하철 · 차 안 · 교복 캐비넷 · 결혼식장 비상구 · 동물귀 침대)을 순서대로 노골적인 성행위로 돌파합니다. 취향이 매우 확실하게 갈리는 콘텐츠이니 두 오너 모두 동의했을 때만 입장하세요. 등장하는 두 캐릭터는 모두 성인이어야 합니다.
+            <b id="sexroom-warning-title">[19+ 취향 경고]</b> <span id="sexroom-warning-text"></span>
           </div>
         </div>
 
@@ -598,6 +610,31 @@ textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);out
           <div class="rule-alert" id="escape-adult-warning" hidden>
             <b>[19+ 테마 경고]</b> 촉수, 구속, 감각 제한, 강제 장치 및 노골적인 성적 자극 등 고수위 소재가 포함됩니다.
           </div>
+          <div id="isekai-options" hidden style="margin-top:14px">
+            <div class="sec-head" style="margin-bottom:8px">
+              <span class="lab">OTHER WORLD · 세부 세계관</span>
+              <span class="sec-code">FIXED ROLES</span>
+            </div>
+            <p class="hint isekai-intro" style="line-height:1.55">방장이 고른 역할은 방에 고정되며, 참가자는 자동으로 반대 역할을 맡습니다. 세계관마다 두 역할의 직책과 설정이 정해져 있고, 방에 들어가면 전체 설정을 볼 수 있습니다.</p>
+            <div class="cond-grid" id="isekai-themes"></div>
+            <div class="isekai-role-section">
+              <div class="isekai-role-head">
+                <span class="role-title">방장 캐릭터 역할 선택</span>
+                <span class="role-note">SELECT MY ROLE</span>
+              </div>
+              <p class="isekai-role-desc">위에서 선택한 세부 세계관을 기준으로 내 캐릭터가 맡을 역할을 고르세요. 상대 캐릭터는 반대 역할로 자동 배정됩니다.</p>
+              <div class="isekai-role-grid">
+                <button type="button" class="ccard role-card" id="ir-traveler" aria-pressed="true">
+                  <div class="ct"><span>전이자 · 빙의자</span><span class="mono" style="font-size:11px">A ROLE</span></div>
+                  <div class="cs">평범한 현대에서 갑자기 이세계로 떨어졌거나 문제 있는 인물의 몸에 빙의한 역할</div>
+                </button>
+                <button type="button" class="ccard role-card" id="ir-native" aria-pressed="false">
+                  <div class="ct"><span>이세계의 인물</span><span class="mono" style="font-size:11px">B ROLE</span></div>
+                  <div class="cs">그 세계의 법칙과 빙의 전 인물을 알고 있으며, 달라진 상대를 가장 먼저 의심하는 역할</div>
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Omegaverse Trait Selector -->
@@ -610,11 +647,11 @@ textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);out
             일상을 보내던 두 사람이 문득 위화감을 느끼고 <b>오메가버스 세계관</b>으로 넘어와 버렸다는 설정으로 시작합니다. 내 캐릭터의 발현 형질을 선택하세요. (알×오 · 알×알 · 오×오 모두 가능)
           </p>
           <div class="cond-grid">
-            <button type="button" class="ccard" id="tr-alpha" aria-pressed="true">
+            <button type="button" class="ccard trait-card" id="tr-alpha" aria-pressed="true">
               <div class="ct"><span>알파 (ALPHA)</span><span class="mono" style="font-size:11px">DOMINANT</span></div>
               <div class="cs">페로몬 압박과 소유욕·각인 본능이 발현됩니다. 시간 경과 시 돌발 러트(Rut)가 찾아올 수 있습니다.</div>
             </button>
-            <button type="button" class="ccard" id="tr-omega" aria-pressed="false">
+            <button type="button" class="ccard trait-card" id="tr-omega" aria-pressed="false">
               <div class="ct"><span>오메가 (OMEGA)</span><span class="mono" style="font-size:11px">RECEPTIVE</span></div>
               <div class="cs">페로몬에 예민하게 반응하며 발열과 체취가 짙어집니다. 시간 경과 시 돌발 히트사이클(Heat)이 찾아올 수 있습니다.</div>
             </button>
@@ -932,7 +969,8 @@ const ROOM_RULES=[
   {id:'time_chill',title:'체온 저하 타이머',desc:'시간이 지날수록 실내 온도가 내려가며 서로 가까이 붙어야 버틸 수 있다'},
   {id:'secret_reveal',title:'비밀 폭로의 방',desc:'각자 숨기고 있던 진심이나 약점을 하나씩 털어놓아야 다음 문이 열린다'},
   {id:'sensory_dim',title:'감각 제한 밀실',desc:'조명이 어두워 목소리와 손끝 감각에만 의지해 조건을 풀어야 한다'},
-  {id:'sex_only',title:'섹스하지 않으면 못 나가는 방 19+',desc:'정말 성행위만 하는 방. 지하철 · 차 안 · 교복 캐비넷 · 결혼식장 비상구 · 동물귀 침대 5개 방 고정'}
+  {id:'sex_only',title:'섹스하지 않으면 못 나가는 방 19+',desc:'정말 성행위만 하는 방. 지하철 · 차 안 · 교복 캐비넷 · 결혼식장 비상구 · 동물귀 침대 5개 방 고정'},
+  {id:'climax_five',title:'절정하지 못하면 못 나가는 방 19+',desc:'대상 한 명을 정해 최소 5회 절정시켜야 탈출. 다양한 기구와 강제 절정 버튼이 있는 고수위 전용 방'}
 ];
 
 /* Cosplay Outfit Options (Used in 19+ Locked Room) */
@@ -1409,6 +1447,60 @@ function buildSexRoomDeck(){
   ];
 }
 
+/* ---------- 2-C. 절정하지 못하면 못 나가는 방 (19+ 고정) ---------- */
+function buildClimaxRoomDeck(rel){
+  const flavor={
+    '친구':{
+      intro:'친구에게는 절대 보여주지 않았던 반응을 한 사람이 전부 지켜보고 직접 만들어 내야 한다.',
+      voice:'장난으로 넘기려 해도 횟수 표시가 올라갈수록 서로를 친구라고만 부르기 어려워진다.',
+      end:'방을 나간 뒤에도 오늘 일을 친구끼리의 실수라고 넘길 수 있을지 서로 묻는다.'
+    },
+    '라이벌':{
+      intro:'누가 끝까지 버티고 누가 먼저 무너지는지 겨루던 두 사람에게, 한쪽을 다섯 번 무너뜨리라는 승부가 주어진다.',
+      voice:'절정 횟수가 점수처럼 기록된다. 대상은 반응을 참으려 하고 조작자는 더 정확한 약점을 찾아낸다.',
+      end:'최종 점수판에 승자 대신 두 사람의 이름이 한 쌍으로 표시된다.'
+    },
+    '혐관':{
+      intro:'가장 몸을 맡기기 싫은 상대에게 가장 숨기고 싶은 반응을 전부 드러내야만 문이 열린다.',
+      voice:'입으로는 서로를 밀어내면서도 장치는 상대의 손길에만 유독 크게 반응하는 수치를 숨김없이 표시한다.',
+      end:'싫다는 말과 몸의 반응 중 어느 쪽이 진짜였는지 대답하지 못한 채 문이 열린다.'
+    },
+    '로맨스':{
+      intro:'서로를 잘 안다고 생각했던 연인에게도 아직 발견하지 못한 반응이 남아 있음을 방이 알려 준다.',
+      voice:'조작자는 연인의 표정과 호흡을 살피며 가장 좋아하는 자극을 하나씩 찾아내고, 대상은 원하는 방식을 직접 말한다.',
+      end:'다섯 번의 기록이 끝난 뒤 서로가 새로 알게 된 취향을 한 가지씩 약속처럼 남긴다.'
+    },
+    '파트너':{
+      intro:'통제 장치의 조작자와 실험 대상 역할을 나누라는 명령이 내려온다. 평소의 신뢰가 완전히 다른 방식으로 시험된다.',
+      voice:'대상은 감각과 상태를 정확히 보고하고 조작자는 반응을 관찰해 강도를 조절한다. 그러나 회차가 오를수록 임무 같은 태도를 유지하기 어렵다.',
+      end:'탈출 기록에는 임무 성공 대신 두 사람만 열람 가능한 감각 데이터가 남는다.'
+    }
+  }[rel]||{};
+  return [
+    {id:'cx0',stage:'CONTROL · 역할 지정',title:'제어실 · 누가 다섯 번 절정할 것인가',climaxSetup:true,
+      scene:'벽면을 가득 채운 진동기, 흡착기, 집게, 딜도와 카테터형 감각 장치가 동시에 켜진다. 중앙 화면에는 [두 사람 중 한 명이 최소 5회 절정해야 출구가 열립니다]라는 문구가 떠 있다. '+(flavor.intro||''),
+      cond:'오너끼리 절정 대상과 조작자를 정한다. 결정하기 어렵다면 아래의 랜덤 지정 버튼을 사용한다. 안전어와 제외할 기구도 먼저 합의한다.'},
+    {id:'cx1',stage:'CLIMAX 01 · 감각 탐색',title:'첫 번째 절정 · 젤과 소형 로터',climaxRound:true,
+      scene:'대상의 몸에 러브젤이 발리고 소형 로터가 유두와 가장 예민한 성감대를 번갈아 훑는다. '+(flavor.voice||''),
+      cond:'조작자가 로터의 위치와 세기를 바꾸며 대상의 첫 번째 절정을 이끌어 낸다.'},
+    {id:'cx2',stage:'CLIMAX 02 · 집게 자극',title:'두 번째 절정 · 조여 오는 감각',climaxRound:true,
+      scene:'부드러운 집게가 유두 또는 합의한 성감대를 집고, 움직일 때마다 진동이 더해진다. 첫 절정으로 예민해진 몸은 작은 자극에도 크게 반응한다.',
+      cond:'집게 압력과 진동 강도를 대상이 직접 말하게 하며 두 번째 절정에 이르게 한다.'},
+    {id:'cx3',stage:'CLIMAX 03 · 삽입 장치',title:'세 번째 절정 · 깊이와 진동',climaxRound:true,
+      scene:'크기가 다른 딜도와 삽입형 진동 장치가 놓인다. 화면은 대상이 원하는 크기와 깊이를 직접 고르기 전에는 작동하지 않는다.',
+      cond:'대상이 선택한 도구를 충분한 젤과 함께 사용하고, 속도와 깊이를 조절해 세 번째 절정까지 이어 간다.'},
+    {id:'cx4',stage:'CLIMAX 04 · 감각 회로',title:'네 번째 절정 · 카테터형 감각 장치',climaxRound:true,
+      scene:'삽입하지 않고도 요도 주변과 골반 안쪽으로 전기적 감각을 전달하는 카테터형 센서가 활성화된다. 실제 의료 행위가 아닌 이 방의 가상 감각 장치이며, 강도는 즉시 정지할 수 있다.',
+      cond:'합의한 범위에서 감각 파동과 외부 진동을 번갈아 사용해 네 번째 절정에 도달한다.'},
+    {id:'cx5',stage:'CLIMAX 05 · 과민 상태',title:'다섯 번째 절정 · 건드리기만 해도',climaxRound:true,
+      scene:'네 번의 절정으로 대상의 몸은 손끝이 스치기만 해도 떨릴 만큼 예민해졌다. 모든 장치가 한꺼번에 대기 상태로 들어가고 마지막 횟수 표시만 붉게 빛난다.',
+      cond:'대상이 가장 원했던 자극 하나를 골라 최소 다섯 번째 절정을 완성한다. 더 이어 갈지는 두 사람이 정한다.'},
+    {id:'cx6',stage:'ENDING · 해제 판정',title:'최종실 · 몸에 남은 기록',
+      scene:'절정 횟수가 5/5를 넘기자 출구가 열린다. '+(flavor.end||''),
+      cond:'장치를 모두 정지하고 대상의 상태와 호흡을 확인한 뒤, 방을 나가기 전 두 사람만의 후일담을 이어 간다.'}
+  ];
+}
+
 /* ---------- 3. ESCAPE ROOM ---------- */
 const ESC_DEFAULT=[
   {
@@ -1515,8 +1607,195 @@ const ESCAPE_THEMES=[
   {id:'laboratory',title:'폐쇄 연구소',desc:'SF 스릴러 · 격리 구역과 실험체 추적',adult:false},
   {id:'last_train',title:'종착역 없는 열차',desc:'재난 어드벤처 · 폭주 열차에서의 생존 탈출',adult:false},
   {id:'variety',title:'방탈출 예능 특집',desc:'예능 · 황당한 벌칙과 제작진의 돌발 미션',adult:false},
+  {id:'isekai',title:'이세계 탈출하기',desc:'빙의물 · 로판 · 헌터물 · 무협물',adult:false},
   {id:'tentacle_19',title:'생체 실험 구역 19+',desc:'성인 · 촉수와 감각 장치가 작동하는 고수위 탈출',adult:true}
 ];
+
+const ISEKAI_VARIANTS=[
+  {id:'academy',title:'아카데미 빙의물',desc:'망나니 백작가 자제에 빙의 · 학생회장 공작가 자제와 졸업제 사건',
+    roles:{
+      traveler:{short:'백작가의 망나니 (2학년)',head:'빙의한 몸 · 제국 아카데미 2학년, 백작가의 막내 (원작의 "희대의 망나니")',lines:[
+        '현대에서는 평범한 사람이었다. 이 세계가 자신이 읽던 웹소설 속이라는 것을 알고 있지만 중반부까지만 읽어 결말은 모른다.',
+        '원래 몸의 주인은 무단결석, 결투 난동, 빚으로 악명 높은 문제아다. 소설에서는 졸업제 날 대형 사고를 치고 퇴학 후 가문에서 파문당한다.',
+        '빙의한 시점은 졸업제 3주 전. 원래 몸의 기억은 이름, 방 위치, 몇몇 얼굴 정도만 흐릿하게 남아 있다.',
+        '목표: 졸업제의 파멸 엔딩을 피하고, 가능하면 현대로 돌아갈 방법을 찾는다.']},
+      native:{short:'학생회장 · 공작가 자제 (3학년)',head:'이세계 인물 · 아카데미 3학년, 공작가의 자제 · 학생회장 (원작 주인공 포지션)',lines:[
+        '성적과 품행 모두 수석인 모범생. 규율을 어기는 사람을 용납하지 못한다.',
+        '1년 전 결투 사건으로 원래 몸의 주인과 최악의 사이가 되었다. 상대가 가문 문장을 모욕하고 공개적으로 망신을 준 적이 있다.',
+        '최근 그 사람이 갑자기 수업에 나오고 말투까지 달라져 가장 먼저 의심을 품고 있다.',
+        '목표: 졸업제 전에 문제아의 사고를 막고, 달라진 이유를 밝혀내는 것.']}}},
+  {id:'romance',title:'로맨스 판타지',desc:'몰락 예정 후작가의 악역에 빙의 · 북부 공작가 후계자와의 계약 약혼',
+    roles:{
+      traveler:{short:'몰락 예정 후작가의 후계자',head:'빙의한 몸 · 후작가의 후계자 (원작의 "몰락하는 악역")',lines:[
+        '현대에서는 평범한 사람이었다. 이 세계가 자신이 읽던 로맨스 판타지 소설 속이며, 자신이 곧 반역 누명을 쓰고 가문이 몰락하는 악역임을 알고 있다.',
+        '원래 몸의 주인은 사치와 오만으로 사교계 평판이 바닥이고, 공작가의 후원을 얻으려고 계약 약혼을 절대 파기하려 하지 않았다.',
+        '빙의한 시점은 황궁 연회 3주 전. 약혼 계약서에는 "6개월 뒤 파기, 그 전까지 공식 행사에 동반한다"는 조항이 있다.',
+        '목표: 몰락 엔딩을 피하고 약혼을 조용히 정리하는 것. 가능하면 현대로 돌아갈 방법을 찾는다.']},
+      native:{short:'북부 공작가의 후계자',head:'이세계 인물 · 북부 공작가의 후계자 (원작 "냉혈 공작" 포지션)',lines:[
+        '냉정하기로 소문난 북부 공작가의 후계자. 황제의 신임을 받는 실력자다.',
+        '정략으로 맺은 계약 약혼자를 형식적으로만 대해 왔다. 상대의 낭비와 오만함을 불쾌하게 여기지만 계약이므로 참고 있다.',
+        '약혼을 놓지 않으려던 상대가 갑자기 조심스럽고 사려 깊게 변해 가장 먼저 위화감을 느낀다.',
+        '목표: 가문의 이익을 지키며 약혼을 정리하는 것, 그리고 상대가 변한 이유를 알아내는 것.']}}},
+  {id:'hunter',title:'헌터물',desc:'등록 기록 없는 현대인 · 게이트 조사팀장 A급 헌터와의 임시 페어',
+    roles:{
+      traveler:{short:'등록 기록 없는 이방인',head:'전이자 · 이 세계 기록에 존재하지 않는 사람',lines:[
+        '현대에서는 평범한 직장인(직업은 자유롭게 설정). 출근길에 빛에 휩싸여 이 세계의 폐쇄 구역에 떨어졌다.',
+        '이 세계에는 게이트와 몬스터, 각성자(헌터) 제도가 있다. 전이자는 어떤 등록 정보에도 없고 측정기에는 "계측 불가"로 뜬다.',
+        '아직 능력은 각성하지 않았지만 게이트 근처에서는 몸이 이상하게 반응한다. 능력의 종류는 자유롭게 정한다.',
+        '목표: 먼저 안전하게 살아남고, 자신이 떨어진 균열을 통해 돌아갈 방법을 찾는다.']},
+      native:{short:'게이트 조사팀장 · A급 헌터',head:'이세계 인물 · 헌터 협회 소속 A급 헌터, 게이트 조사팀장',lines:[
+        '게이트 사건 조사를 전담하는 냉정하고 규정에 철저한 성격.',
+        '1년 전 게이트에서 팀원을 잃어 팀이 해체된 뒤, 파트너 없이 단독으로 움직인다.',
+        '규정상 미등록자는 즉시 보고하고 격리해야 하지만, 전이자의 측정값이 이상해 보고를 보류하고 직접 감시하기로 했다.',
+        '목표: 전이자의 정체와 새 균열의 원인을 알아내고, 같은 사고가 반복되지 않도록 막는 것.']}}},
+  {id:'murim',title:'무협물',desc:'산길에 쓰러진 현대인 · 정파 명문 청운문의 감찰 제자',
+    roles:{
+      traveler:{short:'산길에 쓰러진 이방인',head:'전이자 · 출신을 알 수 없는 외인',lines:[
+        '현대에서는 평범한 사람이었다(직업 자유). 무공과 내공은 전혀 없고, 현대의 지식이나 물건 하나(의학, 요리, 휴대폰 등)만 가지고 있다.',
+        '무림의 예법, 호칭, 문파 제도를 전혀 몰라 실수가 잦다.',
+        '청운문 인근 산길에서 정신을 차렸다. 가진 것은 입고 있던 옷과 소지품뿐이다.',
+        '목표: 살아남아 문파의 신뢰를 얻고, 돌아갈 방법을 찾는다.']},
+      native:{short:'청운문 감찰 담당 이대제자',head:'이세계 인물 · 정파 명문 청운문의 이대제자 (문파 감찰 담당)',lines:[
+        '검술이 뛰어나지만 의심이 많고 규율에 엄격하다.',
+        '최근 문파에 사파 "혈월단"의 첩자가 잠입했다는 소문이 돌아 모든 외부인을 경계한다.',
+        '쓰러진 전이자를 의심하면서도 직접 문파로 데려왔다. 놓아두는 쪽이 더 위험해 보였지만 정확한 이유는 스스로도 모른다.',
+        '목표: 전이자가 첩자인지 확인하고 문파를 지키는 것.']}}}
+];
+
+function makeIsekaiDeck(kind){
+  const ENDCH=[{id:'return',label:'원래 세계로 돌아간다'},{id:'stay',label:'이세계에 남는다'}];
+  const LOVE=[{id:'love',label:'서로의 마음을 인정한다',tone:'affection'},{id:'hate',label:'끌리면서도 끝까지 인정하지 않는다',tone:'rivalry'}];
+  const T=(a,b,c)=>[{id:'truth',label:a,tone:'affection'},{id:'lie',label:b,tone:'rivalry'},{id:'counter',label:c,tone:'rivalry'}];
+  const D=(a,b)=>[{id:'protect',label:a,tone:'affection'},{id:'deal',label:b,tone:'rivalry'}];
+  const S1='전이자가 어디까지 진실을 밝히는지에 따라 이세계 인물의 신뢰와 경계 정도가 달라집니다.';
+  const S2='두 사람이 어떤 관계로 이 사건을 풀어 가는지가 이후 장면의 분위기를 만듭니다.';
+  const S4='이 선택이 마지막 후일담이 애정으로 이어질지, 악연으로 이어질지를 결정합니다.';
+  const S5='이 선택으로 네 가지 후일담 중 하나가 열립니다. 어느 쪽도 정답은 아닙니다.';
+  const data={
+    academy:[
+      {title:'서장 · 낯선 기숙사의 아침',scene:'전이자는 낯선 천장 아래에서 눈을 뜬다. 거울 속 얼굴은 자신이 아니고, 책상 위 학생증에는 아카데미 2학년 백작가의 막내라는 이름이 적혀 있다. 읽던 소설 속 "그 망나니"의 몸이라는 사실을 깨닫는 순간 기숙사 문이 거칠게 열리고 학생회장이 들어선다. "사흘째 출석부에 이름이 없더군. 어디 아픈 건가?"',
+        rp:'· 거울 앞에서 상황을 파악하던 전이자가 문소리에 급히 표정을 고치는 장면\n· 이세계 인물이 출석부를 들고 직접 찾아온 이유를 둘러대며 방을 둘러보는 장면\n· 서로를 어떻게 부를지 정하기 (이름, 직함, 별명)',
+        clue:'전이자는 원래 몸의 기억이 흐릿하고, 이세계 인물은 평소와 다르다는 느낌만 막연히 받고 있습니다.',
+        goal:'첫 대면 장면을 몇 줄 이어 쓴 뒤 아래 버튼으로 시작하세요.',
+        hint:'예시 · 이세계 인물: "또 결석인 줄 알았더니, 방 안에는 있었군." / 전이자: "…잠깐만, 일단 들어와."',
+        choices:[{id:'go',label:'역극을 시작한다'}]},
+      {title:'1막 · 사람이 달라졌다',scene:'수업 시간에 전이자는 교수의 질문에 현대식 사고로 정확히 답하고, 결투 연습에서는 검 잡는 법도 모르는 모습을 보인다. 학생회실로 불려 간 전이자 앞에 이세계 인물이 서류를 내려놓는다. "글씨체도 달라졌고, 내 이름을 부를 때 눈도 피하지 않아. 너, 누구지?"',
+        rp:'· 이세계 인물이 달라진 점 세 가지(글씨체, 말투, 검 습관 등)를 꼽으며 추궁하는 장면\n· 전이자가 즉석에서 변명하거나 진실을 털어놓는 장면\n· 빈 학생회실에서 단둘이 나누는 신문',
+        clue:S1,goal:'전이자는 이 추궁에 어떻게 답할지 고르세요.',
+        hint:'털어놓는다면 원작에서 곧 일어날 사건 하나를 증거로 대 보세요. 둘러댄다면 "머리를 부딪친 뒤로 기억이 흐릿하다"가 무난합니다.',
+        choices:T('빙의했다고 사실대로 털어놓는다','기억을 잃었다고 둘러댄다','"왜 그렇게 나를 신경 쓰냐"며 맞선다')},
+      {title:'2막 · 졸업제의 사고',scene:'졸업제 준비 중 강당 장식이 무너지는 사고가 났고, 책임자로 전이자의 이름이 올라 있다. 원래 몸의 주인이 벌여 둔 일이다. 교수회는 졸업제 전에 공개 심문을 열기로 했고, 퇴학과 파문이 걸린 그 자리에서 증언해 줄 수 있는 사람은 학생회장뿐이다.',
+        rp:'· 심문 전날 밤 두 사람이 사건 경위를 맞춰 보는 장면\n· 전이자가 소설 속 지식으로 진범의 단서를 말하거나 숨기는 장면\n· 이세계 인물이 증언의 대가로 조건을 내걸거나 말없이 서류를 건네는 장면',
+        clue:S2,goal:'두 사람이 이 사건을 어떤 관계로 풀어 갈지 고르세요.',
+        hint:'함께 해결한다면 이세계 인물이 전이자를 믿게 된 계기를, 거래라면 어떤 조건을 걸었는지 정해 보세요.',
+        choices:D('서로를 믿고 함께 사건을 해결한다','증언을 조건으로 한 거래 관계로 움직인다')},
+      {title:'3막 · 금지 서고의 함정',scene:'진범의 흔적을 찾아 두 사람은 잠긴 금지 서고에 들어간다. 문이 닫히고 마법 장치가 작동하며 서가 한가운데 문구가 빛난다. "두 손이 함께 닿아야 문이 열리리라." 원래 몸의 주인을 노려 설치된 함정이었다.',
+        rp:'· 어둠 속에서 손을 맞잡고 장치를 푸는 장면\n· 한 사람이 다른 사람 대신 위험을 감수하는 장면\n· 갇힌 상태에서 평소엔 못 하던 속마음을 나누는 장면',
+        clue:'함정은 한 사람만으로는 풀리지 않습니다. 서로 의지하는 방법을 직접 정해 보세요.',
+        goal:'함께 함정을 돌파하는 장면을 쓴 뒤 아래 버튼을 누르세요.',
+        hint:'장치를 푸는 방법은 두 사람의 설정에 맞게 자유롭게 정하세요 (마법, 검술, 지식 등).',
+        choices:[{id:'go',label:'함께 서고를 탈출한다'}]},
+      {title:'4막 · 이 세계에서 생긴 마음',scene:'진범이 밝혀지고 심문은 무죄로 끝났다. 졸업제 전야, 옥상에서 이세계 인물이 먼저 입을 연다. "내가 싫어한 건 원래 그 사람이었어. 지금 네가 누구든, 지금의 너를 모르는 채로 끝내고 싶지는 않아." 전이자도 이 세계에서 처음으로 진짜 이름과 과거를 말할 기회다.',
+        rp:'· 옥상에서 서로의 감정을 꺼내는 장면\n· 전이자가 진짜 이름과 현대의 이야기를 털어놓는 장면\n· 혹은 끝까지 인정하지 않고 티격태격하며 넘기는 장면',
+        clue:S4,goal:'두 사람의 감정선을 고르세요.',hint:'애정선이라면 먼저 고백하는 쪽을, 혐관선이라면 무엇 때문에 인정하지 못하는지를 정해 보세요.',choices:LOVE},
+      {title:'최종막 · 옥상의 문',scene:'해가 뜨기 전, 옥상 한가운데에 현대의 방으로 이어지는 문이 열린다. 문은 한 번만 열리고 해가 뜨면 영원히 사라진다. 이세계 인물은 전이자의 선택을 강요하지 않은 채 곁에 선다.',
+        rp:'· 마지막 작별 혹은 붙잡는 대사\n· 선택 직전 두 사람이 나누는 한마디\n· 선택 후 문 앞에서의 마지막 장면',
+        clue:S5,goal:'전이자가 돌아갈지 남을지 선택하세요.',hint:'선택 전 충분히 대화를 나눈 뒤 고르는 것을 추천합니다.',choices:ENDCH,endingChoice:true}
+    ],
+    romance:[
+      {title:'서장 · 낯선 저택의 아침',scene:'전이자는 사치스러운 침대 위에서 눈을 뜬다. 시종들이 "후작 각하"라 부르며 아침 시중을 들고, 거울 속에는 소설에서 몰락할 악역의 얼굴이 있다. 오늘 오후, 계약 약혼자인 북부 공작가의 후계자가 황궁 연회 동반 문제로 방문한다고 한다.',
+        rp:'· 거울 앞에서 소설 속 줄거리를 떠올리며 몰락 날짜를 계산하는 전이자\n· 응접실에 들어선 이세계 인물이 평소와 다른 상대의 첫인상을 살피는 장면\n· 서로를 부르는 호칭을 정하기 (각하, 이름, 직함)',
+        clue:'두 사람은 약혼 6개월 차이고, 원래 몸의 주인은 이세계 인물에게 매번 무례하게 굴었습니다.',
+        goal:'첫 대면 장면을 몇 줄 이어 쓴 뒤 아래 버튼으로 시작하세요.',
+        hint:'예시 · 이세계 인물: "연회 동반 건으로 왔습니다. 이번엔 또 어떤 조건을 내거시겠습니까?" / 전이자: "…조건은 없어요. 앉으세요."',
+        choices:[{id:'go',label:'역극을 시작한다'}]},
+      {title:'1막 · 갑자기 달라진 약혼자',scene:'응접실에서 전이자는 약혼 파기 이야기를 먼저 꺼낸다. 원래 같으면 절대 입에 올리지 않을 말이다. 이세계 인물은 찻잔을 내려놓고 낮게 묻는다. "후원이 필요해서 매달리던 사람이 왜 갑자기 놓으려 하지? 무슨 꿍꿍이입니까?"',
+        rp:'· 이세계 인물이 달라진 태도를 하나씩 짚으며 떠보는 장면\n· 전이자가 몰락을 피하기 위한 이유를 그럴듯하게 둘러대는 장면\n· 시종이 차를 따르는 동안 흐르는 팽팽한 침묵',
+        clue:S1,goal:'전이자는 이 의심에 어떻게 답할지 고르세요.',
+        hint:'털어놓는다면 곧 닥칠 반역 누명을 예고해 보세요. 둘러댄다면 "병상에서 마음이 바뀌었다"가 무난합니다.',
+        choices:T('다른 세계에서 왔다고 털어놓는다','병을 앓은 뒤 마음이 바뀌었다고 둘러댄다','"그쪽도 원하던 파기 아닙니까"라고 맞선다')},
+      {title:'2막 · 황궁 연회의 누명',scene:'황궁 연회장에서 황실 금고의 인장이 후작가 마차에서 발견된다. 소설에서 악역이 몰락하는 바로 그 장면이다. 모든 시선이 전이자에게 쏠린 순간, 이세계 인물이 손을 내밀며 춤을 청한다. 함께 서면 공작가가 보증인이 된다는 뜻이다.',
+        rp:'· 연회장 한가운데서 춤을 추며 귓속말로 나누는 대화\n· 이세계 인물이 보증의 조건을 제시하는 장면\n· 전이자가 소설 속 정보로 진범의 단서를 건네는 장면',
+        clue:S2,goal:'이세계 인물의 손을 어떻게 잡을지 고르세요.',
+        hint:'보호를 받아들인다면 신뢰가, 계약 재작성이라면 새 조항 내용이 장면의 핵심이 됩니다.',
+        choices:D('손을 잡고 함께 진상을 밝힌다','계약 조건을 새로 쓰고 거래로 받아들인다')},
+      {title:'3막 · 봉인된 별궁',scene:'누명을 벗겨 줄 장부를 찾아 두 사람은 폐쇄된 별궁에 잠입한다. 뒤에서 문이 닫히고 벽에 새겨진 계약 마법이 빛난다. "진심을 나눈 두 사람에게만 문이 열린다." 서로 가장 솔직한 속마음을 하나씩 말해야 한다.',
+        rp:'· 한 사람씩 숨겨 왔던 속마음을 털어놓는 장면\n· 이세계 인물이 공작가 후계자로서 한 번도 말하지 못한 불안을 꺼내는 장면\n· 전이자가 현대에서 온 사람으로서 외로움을 말하는 장면',
+        clue:'문은 말의 진심을 알아봅니다. 거짓이나 얼버무리는 말은 통하지 않습니다.',
+        goal:'속마음을 주고받는 장면을 쓴 뒤 아래 버튼을 누르세요.',
+        hint:'속마음의 수위는 자유입니다. 가볍게 시작해 한 가지씩 깊게 가 보세요.',
+        choices:[{id:'go',label:'진심을 말하고 별궁을 나선다'}]},
+      {title:'4막 · 계약이 끝난 뒤',scene:'누명은 벗겨졌고 약혼 파기 날짜만 남았다. 달빛이 비치는 정원에서 이세계 인물이 계약서를 꺼낸다. "서명만 하면 끝이야. 그런데 지금의 너를 놓고 싶지 않다면?" 전이자는 이곳에 남는다면 이 몸의 이름이 아니라 진짜 자신으로 사랑받을 수 있는지 묻고 싶다.',
+        rp:'· 서명 직전 펜을 멈춘 두 사람의 대치\n· 전이자가 처음으로 진짜 이름을 밝히는 장면\n· 혹은 계약 관계라고 우기며 서로 한 발씩 물러서지 않는 장면',
+        clue:S4,goal:'두 사람의 감정선을 고르세요.',hint:'이세계 인물이 계약서를 찢을지, 끝까지 쥐고 있을지가 장면의 분위기를 정합니다.',choices:LOVE},
+      {title:'최종막 · 거울의 문',scene:'연회 마지막 밤, 후작가 서재의 오래된 거울이 현대의 방을 비춘다. 거울은 단 한 번만 열린다. 돌아가면 이 세계의 신분과 관계는 모두 사라지고, 남으면 거울은 영원히 닫힌다.',
+        rp:'· 거울 앞에서 나누는 마지막 대화\n· 붙잡지 않는 이세계 인물과 흔들리는 전이자\n· 선택 이후 마지막 한마디',
+        clue:S5,goal:'전이자가 돌아갈지 남을지 선택하세요.',hint:'선택 전 충분히 대화를 나눈 뒤 고르는 것을 추천합니다.',choices:ENDCH,endingChoice:true}
+    ],
+    hunter:[
+      {title:'서장 · 폐쇄 구역의 첫 만남',scene:'전이자는 폐허가 된 도시 한복판에서 정신을 차린다. 주변에는 통제선이 쳐져 있고 하늘에는 균열의 흔적이 남아 있다. 방호복 차림의 헌터가 측정기를 들고 다가온다. "이 구역엔 일반인이 들어올 수 없습니다. 신분증 있습니까?"',
+        rp:'· 낯선 거리와 방호복에 당황한 전이자의 첫 반응\n· 이세계 인물이 측정기와 무전기를 든 채 경계하며 접근하는 장면\n· 서로를 부르는 호칭을 정하기 (이름, 직함, 코드명)',
+        clue:'전이자의 소지품은 지갑과 휴대폰뿐이고, 이 세계에는 그 신분증이 존재하지 않습니다.',
+        goal:'첫 대면 장면을 몇 줄 이어 쓴 뒤 아래 버튼으로 시작하세요.',
+        hint:'예시 · 이세계 인물: "움직이지 마세요. 손에 든 것부터 내려놓으시고." / 전이자: "저, 저는 그냥 출근하던 중이었는데요."',
+        choices:[{id:'go',label:'역극을 시작한다'}]},
+      {title:'1막 · 계측 불가',scene:'협회 임시 격리실. 측정기는 등급이 아니라 "계측 불가"를 표시한다. 이세계 인물은 전이자가 게이트 내부가 만든 위장 개체인지 의심하며 서류를 넘긴다. "어디서 왔고, 몇 시에 여기 나타났습니까? 거짓말이면 바로 알 수 있습니다."',
+        rp:'· 이세계 인물이 질문 목록을 들고 신문하는 장면\n· 전이자가 현대의 상식을 말하다가 이 세계와 어긋나는 부분을 들키는 장면\n· 보고를 보류한 이유를 이세계 인물이 슬쩍 흘리는 장면',
+        clue:S1,goal:'전이자는 이 신문에 어떻게 답할지 고르세요.',
+        hint:'털어놓는다면 현대의 휴대폰 같은 증거를 보여 줄 수 있습니다. 둘러댄다면 일시적 기억 손실이 무난합니다.',
+        choices:T('다른 세계에서 왔다고 사실대로 말한다','기억이 없다고 둘러댄다','"나를 가둘 권한이 있는지부터 밝히라"며 맞선다')},
+      {title:'2막 · 같은 파장의 새 균열',scene:'도시 외곽에 새 균열이 열린다. 측정기는 전이자가 나타난 지점과 같은 파장을 감지한다. 돌아갈 단서일 수 있지만 현장에 들어가려면 헌터와 임시 페어를 등록해야 한다. 이세계 인물은 규정을 어기고 미등록자를 동행시킬지 결정해야 한다.',
+        rp:'· 협회 몰래 작전 계획을 세우는 두 사람의 밀담\n· 이세계 인물이 임시 페어 조건과 규칙을 읽어 주는 장면\n· 전이자가 게이트 앞에서 느끼는 이상한 반응',
+        clue:S2,goal:'두 사람이 이 작전에서 어떤 관계로 움직일지 고르세요.',
+        hint:'함께 간다면 서로의 등을 맡기는 장면이, 계약이라면 작전 종료 후의 약속이 포인트가 됩니다.',
+        choices:D('서로 등을 맡기고 함께 들어간다','작전 기간 한정 임시 페어로 움직인다')},
+      {title:'3막 · 기억을 비추는 게이트',scene:'게이트 내부는 두 사람이 가장 돌아가고 싶은 풍경을 환영으로 보여 준다. 전이자에게는 현대의 집이, 이세계 인물에게는 해체되기 전 옛 팀의 모습이 나타난다. 환영에 머물려는 순간, 서로의 목소리만이 현실로 돌아오는 길이 된다.',
+        rp:'· 각자 환영 속에서 마주하는 가장 그리운 장면\n· 서로의 이름을 불러 환영을 깨뜨리는 장면\n· 환영에서 벗어난 뒤 서로에게 털어놓는 이야기',
+        clue:'게이트의 환영은 마음이 약해질수록 진짜처럼 느껴집니다.',
+        goal:'환영을 깨뜨리는 장면을 쓴 뒤 아래 버튼을 누르세요.',
+        hint:'이세계 인물의 옛 팀 이야기는 자유롭게 설정해 두 사람이 나눌 사연으로 활용하세요.',
+        choices:[{id:'go',label:'서로의 이름을 불러 환영을 깬다'}]},
+      {title:'4막 · 생환 후의 새벽',scene:'게이트의 핵을 파괴하고 두 사람은 살아서 돌아온다. 협회 옥상에서 이세계 인물이 장비를 내려놓는다. "보호 대상 이상으로 생각한다는 건 규정 위반이겠지만, 이제 와서 숨기진 않겠습니다." 전이자도 이곳에서 누구를 기다리게 되었는지 답해야 한다.',
+        rp:'· 옥상에서 새벽 빛을 맞으며 나누는 고백\n· 전이자가 현대의 가족과 이곳의 마음 사이에서 흔들리는 장면\n· 혹은 끝까지 "파트너일 뿐"이라고 선을 긋는 장면',
+        clue:S4,goal:'두 사람의 감정선을 고르세요.',hint:'규정 위반이라는 이세계 인물의 말이 어떤 의미인지 두 사람이 어떻게 받아들일지 정해 보세요.',choices:LOVE},
+      {title:'최종막 · 닫히는 균열',scene:'게이트 핵이 무너지며 현대로 이어지는 출구가 열린다. 통과할 수 있는 시간은 짧고, 이세계 인물은 전이자의 선택을 강요하지 않은 채 곁에 선다.',
+        rp:'· 균열이 닫히기 전 마지막으로 나누는 대화\n· 붙잡지 못하는 이세계 인물과 망설이는 전이자\n· 선택 이후 마지막 한마디',
+        clue:S5,goal:'전이자가 돌아갈지 남을지 선택하세요.',hint:'선택 전 충분히 대화를 나눈 뒤 고르는 것을 추천합니다.',choices:ENDCH,endingChoice:true}
+    ],
+    murim:[
+      {title:'서장 · 산길의 이방인',scene:'전이자는 안개 낀 산길에서 정신을 차린다. 지나가는 사람들의 복식과 말투가 낯설다. 검을 찬 이세계 인물이 다가와 검 손잡이에 손을 올린 채 묻는다. "어느 문파 사람이오? 이 산은 외인의 출입이 금지되어 있소."',
+        rp:'· 낯선 풍경과 옷차림에 놀란 전이자의 첫 반응\n· 이세계 인물이 검집에 손을 얹고 이방인을 살피는 장면\n· 서로를 부르는 호칭을 정하기 (소협, 낭자, 공자, 이름)',
+        clue:'전이자는 무공이 없고 이 세계의 말투와 예법도 모릅니다. 이세계 인물은 이를 아직 의심의 근거로만 봅니다.',
+        goal:'첫 대면 장면을 몇 줄 이어 쓴 뒤 아래 버튼으로 시작하세요.',
+        hint:'예시 · 이세계 인물: "행색이 수상하오. 순순히 따라오는 것이 좋을 것이오." / 전이자: "저, 저는 그냥 길을 잃었을 뿐인데요."',
+        choices:[{id:'go',label:'역극을 시작한다'}]},
+      {title:'1막 · 이상한 손님',scene:'청운문 객방에서 전이자는 예법을 몰라 연달아 실수한다. 서열도, 식사 예절도 모른다. 이세계 인물은 감시를 명분으로 곁을 지키며 밤에 객방을 찾아온다. "첩자라면 서툴러도 너무 서툴고, 고수라면 연기가 너무 완벽하오. 어느 쪽이오?"',
+        rp:'· 예법을 몰라 연달아 실수하는 전이자와 어이없어하는 이세계 인물\n· 밤중 객방에서 벌어지는 감찰 제자의 신문\n· 전이자가 현대 지식으로 작은 도움을 줘 의심이 조금 풀리는 장면',
+        clue:S1,goal:'전이자는 이 의심에 어떻게 답할지 고르세요.',
+        hint:'털어놓는다면 현대의 물건이나 지식을 증거로 보여 줄 수 있습니다.',
+        choices:T('이곳 사람이 아니라고 털어놓는다','기억이 없다고 둘러댄다','"의심만 하지 말고 증거를 대시오"라고 맞선다')},
+      {title:'2막 · 비고의 거울',scene:'문파 비고에서 현대의 도시가 새겨진 고대 청동거울이 발견된다. 거울을 열 열쇠는 경쟁 세력 혈월단이 노리는 물건이다. 장문인은 거울의 호송을 명하며 두 사람을 한 조로 묶는다. 한 사람은 감시자, 한 사람은 거울의 비밀을 읽을 단서다.',
+        rp:'· 장문인 앞에서 호송 명을 받는 장면\n· 출발 전 서로의 역할과 규칙을 정하는 장면\n· 첫 번째 야영지에서의 어색한 대화',
+        clue:S2,goal:'두 사람이 이 임무에서 어떤 관계로 움직일지 고르세요.',
+        hint:'함께한다면 서로에게 목숨을 맡기는 계기를, 협력이라면 임무 후의 약속을 정해 보세요.',
+        choices:D('서로에게 목숨을 맡기고 함께 호송한다','임무가 끝날 때까지만 협력한다')},
+      {title:'3막 · 진법의 동굴',scene:'혈월단의 매복을 피해 들어간 동굴에서 두 사람은 손을 놓으면 처음 자리로 돌아오는 진법에 갇힌다. 벽에는 "같은 걸음, 같은 방향"이라는 글귀가 새겨져 있다. 서로를 믿고 함께 걸어야만 길이 열린다.',
+        rp:'· 어둠 속에서 손을 놓지 않고 한 걸음씩 나아가는 장면\n· 무공이 없는 전이자가 현대 지식으로 길을 읽는 장면\n· 부상을 입은 한 사람을 다른 사람이 부축하는 장면',
+        clue:'진법은 서로의 보폭과 방향이 맞아야 풀립니다. 두 사람이 어떻게 맞추는지 직접 묘사해 보세요.',
+        goal:'함께 진법을 돌파하는 장면을 쓴 뒤 아래 버튼을 누르세요.',
+        hint:'전이자는 무공이 없으므로 도움을 주는 방식은 지식, 눈썰미, 용기 등으로 자유롭게 정하세요.',
+        choices:[{id:'go',label:'손을 놓지 않고 함께 나아간다'}]},
+      {title:'4막 · 야영지의 밤',scene:'혈월단을 물리친 뒤 야영지. 모닥불 앞에서 이세계 인물이 검을 내려놓는다. "어디서 왔든 이제는 내 사람이오." 전이자는 돌아갈 곳에 대한 그리움과 이곳에서 생긴 마음 사이에서 처음으로 솔직해진다.',
+        rp:'· 모닥불 앞에서 나누는 조용한 대화\n· 전이자가 현대의 가족과 일상을 이야기하는 장면\n· 혹은 끝까지 "동료일 뿐"이라고 우기며 퉁명스레 넘기는 장면',
+        clue:S4,goal:'두 사람의 감정선을 고르세요.',hint:'이세계 인물의 "내 사람"이라는 말을 전이자가 어떻게 받아들이는지가 핵심입니다.',choices:LOVE},
+      {title:'최종막 · 달이 지기 전에',scene:'거울이 완성되자 수면 위로 현대의 익숙한 방이 비친다. 달이 지기 전에 돌아갈지, 거울을 닫고 무림에 남을지 결정해야 한다. 이세계 인물은 선택을 강요하지 않은 채 곁에 선다.',
+        rp:'· 달이 지기 직전 나누는 마지막 대화\n· 붙잡지 못하고 검을 쥔 이세계 인물\n· 선택 이후 마지막 한마디',
+        clue:S5,goal:'전이자가 돌아갈지 남을지 선택하세요.',hint:'선택 전 충분히 대화를 나눈 뒤 고르는 것을 추천합니다.',choices:ENDCH,endingChoice:true}
+    ]
+  }[kind]||null;
+  if(!data)return [];
+  return data.map(x=>Object.assign({},x));
+}
 
 const ESCAPE_THEME_DECKS={
   haunted:[
@@ -1686,6 +1965,76 @@ const OV_HOOKS={
   ]
 };
 
+/* 관계별 감정선은 유지하되, 발현과 억제제 선택을 충분히 역극할 수 있도록 11단계로 확장 */
+(function expandOmegaverse(){
+  const relTone={
+    '친구':{
+      start:'평소처럼 가까웠던 친구의 향이 갑자기 성적인 갈망을 일으킨다는 사실이 두 사람을 당황하게 한다.',
+      resist:'친구라는 선을 붙잡으려 농담을 해 보지만 상대가 멀어질 때마다 몸이 더 노골적으로 그를 찾는다.',
+      touch:'서로의 우정을 망칠까 두려워하면서도 상대가 괴로워하는 모습을 외면하지 못한다.',
+      sex:'친구였기에 이미 알고 있던 버릇과 약점을 가장 친밀한 방식으로 확인한다.',
+      end:'돌아온 뒤에도 이전처럼 친구라고 부를 수 있을지, 아니면 새 관계를 정할지 대화를 남긴다.'
+    },
+    '라이벌':{
+      start:'상대에게 먼저 흔들리는 순간 패배라는 듯 두 사람은 페로몬 반응을 악착같이 감춘다.',
+      resist:'상대의 향에 취할수록 오히려 더 강한 페로몬으로 눌러 보려 하지만 자신의 신체 반응부터 숨길 수 없게 된다.',
+      touch:'괴로워하는 상대를 돕는 것이 승리인지 굴복인지 정하지 못한 채 서로의 약점을 집요하게 관찰한다.',
+      sex:'누가 먼저 절정하고 누가 끝까지 주도권을 쥘지를 두고 관계 중에도 승부가 계속된다.',
+      end:'승패는 끝내 나지 않고 전광판에는 [PERFECT MATCH]만 남는다.'
+    },
+    '혐관':{
+      start:'가장 싫어하는 상대의 체향이 세상에서 유일하게 갈증을 가라앉히는 향으로 느껴진다는 사실부터 역겹도록 불쾌하다.',
+      resist:'밀어낼수록 통증과 갈망이 심해지고, 가까이 붙으면 몸이 안도하는 모순 때문에 말은 더 거칠어진다.',
+      touch:'상대가 러트나 히트로 무너지는 광경을 외면하려 하지만 괴로워하는 모습이 계속 눈에 밟힌다.',
+      sex:'좋아한다는 말은 끝까지 하지 않으면서도 서로의 몸이 원하는 방식만큼은 정확히 읽어 낸다.',
+      end:'원래 세계에서도 상대의 향이 희미하게 남아 있어 서로를 완전히 피할 수 없게 된다.'
+    },
+    '로맨스':{
+      start:'이미 사랑하는 사람의 체향이 본능까지 파고들자 익숙한 애정이 감당하기 어려운 갈망으로 선명해진다.',
+      resist:'서로를 안심시키려 품에 안을수록 페로몬이 공명하고, 몸은 더 깊은 접촉을 요구한다.',
+      touch:'사이클로 괴로워하는 연인을 지켜보는 것 자체가 고통스러워 망설임 없이 곁을 내어 준다.',
+      sex:'서로의 부탁과 반응을 세심하게 확인하며 가장 원하는 방식으로 오래 결합한다.',
+      end:'귀환 후에도 서로의 목덜미에 남은 향과 흔적을 반려의 약속처럼 받아들인다.'
+    },
+    '파트너':{
+      start:'항상 등을 맡기던 파트너의 체향이 작전 판단을 흐릴 만큼 강한 갈망으로 바뀐다.',
+      resist:'임무 수행을 위해 거리를 두려 하지만 생체 수치는 상대와 가까워질 때만 안정된다.',
+      touch:'발현으로 고통받는 파트너를 지켜보는 일이 어떤 부상보다 괴로워 결국 통제보다 보호를 선택한다.',
+      sex:'안전어와 상태를 정확히 주고받으면서도 더는 업무적인 접촉이라고 속일 수 없는 결합을 이어 간다.',
+      end:'귀환한 단말기에 두 사람만 공유하는 페어 코드가 남고, 다음 임무에서도 서로를 선택할지 묻는다.'
+    }
+  };
+  Object.keys(relTone).forEach(rel=>{
+    const t=relTone[rel];
+    OV_MISSIONS[rel]=[
+      {title:'1단계 · 세계의 틈',scene:'익숙한 장소의 소음과 빛이 한순간 끊기고, 공기 속에서 낯선 페로몬이 느껴진다. '+t.start,cond:'서로에게서 느껴지는 체향을 구체적으로 묘사하고, 평소와 다른 신체 반응을 감추려 한다.'},
+      {title:'2단계 · 형질 판정',scene:'목덜미의 선이 욱신거리며 단말기에 각자의 알파 또는 오메가 형질이 표시된다. 두 사람의 적합도는 위험할 만큼 높다.',cond:'서로의 형질을 확인하고 상대가 어떤 반응을 보이는지 가까이에서 살핀다.'},
+      {title:'3단계 · 몸이 먼저 아는 향',scene:'밀폐된 숙소에 상대의 체향이 짙게 고인다. 이성을 붙잡으려 해도 시선은 목덜미와 입술, 손끝으로 향한다. '+t.resist,cond:'상대의 향에 취해 가는 감각과 참기 어려운 욕망을 지문으로 드러내되 아직 직접적인 접촉은 버틴다.'},
+      {title:'4단계 · 숨길 수 없는 신체 반응',scene:'형질의 영향이 본격적으로 나타난다. 오메가는 속옷이 젖을 만큼 몸 안쪽이 달아오르고, 알파는 성기가 단단히 서 옷 위로도 반응을 감추기 어렵다.',cond:'자신의 신체 반응을 자각하고 상대에게 들키거나 직접 확인받는 장면을 이어 간다.'},
+      {title:'5단계 · 랜덤 발현',scene:'둘 중 한 사람에게 히트사이클 또는 러트가 갑작스럽게 찾아온다. 호흡과 체온이 무너지고 상대의 향만을 찾는 모습은 곁에서 지켜보기 괴로울 정도다. '+t.touch,cond:'발현한 쪽은 참기 힘든 갈망과 통증을 표현하고, 지켜보는 쪽은 붙잡아 줄지 거리를 둘지 선택한다.'},
+      {title:'6단계 · 단 한 정뿐인 억제제',scene:'보관함에서 즉시 효과가 나는 억제제 한 알이 나온다. 한 사람만 복용할 수 있으며, 먹은 사람만 페로몬과 신체 반응이 진정된다. 아무도 먹지 않으면 두 사람 모두 이성을 잃을 만큼 사이클이 깊어진다.',cond:'아래 선택 버튼으로 복용자를 정한다. 복용한 사람은 진정된 상태로 상대를 돌볼지 거리를 둘지, 복용하지 않은 사람은 남은 갈망을 어떻게 드러낼지 역극한다.'},
+      {title:'7단계 · 선택 이후의 밤',scene:'억제제 선택의 결과가 선명하게 갈린다. 한쪽만 복용했다면 진정된 사람 앞에서 다른 한쪽의 반응만 더 적나라해진다. 아무도 먹지 않았다면 두 사람의 페로몬이 한꺼번에 폭주한다.',cond:'진정된 쪽과 발현이 계속되는 쪽의 온도 차, 또는 둘 다 눈이 돌아 서로를 붙잡는 장면을 이어 간다.'},
+      {title:'8단계 · 본능에 허락하는 첫 접촉',scene:'상대의 피부와 체향이 닿는 순간 갈증이 잠시 가라앉는다. 그러나 한 번 닿은 몸은 더 깊은 접촉을 요구한다.',cond:'서로의 의사와 안전어를 확인한 뒤 목덜미의 향을 맡고, 키스와 손을 이용한 애무를 시작한다.'},
+      {title:'9단계 · 사이클의 중심',scene:'몸은 이제 단순한 접촉으로 만족하지 못한다. 떨어지면 발열과 통증이 되살아나고, 상대를 받아들이거나 깊이 파고들고 싶은 본능이 절정을 향해 치닫는다. '+t.sex,cond:'원하는 역할과 자세를 확인하고 삽입한다. 상대의 체향에 취해 절제를 놓는 과정과 서로의 반응을 충분히 묘사한다.'},
+      {title:'10단계 · 공명과 절정',scene:'두 사람의 페로몬과 심박이 완전히 맞물린다. 한쪽이 절정할 때 다른 쪽의 감각까지 함께 끌어올려져 쉽게 떨어질 수 없다.',cond:'결합을 유지한 채 서로를 한 번 이상 절정시키고, 원한다면 각인이나 흔적을 남긴다.'},
+      {title:'11단계 · 귀환 후 남은 것',scene:'사이클이 가라앉자 낯선 세계가 무너지고 전이 직전의 장소로 돌아온다. 기억과 몸에 남은 감각만은 사라지지 않는다. '+t.end,cond:'원래 세계로 돌아온 두 사람이 이번 일을 어떤 관계로 기억할지 마지막 대화를 나눈다.'}
+    ];
+    OV_HOOKS[rel]=[
+      '전이 직전 둘이 무엇을 하고 있었는지 정하고, 풍경이 바뀐 첫 순간을 묘사하세요.',
+      '형질 조합에 따라 서로의 향이 어떻게 느껴지는지 한 문장씩 정하세요.',
+      '상대의 체향을 피하려 창문을 열어도 바깥 공기보다 상대의 향이 더 선명하게 따라옵니다.',
+      '오메가에게는 아래가 젖고 몸 안쪽이 비어 있는 듯한 감각이, 알파에게는 선명한 발기와 독점 충동이 표시됩니다.',
+      '랜덤 발현자는 혼자 버티려 할수록 더 괴로워집니다. 상대가 그 모습을 보며 느끼는 감정을 말하세요.',
+      '억제제는 반드시 한 사람만 복용하거나 둘 다 거부할 수 있습니다. 선택은 이후 라운드에 유지됩니다.',
+      '먹은 사람만 정상에 가까워지고, 먹지 않은 사람의 체향과 갈망은 그대로 남습니다.',
+      '첫 접촉 전 서로 원하지 않는 행동과 원하는 행동을 하나씩 말하세요.',
+      '상대의 체향에 취해 평소라면 하지 못할 부탁이나 명령을 직접 말하세요.',
+      '누가 먼저 절정하고 누가 끝까지 상대를 놓지 않는지 정하세요.',
+      '귀환 뒤에도 상대의 향을 다시 맡을 수 있는지 확인하세요.'
+    ];
+  });
+})();
+
 
 /* 보드게임 19+ 추가 미션 (손 · 입 · 발 · 가슴) */
 (function(){
@@ -1725,7 +2074,7 @@ const S={
   chars:[],lib:null,selChar:ls.get('interlude.char')||'tut-a',
   mode:null,rel:null,adult:false,adultOk:ls.get('interlude.adult')==='1',
   roomRule:'mission_lock',customRule:'',
-  escapeTheme:'haunted',
+  escapeTheme:'haunted',isekaiTheme:'academy',isekaiRole:'traveler',
   myTrait:'alpha',
   view:'lobby',room:null,roomDoc:null,roomLoaded:false,roomSlow:false,
   tutorial:false,
@@ -1956,14 +2305,21 @@ function renderRoomConds(){
   if(S.mode!=='room')return;
   $('#room-conds').replaceChildren(...ROOM_RULES.map(r=>
     h('button',{class:'ccard','aria-pressed':S.roomRule===r.id?'true':'false',onclick:()=>{
-      if(r.id==='sex_only')needAdult(()=>{S.roomRule='sex_only';S.adult=true;renderLobby()});
-      else{if(S.roomRule==='sex_only')S.adult=false;S.roomRule=r.id;renderLobby()}
+      if(r.id==='sex_only'||r.id==='climax_five')needAdult(()=>{S.roomRule=r.id;S.adult=true;renderLobby()});
+      else{if(S.roomRule==='sex_only'||S.roomRule==='climax_five')S.adult=false;S.roomRule=r.id;renderLobby()}
     }},
       h('div',{class:'ct'},h('span',{text:r.title}),S.roomRule===r.id?h('span',{class:'mono',style:'font-size:10.5px',text:'SELECTED'}):null),
       h('div',{class:'cs',text:r.desc})
     )
   ));
-  $('#sexroom-warning').hidden=S.roomRule!=='sex_only';
+  const adultRoom=S.roomRule==='sex_only'||S.roomRule==='climax_five';
+  $('#sexroom-warning').hidden=!adultRoom;
+  if(adultRoom){
+    $('#sexroom-warning-title').textContent='[19+ 취향 경고]';
+    $('#sexroom-warning-text').textContent=S.roomRule==='climax_five'
+      ?'이 방에는 다수의 성인용 기구, 집게·삽입 도구·카테터형 가상 감각 장치·강제 절정 장치와 반복 절정 소재가 포함됩니다. 취향을 매우 많이 타는 고수위 콘텐츠이므로 두 오너가 안전어와 제외 소재를 합의한 뒤 이용하세요. 등장 캐릭터는 모두 성인이어야 합니다.'
+      :'이 방은 정말 섹스만 하는 방입니다. 스토리·추리·감정선 없이 5개 방을 순서대로 노골적인 성행위로 돌파합니다. 취향이 매우 확실하게 갈리는 콘텐츠이니 두 오너 모두 동의했을 때만 입장하세요. 등장 캐릭터는 모두 성인이어야 합니다.';
+  }
 }
 
 function renderEscapeThemes(){
@@ -1983,7 +2339,28 @@ function renderEscapeThemes(){
   )));
   const chosen=ESCAPE_THEMES.find(t=>t.id===S.escapeTheme);
   $('#escape-adult-warning').hidden=!(chosen&&chosen.adult);
+  const isIsekai=S.escapeTheme==='isekai';
+  $('#isekai-options').hidden=!isIsekai;
+  if(isIsekai){
+    if(!ISEKAI_VARIANTS.some(x=>x.id===S.isekaiTheme))S.isekaiTheme='academy';
+    $('#isekai-themes').replaceChildren(...ISEKAI_VARIANTS.map(v=>h('button',{
+      type:'button',class:'ccard','aria-pressed':S.isekaiTheme===v.id?'true':'false',
+      onclick:()=>{S.isekaiTheme=v.id;renderEscapeThemes();renderAction()}
+    },
+      h('div',{class:'ct'},h('span',{text:v.title}),S.isekaiTheme===v.id?h('span',{class:'mono',style:'font-size:10.5px',text:'SELECTED'}):null),
+      h('div',{class:'cs',text:v.desc})
+    )));
+    const cv=ISEKAI_VARIANTS.find(x=>x.id===S.isekaiTheme)||ISEKAI_VARIANTS[0];
+    $('#ir-traveler .ct span').textContent='전이자 · '+cv.roles.traveler.short;
+    $('#ir-traveler .cs').textContent=cv.roles.traveler.lines[1];
+    $('#ir-native .ct span').textContent='이세계 인물 · '+cv.roles.native.short;
+    $('#ir-native .cs').textContent=cv.roles.native.lines[1];
+    $('#ir-traveler').setAttribute('aria-pressed',S.isekaiRole==='traveler'?'true':'false');
+    $('#ir-native').setAttribute('aria-pressed',S.isekaiRole==='native'?'true':'false');
+  }
 }
+$('#ir-traveler').addEventListener('click',()=>{S.isekaiRole='traveler';renderEscapeThemes()});
+$('#ir-native').addEventListener('click',()=>{S.isekaiRole='native';renderEscapeThemes()});
 
 function renderOmegaSetup(){
   $('#omegablk').hidden=S.mode!=='omega';
@@ -1994,7 +2371,7 @@ function renderOmegaSetup(){
 $('#tr-alpha').addEventListener('click',()=>{S.myTrait='alpha';renderOmegaSetup()});
 $('#tr-omega').addEventListener('click',()=>{S.myTrait='omega';renderOmegaSetup()});
 
-function adultForced(){return S.mode==='omega'||(S.mode==='room'&&S.roomRule==='sex_only')}
+function adultForced(){return S.mode==='omega'||(S.mode==='room'&&(S.roomRule==='sex_only'||S.roomRule==='climax_five'))}
 function renderRels(){
   $('#relblk').hidden=!S.mode||S.mode==='escape';
   if(!S.mode||S.mode==='escape')return;
@@ -2157,7 +2534,7 @@ function startTutorial(forcedMode,forcedAdult){
   const mode=forcedMode||S.mode||'board';
   const theme=ESCAPE_THEMES.find(t=>t.id===S.escapeTheme)||ESCAPE_THEMES[0];
   const rel=mode==='escape'?theme.title:(S.rel||'파트너');
-  const lockAdult=mode==='omega'||(mode==='room'&&S.roomRule==='sex_only');
+  const lockAdult=mode==='omega'||(mode==='room'&&(S.roomRule==='sex_only'||S.roomRule==='climax_five'));
   const adult=mode==='escape'?!!theme.adult:(lockAdult?true:(typeof forcedAdult==='boolean'?forcedAdult:!!S.adult));
   const deck=buildDeck(mode,rel,adult,S.roomRule,S.customRule,S.escapeTheme);
 
@@ -2175,18 +2552,22 @@ function startTutorial(forcedMode,forcedAdult){
 
   S.roomDoc={
     code:'TUTOR1',mode,rel,adult,escapeTheme:mode==='escape'?S.escapeTheme:null,
+    isekaiTheme:mode==='escape'&&S.escapeTheme==='isekai'?S.isekaiTheme:null,
+    isekaiHostRole:mode==='escape'&&S.escapeTheme==='isekai'?S.isekaiRole:null,
     roomRule:S.roomRule,
     roomRuleText:mode==='room'?ruleText:'',
     hostId:myUid,guestId:otUid,deck
   };
   S.roomLoaded=true;
   S.players={
-    [myUid]:{uid:myUid,name:meChar.name,profile:meChar.profile,memo:meChar.memo,avatar:meChar.avatar||null,roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:S.myTrait||'alpha'},
-    [otUid]:{uid:otUid,name:partnerChar.name,profile:partnerChar.profile,memo:partnerChar.memo,avatar:partnerChar.avatar||null,roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:'omega'}
+    [myUid]:{uid:myUid,name:meChar.name,profile:meChar.profile,memo:meChar.memo,avatar:meChar.avatar||null,roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:S.myTrait||'alpha',worldRole:S.isekaiRole},
+    [otUid]:{uid:otUid,name:partnerChar.name,profile:partnerChar.profile,memo:partnerChar.memo,avatar:partnerChar.avatar||null,roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:'omega',worldRole:S.isekaiRole==='traveler'?'native':'traveler'}
   };
   S.state={
     round:1,visitedTiles:[],boardPhase:'order',turnUid:null,orderAttempt:1,idx:0,gen:0,giveup:false,
-    refusals:0,blackout:false,ovElapsed:0,ovTrigger:null
+    refusals:0,blackout:false,ovElapsed:0,ovTrigger:null,ovSuppressantChoice:null,
+    climaxTargetId:null,climaxButtonCount:0,escapeChoices:{},isekaiEnding:null,
+    ovTriggerAt:null,ovTriggeredOnce:false
   };
   const now=Date.now();
   S.msgs=[
@@ -2224,12 +2605,13 @@ function buildDeck(mode,rel,adult,ruleId,customRuleText,escapeTheme){
   const L=lib();
   if(mode==='escape'){
     const themeId=escapeTheme||S.escapeTheme||'haunted';
-    const themed=ESCAPE_THEME_DECKS[themeId]||ESCAPE_THEME_DECKS.haunted;
+    const themed=themeId==='isekai'?makeIsekaiDeck(S.isekaiTheme):(ESCAPE_THEME_DECKS[themeId]||ESCAPE_THEME_DECKS.haunted);
     const hooks=ESCAPE_RP_HOOKS[themeId]||[];
     return themed.map((i,idx)=>({
       id:themeId+'-'+(idx+1),
       title:i.title,scene:i.scene,rp:i.rp||hooks[idx]||'',gauge:typeof i.gauge==='number'?i.gauge:null,
-      clue:i.clue,actionMission:i.actionMission||'',hint:i.hint,answer:i.answer,giveup:i.giveup
+      clue:i.clue,actionMission:i.actionMission||'',hint:i.hint,answer:i.answer,giveup:i.giveup,
+      choices:Array.isArray(i.choices)?i.choices:null,endingChoice:!!i.endingChoice
     }));
   }
   if(mode==='omega'){
@@ -2239,6 +2621,7 @@ function buildDeck(mode,rel,adult,ruleId,customRuleText,escapeTheme){
   }
   if(mode==='room'){
     if(ruleId==='sex_only')return buildSexRoomDeck();
+    if(ruleId==='climax_five')return buildClimaxRoomDeck(rel);
     if(S.lib&&Array.isArray(S.lib.room)){
       const pool=S.lib.room.filter(i=>i.tag===rel && !!i.adult===!!adult);
       if(pool.length)return pool.map(i=>({id:i.id,stage:i.stage||'',title:i.title,scene:i.scene,cond:i.cond,cosplay:!!i.cosplay}));
@@ -2249,10 +2632,10 @@ function buildDeck(mode,rel,adult,ruleId,customRuleText,escapeTheme){
   const fallback=pool.length?pool:L.board.filter(i=>i.tag===rel);
   return fallback.slice(0,20).map((i,idx)=>({id:i.id,step:idx+1,text:i.text}));
 }
-async function writePlayer(code,ch,trait){
+async function writePlayer(code,ch,trait,worldRole){
   await S.db.doc(P.player(code,S.uid)).set({
     uid:S.uid,name:ch.name||'이름 없음',profile:ch.profile||'',memo:ch.memo||'',avatar:ch.avatar||null,
-    roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:trait||'alpha',joinedAt:Date.now()
+    roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:trait||'alpha',worldRole:worldRole||null,joinedAt:Date.now()
   });
 }
 async function saveRoomRef(code,r){
@@ -2282,12 +2665,12 @@ async function createRoom(){
     :'';
   busy=true;$('#btn-create').disabled=true;
   try{
-    const d=await roomApi('create',{mode:S.mode,relation:roomRel,adult:roomAdult,settings:{escapeTheme:S.escapeTheme,roomRule:S.roomRule,roomRuleText,deck}});const code=d.code;
-    await S.db.doc(P.state(code)).set({round:1,visitedTiles:[],boardPhase:'order',turnUid:null,orderAttempt:1,idx:0,gen:0,giveup:false,refusals:0,blackout:false,ovElapsed:0,ovTrigger:null});await writePlayer(code,ch,S.myTrait);await saveRoomRef(code,roomMap(d.room));toast('방이 생성되었습니다. '+code);renderLobby();
+    const d=await roomApi('create',{mode:S.mode,relation:roomRel,adult:roomAdult,settings:{escapeTheme:S.escapeTheme,isekaiTheme:S.escapeTheme==='isekai'?S.isekaiTheme:null,isekaiHostRole:S.escapeTheme==='isekai'?S.isekaiRole:null,roomRule:S.roomRule,roomRuleText,deck}});const code=d.code;
+    await S.db.doc(P.state(code)).set({round:1,visitedTiles:[],boardPhase:'order',turnUid:null,orderAttempt:1,idx:0,gen:0,giveup:false,refusals:0,blackout:false,ovElapsed:0,ovTrigger:null,ovTriggerAt:null,ovTriggeredOnce:false,escapeChoices:{},isekaiEnding:null});await writePlayer(code,ch,S.myTrait,S.mode==='escape'&&S.escapeTheme==='isekai'?S.isekaiRole:null);await saveRoomRef(code,roomMap(d.room));toast('방이 생성되었습니다. '+code);renderLobby();
   }catch(e){console.error(e);toast('방을 만들지 못했어요.')}
   finally{busy=false;renderAction()}
 }
-async function joinRoom(raw,addOnly){if(busy||!ready())return;const code=String(raw||'').trim().toUpperCase();if(!/^[A-F0-9]{24}$/.test(code)){toast('24자리 방 코드를 확인하세요.');return;}if(!curChar()){toast('캐릭터를 먼저 만들어 주세요.');return;}if(!S.adultOk){needAdult(()=>joinRoom(code,addOnly));return;}busy=true;try{await roomApi('join',{code});const d=await roomApi('get',{code});const p=d.players.find(x=>x.user_id===S.uid);if(!p?.character_data?.name)await writePlayer(code,curChar(),S.myTrait);await saveRoomRef(code,roomMap(d.room));if(addOnly){$('#code-in').value='';renderLobby();toast('방 추가 완료');}else enterRoom(code);}catch(e){toast(e.message);}finally{busy=false;}}
+async function joinRoom(raw,addOnly){if(busy||!ready())return;const code=String(raw||'').trim().toUpperCase();if(!/^[A-F0-9]{24}$/.test(code)){toast('24자리 방 코드를 확인하세요.');return;}if(!curChar()){toast('캐릭터를 먼저 만들어 주세요.');return;}if(!S.adultOk){needAdult(()=>joinRoom(code,addOnly));return;}busy=true;try{await roomApi('join',{code});const d=await roomApi('get',{code});const p=d.players.find(x=>x.user_id===S.uid);const rr=roomMap(d.room);const guestWorldRole=rr.escapeTheme==='isekai'?(rr.isekaiHostRole==='traveler'?'native':'traveler'):null;if(!p?.character_data?.name)await writePlayer(code,curChar(),S.myTrait,guestWorldRole);await saveRoomRef(code,rr);if(addOnly){$('#code-in').value='';renderLobby();toast('방 추가 완료');}else enterRoom(code);}catch(e){toast(e.message);}finally{busy=false;}}
 $('#btn-create').addEventListener('click',createRoom);
 $('#btn-join').addEventListener('click',()=>joinRoom($('#code-in').value,true));
 $('#code-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinRoom($('#code-in').value,true)}});
@@ -2353,7 +2736,7 @@ function pcard(side,id,r){
       else if(p.outfit){const oObj=COSPLAY_OUTFITS.find(x=>x.id===p.outfit);if(oObj)st='착용: '+oObj.name}
     }else if(r.mode==='omega'){
       const tr=p.trait==='omega'?'오메가 (Ω)':'알파 (α)';
-      const trig=ss.ovTrigger&&ss.ovTrigger.targetId===id;
+      const trig=ss.ovTrigger&&ss.ovTrigger.targetId===id&&ss.ovTrigger.step===(ss.ovElapsed||0);
       if(trig){st=tr+' · '+(p.trait==='omega'?'히트사이클 발현!':'러트 발현!');stCls='warn'}
       else st='형질: '+tr;
     }else{
@@ -2403,7 +2786,7 @@ function renderGame(){
   if(S.view!=='game'&&!S.room)return;
   const r=S.roomDoc;
   $('#tut-banner').hidden=!S.tutorial;
-  $('#tut-toggle-19').hidden=!!(r&&(r.mode==='omega'||(r.mode==='room'&&r.roomRule==='sex_only')));
+  $('#tut-toggle-19').hidden=!!(r&&(r.mode==='omega'||(r.mode==='room'&&(r.roomRule==='sex_only'||r.roomRule==='climax_five'))));
   $('#g-code').textContent=S.room||'';
   const pl=$('#g-players'),pn=$('#g-panel'),meta=$('#g-meta');
   if(!r){
@@ -2731,9 +3114,13 @@ function panelRoom(r){
 
   if(i>=deck.length){
     w.append(h('div',{class:'ph'},h('span',{class:'lab',text:'CLEAR · ESCAPE SUCCESS'})));
+    const hiddenClimax=r.roomRule==='climax_five'&&(st.climaxButtonCount||0)>=5;
     w.append(h('div',{class:'mcard'},
-      h('div',{class:'mtitle',text:'모든 방의 미션을 완수하고 탈출했습니다.'}),
-      h('p',{class:'mscene',text:'거부 한도 내에 모든 단계를 통과해 마지막 출구가 열렸습니다. 채팅창에서 후일담을 이어가세요.'})
+      hiddenClimax?h('span',{class:'stage-badge',text:'HIDDEN ENDING · OVER-SENSITIVE'}):null,
+      h('div',{class:'mtitle',text:hiddenClimax?'히든 엔딩 · 절정 버튼의 후유증':'모든 방의 미션을 완수하고 탈출했습니다.'}),
+      h('p',{class:'mscene',text:hiddenClimax
+        ?'강제 절정 버튼만으로 다섯 번을 연속해서 맞이한 탓에 대상의 성감대가 지나치게 예민해진 것 같습니다. 방을 나온 뒤에도 가볍게 스치거나 건드리기만 하면 반사적으로 절정하고 사정해 버리는 몸이 한동안 계속됩니다. 두 사람은 이 후유증을 어떻게 다룰지 후일담을 이어 가세요.'
+        :'거부 한도 내에 모든 단계를 통과해 마지막 출구가 열렸습니다. 채팅창에서 후일담을 이어가세요.'})
     ));
     w.append(h('div',{class:'row'},h('button',{class:'btn sm',text:'처음부터 다시',onclick:()=>restartRooms()})));
     return w;
@@ -2759,6 +3146,34 @@ function panelRoom(r){
     h('div',{class:'mtitle',text:c.title}),
     h('p',{class:'mscene',text:c.scene})
   );
+
+  if(r.roomRule==='climax_five'){
+    const targetId=st.climaxTargetId||null;
+    const giverId=targetId?(targetId===me?oid:me):null;
+    const roleBox=h('div',{class:'brief-box'},
+      h('span',{class:'lab',text:'CLIMAX ROLE · 절정 대상 지정'}),
+      h('p',{text:targetId
+        ?'절정 대상: '+nameOf(targetId)+' · 조작자: '+nameOf(giverId)+' · 강제 버튼 사용 '+(st.climaxButtonCount||0)+'/5회'
+        :'두 오너가 직접 대상을 정하거나 랜덤으로 지정하세요. 지정된 대상은 최소 5회 절정해야 합니다.'})
+    );
+    if(!targetId){
+      roleBox.append(h('div',{class:'row'},
+        h('button',{class:'btn sm',text:nameOf(me)+'을(를) 대상으로',onclick:()=>setClimaxTarget(me)}),
+        h('button',{class:'btn sm',text:nameOf(oid)+'을(를) 대상으로',onclick:()=>setClimaxTarget(oid)}),
+        h('button',{class:'btn sm pri',text:'랜덤 지정',onclick:()=>setClimaxTarget(Math.random()<.5?me:oid)})
+      ));
+    }
+    card.append(roleBox);
+    if(c.climaxRound&&targetId){
+      card.append(h('div',{class:'heat-alert'},
+        h('div',{class:'heat-alert-title'},h('span',{text:'[특수 장치 · 강제 절정 버튼]'})),
+        h('p',{text:'이 버튼을 누르면 '+nameOf(targetId)+'의 몸과 연결된 장치가 즉시 최대치로 작동해 강제로 한 차례 절정과 사정에 도달시킵니다. 누르는 즉시 이번 라운드를 통과합니다.'}),
+        h('button',{class:'btn sm warn',text:'강제 절정 버튼 누르기',onclick:()=>{
+          askConfirm('강제 절정 장치 작동','버튼을 누르면 '+nameOf(targetId)+'이(가) 즉시 절정하고 다음 라운드로 넘어갑니다. 작동할까요?','버튼 누르기',()=>forceClimaxAdvance(i));
+        }})
+      ));
+    }
+  }
 
   if(r.adult && c.cosplay){
     const myOutfit=myP.outfit||null;
@@ -2789,13 +3204,14 @@ function panelRoom(r){
   card.append(h('div',{class:'cond'},h('span',{class:'lab',text:'탈출 조건'}),h('p',{text:c.cond})));
   w.append(card);
 
-  const cosplayReady=!(r.adult && c.cosplay) || (!!myP.outfit && !!otP.outfit);
+  const roleReady=r.roomRule!=='climax_five'||!!st.climaxTargetId;
+  const cosplayReady=(!(r.adult && c.cosplay) || (!!myP.outfit && !!otP.outfit))&&roleReady;
   w.append(h('div',{class:'row',style:'justify-content:space-between'},
     h('div',{class:'row'},
       h('button',{
         class:'btn sm pri'+(mine?' on':''),
         disabled:!cosplayReady && !mine,
-        text:mine?'달성 취소':(cosplayReady?'조건 달성':'양측 의상 착용 후 달성 가능'),
+        text:mine?'달성 취소':(cosplayReady?'조건 달성':(!roleReady?'절정 대상 지정 후 진행':'양측 의상 착용 후 달성 가능')),
         onclick:()=>toggleDone(key,i,!mine)
       }),
       h('span',{class:'muted',style:'font-size:12.5px',text:theirs?'상대는 달성했어요.':'상대는 아직이에요.'})
@@ -2813,6 +3229,39 @@ function panelRoom(r){
     })
   ));
   return w;
+}
+
+async function setClimaxTarget(targetId){
+  if(!targetId)return;
+  if(S.tutorial){
+    S.state.climaxTargetId=targetId;
+    toast(nameOf(targetId)+'이(가) 절정 대상으로 지정되었습니다.');
+    renderGame();return;
+  }
+  await safe(async()=>{
+    await S.db.doc(P.state(S.room)).update({climaxTargetId:targetId,climaxButtonCount:0});
+    return true;
+  });
+}
+
+async function forceClimaxAdvance(i){
+  const st=S.state||{};
+  const count=(st.climaxButtonCount||0)+1;
+  const targetId=st.climaxTargetId;
+  if(!targetId)return;
+  if(S.tutorial){
+    S.state.climaxButtonCount=count;
+    S.state.idx=i+1;
+    S.players[S._tutMyUid].done=null;S.players[S._tutOtUid].done=null;
+    toast(nameOf(targetId)+' 강제 절정 '+count+'회 기록 · 다음 라운드로 이동합니다.');
+    renderGame();return;
+  }
+  await safe(async()=>{
+    await S.db.doc(P.state(S.room)).update({climaxButtonCount:count,idx:i+1});
+    await S.db.doc(P.player(S.room,S.uid)).update({done:null});
+    toast(nameOf(targetId)+' 강제 절정 '+count+'회가 기록되었습니다.');
+    return true;
+  });
 }
 
 async function selectOutfit(outfitId){
@@ -2892,14 +3341,17 @@ async function restartRooms(){
   const st=S.state||{gen:0};
   if(S.tutorial){
     S.state.idx=0;S.state.gen=(st.gen||0)+1;S.state.giveup=false;
-    S.state.refusals=0;S.state.blackout=false;S.state.ovElapsed=0;S.state.ovTrigger=null;
+    S.state.refusals=0;S.state.blackout=false;S.state.ovElapsed=0;S.state.ovTrigger=null;S.state.ovSuppressantChoice=null;S.state.ovTriggerAt=null;S.state.ovTriggeredOnce=false;
+    S.state.climaxTargetId=null;S.state.climaxButtonCount=0;
+    S.state.escapeChoices={};S.state.isekaiEnding=null;
     S.players[S._tutMyUid].done=null;S.players[S._tutOtUid].done=null;
     S.players[S._tutMyUid].outfit=null;S.players[S._tutOtUid].outfit=null;
     S.showHint=false;renderGame();return;
   }
   await safe(async()=>{
     await S.db.doc(P.state(S.room)).update({
-      idx:0,gen:(st.gen||0)+1,giveup:false,refusals:0,blackout:false,ovElapsed:0,ovTrigger:null
+      idx:0,gen:(st.gen||0)+1,giveup:false,refusals:0,blackout:false,ovElapsed:0,ovTrigger:null,ovSuppressantChoice:null,
+      ovTriggerAt:null,ovTriggeredOnce:false,climaxTargetId:null,climaxButtonCount:0,escapeChoices:{},isekaiEnding:null
     });
     await S.db.doc(P.player(S.room,S.uid)).update({done:null,outfit:null});
     return true;
@@ -2919,12 +3371,15 @@ function panelEscape(r){
   const w=h('div',{class:'panel'});
   if(i>=deck.length){
     const isTentacle=r.escapeTheme==='tentacle_19';
+    const isIsekai=r.escapeTheme==='isekai';
+    const ending=isIsekai?getIsekaiEnding(st):null;
     w.append(h('div',{class:'ph'},h('span',{class:'lab',text:'ESCAPE COMPLETE'})));
     w.append(h('div',{class:'mcard'},
-      h('div',{class:'mtitle',text:isTentacle?'그런 테마는 없었는데요.':'모든 방탈출 스테이지를 클리어했습니다.'}),
-      h('p',{class:'mscene',text:isTentacle
+      ending?h('span',{class:'stage-badge',text:ending.badge}):null,
+      h('div',{class:'mtitle',text:ending?ending.title:(isTentacle?'그런 테마는 없었는데요.':'모든 방탈출 스테이지를 클리어했습니다.')}),
+      h('p',{class:'mscene',text:ending?ending.text:(isTentacle
         ?'출구를 통과하자 평범한 로비였다. 두 사람이 직원에게 생체 실험 구역의 촉수 장치에 관해 항의하거나 묻자, 직원은 당황한 얼굴로 예약 내역을 다시 확인했다. “저희 매장에는 그런 방도, 그런 테마도 운영한 적이 없는데요.” 돌아본 복도에는 방금 나온 문조차 사라져 있다. 제어자의 손목에는 검은 링 자국이, 피실험자의 몸에는 촉수가 감겼던 희미한 흔적이 그대로 남아 있었다.'
-        :'단서와 선택을 따라 최종 출구로 빠져나왔습니다. 방 안에서 새로 드러난 감정이나 설정을 이어 후일담을 나눠 보세요.'})
+        :'단서와 선택을 따라 최종 출구로 빠져나왔습니다. 방 안에서 새로 드러난 감정이나 설정을 이어 후일담을 나눠 보세요.')})
     ));
     w.append(h('div',{class:'row'},h('button',{class:'btn sm',text:'처음부터 다시 도전',onclick:()=>restartRooms()})));
     return w;
@@ -2932,6 +3387,8 @@ function panelEscape(r){
 
   const c=deck[i];
   const gaveUp=!!st.giveup;
+  const isIsekai=r.escapeTheme==='isekai';
+  const me=activeUid(),oid=otherOf(r);
   w.append(h('div',{class:'ph'},
     h('span',{class:'lab',text:'STAGE '+pad(i+1)+' / '+pad(deck.length)}),
     h('span',{class:'pill-tag',text:gaveUp?'EMERGENCY EXIT':'PUZZLE & ACTION'})
@@ -2948,24 +3405,43 @@ function panelEscape(r){
       h('span',{class:'mono',text:c.gauge>=100?'UNLOCK READY':'CONTROL ACTIVE'})
     ):null,
     c.rp?h('div',{class:'brief-box'},
-      h('span',{class:'lab',text:'역극 소재'}),
-      h('p',{text:c.rp})
+      h('span',{class:'lab',text:isIsekai?'추천 역극 상황':'역극 소재'}),
+      h('p',{style:'white-space:pre-line',text:c.rp})
     ):null,
     h('div',{class:'clue-box'},
-      h('span',{class:'lab',text:'단서'}),
+      h('span',{class:'lab',text:isIsekai?'알아둘 점':'단서'}),
       h('p',{style:'margin:0;font-size:13.5px',text:c.clue||'주변을 자세히 살펴보세요.'})
     ),
     c.actionMission?h('div',{class:'brief-box'},
-      h('span',{class:'lab',text:'진행 조건'}),
+      h('span',{class:'lab',text:isIsekai?'이번 장의 선택':'진행 조건'}),
       h('p',{text:c.actionMission})
     ):null
   );
+
+  if(isIsekai){
+    const myRole=(S.players[me]&&S.players[me].worldRole)||(r.hostId===me?r.isekaiHostRole:(r.isekaiHostRole==='traveler'?'native':'traveler'));
+    const otRole=myRole==='traveler'?'native':'traveler';
+    const vr=ISEKAI_VARIANTS.find(x=>x.id===r.isekaiTheme)||ISEKAI_VARIANTS[0];
+    const roleBlock=(uid,role)=>{const d=vr.roles[role];return h('div',{class:'brief-box'},
+      h('span',{class:'lab',text:(role==='traveler'?'전이자 · 빙의자':'이세계의 인물')+' — '+nameOf(uid)}),
+      h('p',{style:'font-weight:600',text:d.head}),
+      h('p',{style:'white-space:pre-line',text:d.lines.map(x=>'· '+x).join('\n')}))};
+    const roleFold=(h('details',{class:'role-fold',style:'margin-top:10px',open:i===0?true:null},
+      h('summary',{style:'cursor:pointer;font-size:12.5px;margin-bottom:8px',text:'고정 설정 · '+vr.title+' (눌러서 펼치기/접기)'}),
+      h('div',{style:'display:flex;flex-direction:column;gap:8px;margin-bottom:10px'},roleBlock(me,myRole),roleBlock(oid,otRole))
+    ));
+    const scEl=card.querySelector('.mscene');if(scEl)scEl.after(roleFold);else card.prepend(roleFold);
+  }
 
   if(S.showHint){
     card.append(h('div',{class:'hint-box'},h('b',{text:'[힌트] '}),c.hint||'단서의 핵심 숫자나 영단어를 조합해 보세요.'));
   }
 
-  if(gaveUp){
+  if(!gaveUp&&isIsekai&&Array.isArray(c.choices)&&c.choices.length){
+    card.append(h('div',{class:'row',style:'margin-top:10px'},...c.choices.map(opt=>h('button',{
+      class:'btn sm'+(c.endingChoice?' pri':''),text:opt.label,onclick:()=>chooseIsekaiOption(i,opt,c.endingChoice)
+    }))));
+  }else if(gaveUp){
     card.append(h('div',{class:'giveup-ending'},
       h('b',{text:'[중도 포기 · 비상 탈출] '}),
       c.giveup||'결국 암호를 풀지 못한 채 비상 탈출 레버를 당겨 방을 빠져나왔다.'
@@ -3004,6 +3480,44 @@ function panelEscape(r){
   return w;
 }
 
+function getIsekaiEnding(st){
+  const choices=st.escapeChoices||{};
+  const relationship=choices['4']==='hate'?'rivalry':'affection';
+  const finalChoice=st.isekaiEnding||choices['5']||'return';
+  if(finalChoice==='return'&&relationship==='affection')return{
+    badge:'ENDING 01 · 꿈에서 돌아온 자리',title:'원래 세계 · 곁에 있는 그 사람',
+    text:'전이자는 익숙한 현대의 방에서 눈을 뜹니다. 긴 이세계의 시간이 꿈이었던 것처럼 사라졌지만, 원래부터 알고 지내던 당신의 그 사람이 바로 곁에 있습니다. 꿈을 꿨던 걸까요? 상대 역시 같은 꿈을 기억하는 듯 낯익은 눈으로 바라봅니다. 두 사람은 이번에는 현실에서 서로의 마음을 확인할 수 있습니다.'
+  };
+  if(finalChoice==='return'&&relationship==='rivalry')return{
+    badge:'ENDING 02 · 끝나지 않은 악연',title:'원래 세계 · 다시 만난 낯선 얼굴',
+    text:'현대로 돌아온 전이자는 모든 일이 꿈이었다고 생각합니다. 그러나 일상 속에서 마주친 그 사람은 이세계의 상대와 똑같은 눈으로 자신을 노려봅니다. 서로를 반기지는 않으면서도 지나치지 못합니다. 끝내 인정하지 못한 마음과 악연은 세계를 넘어 다시 시작됩니다.'
+  };
+  if(finalChoice==='stay'&&relationship==='affection')return{
+    badge:'ENDING 03 · 이 세계의 연인',title:'잔류 · 당신이 있는 곳이 나의 세계',
+    text:'전이자는 돌아갈 문을 닫고 이세계에 남습니다. 잃어버린 현대의 삶을 가끔 그리워하더라도, 두 사람은 이곳에서 서로를 선택한 연인으로 새로운 일상을 만들어 갑니다. 정해진 원작이나 파멸의 결말은 더 이상 없습니다. 이후의 이야기는 두 사람이 함께 써 내려갑니다.'
+  };
+  return{
+    badge:'ENDING 04 · 지독한 동행',title:'잔류 · 싫어하면서도 곁에 남은 사람',
+    text:'전이자는 이세계에 남지만 두 사람은 끝내 사랑을 순순히 인정하지 않습니다. 만날 때마다 부딪치고 서로의 계획을 방해하면서도 위험한 순간에는 반드시 상대를 찾아냅니다. 떠날 수도 있었던 사람이 자신 때문에 남았다는 사실을 둘 다 모른 척한 채, 지독하고 긴 동행을 계속합니다.'
+  };
+}
+
+async function chooseIsekaiOption(i,opt,isEnding){
+  const choices=Object.assign({},(S.state&&S.state.escapeChoices)||{});
+  choices[String(i)]=opt.id;
+  if(S.tutorial){
+    S.state.escapeChoices=choices;
+    if(isEnding)S.state.isekaiEnding=opt.id;
+    S.state.idx=i+1;S.state.giveup=false;S.showHint=false;
+    toast('선택이 이야기와 엔딩에 반영되었습니다.');renderGame();return;
+  }
+  await safe(async()=>{
+    const patch={escapeChoices:choices,idx:i+1,giveup:false};
+    if(isEnding)patch.isekaiEnding=opt.id;
+    await S.db.doc(P.state(S.room)).update(patch);return true;
+  });
+}
+
 async function advanceEscape(i){
   S.showHint=false;
   if(S.tutorial){
@@ -3028,6 +3542,7 @@ function panelOmega(r){
   const myTr=myP.trait==='omega'?'omega':'alpha';
   const otTr=otP.trait==='omega'?'omega':'alpha';
   const elapsed=st.ovElapsed||0;
+  const suppressant=st.ovSuppressantChoice||null;
 
   const pairCombo=(myTr==='alpha'&&otTr==='omega')||(myTr==='omega'&&otTr==='alpha')
     ?'알파 × 오메가 (극성 페로몬 공명)'
@@ -3074,16 +3589,16 @@ function panelOmega(r){
   const trigger=st.ovTrigger;
   w.append(h('div',{class:'time-meter'},
     h('span',{text:'세계관 전이 경과 시간: 약 '+hoursPassed+'시간 경과 (페로몬 농도 상승 중)'}),
-    h('button',{class:'btn xs slate',text:'시간 경과 / 랜덤 발현 판정',onclick:()=>advanceOmegaTime(i,deck.length)})
+    h('button',{class:'btn xs slate',text:st.ovTriggeredOnce?'다음 시간대 진행':'시간 경과 / 랜덤 발현 판정',onclick:()=>advanceOmegaTime(i,deck.length)})
   ));
 
-  if(trigger){
+  if(trigger&&trigger.step===elapsed){
     const targetName=nameOf(trigger.targetId);
     const isOmega=trigger.trait==='omega';
     const cycleName=isOmega?'돌발 히트사이클 (HEAT CYCLE)':'돌발 러트 (RUT CYCLE)';
     const cycleDesc=isOmega
-      ?targetName+'에게 갑작스러운 히트사이클이 찾아왔습니다. 체온이 급격히 오르고 달콤한 오메가 페로몬이 실내를 가득 채워 이성을 유지하기 어렵습니다.'
-      :targetName+'에게 갑작스러운 러트(발정기)가 터졌습니다. 거친 호흡과 함께 짙은 알파 페로몬이 폭주하며 상대를 독점하려는 본능이 극대화됩니다.';
+      ?targetName+'에게 갑작스러운 히트사이클이 찾아왔습니다. 체온이 급격히 오르고 아래가 젖을 만큼 몸이 상대를 원합니다. 달콤한 오메가 페로몬이 실내를 가득 채우고, 곁에서 그 고통을 지켜보는 것조차 괴로울 정도입니다.'
+      :targetName+'에게 갑작스러운 러트가 터졌습니다. 성기가 단단히 서고 거친 호흡과 함께 짙은 알파 페로몬이 폭주합니다. 상대를 독점하려는 본능과 고통을 곁에서 지켜보는 것만으로도 평정심이 흔들립니다.';
     w.append(h('div',{class:'heat-alert'},
       h('div',{class:'heat-alert-title'},h('span',{text:'[돌발 · '+cycleName+']'})),
       h('p',{text:cycleDesc})
@@ -3091,12 +3606,24 @@ function panelOmega(r){
   }
 
   const c=deck[i];
+  const reactionText=[
+    myTr==='omega'
+      ?nameOf(me)+'은(는) 상대의 체향이 짙어질수록 아래가 젖고 몸 안쪽이 달아오르는 감각을 숨기기 어렵습니다.'
+      :nameOf(me)+'은(는) 상대의 체향에 취할수록 성기가 단단히 서고 붙잡아 제 향으로 덮고 싶은 충동이 강해집니다.',
+    otTr==='omega'
+      ?nameOf(oid)+'은(는) 오메가 페로몬이 짙어지며 아래가 젖고 상대를 받아들이고 싶은 갈망에 휩싸입니다.'
+      :nameOf(oid)+'은(는) 알파 페로몬이 폭주하면서 선명하게 발기하고 상대를 놓치지 않으려는 본능을 드러냅니다.'
+  ].join(' ');
   w.append(h('div',{class:'mcard'},
     h('div',{class:'mcard-top'},
       h('div',{class:'mtitle',text:c.title}),
       h('span',{class:'env-badge'},h('span',{text:'WORLD'}),'오메가버스 전이')
     ),
     h('p',{class:'mscene',text:c.scene}),
+    i>=2?h('div',{class:'brief-box'},
+      h('span',{class:'lab',text:'형질별 신체 반응'}),
+      h('p',{text:reactionText})
+    ):null,
     c.event?h('div',{class:'brief-box'},
       h('span',{class:'lab',text:'추가 변수'}),
       h('p',{text:c.event})
@@ -3104,10 +3631,50 @@ function panelOmega(r){
     h('div',{class:'cond'},h('span',{class:'lab',text:'상황 미션'}),h('p',{text:c.cond}))
   ));
 
+  if(i===5){
+    const choiceLabel=suppressant==='me'
+      ?nameOf(me)+' 복용 · 나만 진정됨'
+      :suppressant==='other'
+        ?nameOf(oid)+' 복용 · 상대만 진정됨'
+        :suppressant==='none'
+          ?'복용하지 않음 · 두 사람 모두 폭주'
+          :'아직 선택하지 않음';
+    w.append(h('div',{class:'mcard'},
+      h('span',{class:'lab',text:'SUPPRESSANT · 단 한 정'}),
+      h('div',{class:'mtitle',text:choiceLabel}),
+      h('p',{class:'mscene',text:suppressant==='none'
+        ?'억제제를 내려놓는 순간 두 사람의 페로몬이 동시에 폭주합니다. 이제 둘 다 상대의 체향에 취해 절제를 유지하기 어렵습니다.'
+        :suppressant
+          ?'복용한 사람의 열과 신체 반응만 빠르게 진정됩니다. 먹지 않은 사람은 여전히 상대를 갈구하며, 진정된 사람은 그 모습을 온전히 지켜보게 됩니다.'
+          :'복용자는 단 한 명뿐입니다. 둘 다 먹지 않는 선택도 가능합니다.'}),
+      h('div',{class:'row'},
+        h('button',{class:'btn sm'+(suppressant==='me'?' pri':''),text:'내 캐릭터가 복용',onclick:()=>chooseOmegaSuppressant('me')}),
+        h('button',{class:'btn sm'+(suppressant==='other'?' pri':''),text:'상대 캐릭터가 복용',onclick:()=>chooseOmegaSuppressant('other')}),
+        h('button',{class:'btn sm warn',text:'둘 다 먹지 않는다',onclick:()=>chooseOmegaSuppressant('none')})
+      )
+    ));
+  }else if(i>5&&suppressant){
+    w.append(h('div',{class:'brief-box'},
+      h('span',{class:'lab',text:'억제제 선택 결과'}),
+      h('p',{text:suppressant==='none'
+        ?'두 사람 모두 복용하지 않아 페로몬과 갈망이 폭주한 상태입니다.'
+        :(suppressant==='me'?nameOf(me):nameOf(oid))+'만 진정되었습니다. 다른 한 사람의 사이클은 계속됩니다.'})
+    ));
+  }
+
   w.append(h('div',{class:'row'},
-    h('button',{class:'btn sm pri',text:'다음 시간대 / 다음 미션 →',onclick:()=>advanceOmegaTime(i,deck.length)})
+    h('button',{class:'btn sm pri',disabled:i===5&&!suppressant,text:i===5&&!suppressant?'억제제 선택 후 진행':'다음 시간대 / 다음 미션 →',onclick:()=>advanceOmegaTime(i,deck.length)})
   ));
   return w;
+}
+
+async function chooseOmegaSuppressant(choice){
+  if(!['me','other','none'].includes(choice))return;
+  if(S.tutorial){
+    S.state.ovSuppressantChoice=choice;
+    renderGame();return;
+  }
+  await safe(async()=>{await S.db.doc(P.state(S.room)).update({ovSuppressantChoice:choice});return true});
 }
 
 async function setMyTrait(tr){
@@ -3123,21 +3690,27 @@ async function advanceOmegaTime(i,len){
   const st=S.state||{ovElapsed:0};
   const nextElapsed=(st.ovElapsed||0)+1;
   const r=S.roomDoc;
-  let ovTrigger=null;
-  if(r&&r.hostId&&r.guestId && (nextElapsed>=1 && Math.random()<0.65)){
+  let ovTrigger=st.ovTrigger||null;
+  let ovTriggeredOnce=!!st.ovTriggeredOnce||!!st.ovTrigger;
+  const picked=2+Math.floor(Math.random()*4);
+  const ovTriggerAt=Number.isFinite(st.ovTriggerAt)?st.ovTriggerAt:Math.max(nextElapsed,picked);
+  if(!ovTriggeredOnce&&r&&r.hostId&&r.guestId&&nextElapsed>=ovTriggerAt){
     const targetId=Math.random()<0.5?r.hostId:r.guestId;
     const tTrait=(S.players[targetId]&&S.players[targetId].trait)||'omega';
     ovTrigger={targetId,trait:tTrait,step:nextElapsed};
+    ovTriggeredOnce=true;
     toast(nameOf(targetId)+'에게 '+(tTrait==='omega'?'히트사이클':'러트')+'가 발현되었습니다!');
   }
   if(S.tutorial){
     S.state.idx=i+1;
     S.state.ovElapsed=nextElapsed;
     S.state.ovTrigger=ovTrigger;
+    S.state.ovTriggerAt=ovTriggerAt;
+    S.state.ovTriggeredOnce=ovTriggeredOnce;
     renderGame();return;
   }
   await safe(async()=>{
-    await S.db.doc(P.state(S.room)).update({idx:i+1,ovElapsed:nextElapsed,ovTrigger});
+    await S.db.doc(P.state(S.room)).update({idx:i+1,ovElapsed:nextElapsed,ovTrigger,ovTriggerAt,ovTriggeredOnce});
     return true;
   });
 }
