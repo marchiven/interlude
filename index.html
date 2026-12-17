@@ -576,10 +576,10 @@ textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);out
               <span class="t">방탈출</span>
               <span class="s">단서 추리와 행동 지문 수행이 결합된 탈출</span>
             </button>
-            <button class="mode" id="m-omega" aria-pressed="false">
-              <span class="en">04 / OMEGAVERSE DROP</span>
-              <span class="t">오메가버스 전이</span>
-              <span class="s">알파/오메가 형질 선택 · 시간 경과 랜덤 발현</span>
+            <button class="mode" id="m-multiverse" aria-pressed="false">
+              <span class="en">04 / MULTIVERSE</span>
+              <span class="t">멀티버스 세계관</span>
+              <span class="s">오메가버스 · 이세계 전이 · 좀비 아포칼립스</span>
             </button>
           </div>
         </div>
@@ -610,6 +610,15 @@ textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);out
           <div class="rule-alert" id="escape-adult-warning" hidden>
             <b>[19+ 테마 경고]</b> 촉수, 구속, 감각 제한, 강제 장치 및 노골적인 성적 자극 등 고수위 소재가 포함됩니다.
           </div>
+        </div>
+
+        <div class="blk" id="multiverseblk" hidden>
+          <div class="sec-head">
+            <span class="lab">02-B · Multiverse Setting</span>
+            <span class="sec-code">SELECT WORLD</span>
+          </div>
+          <p class="hint" style="line-height:1.55">두 캐릭터가 다른 세계의 법칙과 사건에 휘말립니다. 먼저 플레이할 세계관을 고르세요.</p>
+          <div class="cond-grid" id="multiverse-themes"></div>
           <div id="isekai-options" hidden style="margin-top:14px">
             <div class="sec-head" style="margin-bottom:8px">
               <span class="lab">OTHER WORLD · 세부 세계관</span>
@@ -633,6 +642,11 @@ textarea:focus,.fld:focus{border-color:var(--navy);background:var(--surface);out
                   <div class="cs">그 세계의 법칙과 빙의 전 인물을 알고 있으며, 달라진 상대를 가장 먼저 의심하는 역할</div>
                 </button>
               </div>
+            </div>
+          </div>
+          <div id="zombie-options" hidden style="margin-top:14px">
+            <div class="rule-alert">
+              <b>[생존 규칙]</b> 좀비 조우 시 주사위로 공격 또는 회피 판정을 합니다. 실패를 원하지 않을 때 두 오너가 공유하는 <b>성공 강행</b>을 방 전체에서 최대 2회 사용할 수 있습니다. 면역 보유자는 A, B 또는 없음 중 무작위로 정해지며 기본적으로 마지막 쉘터에서 공개됩니다.
             </div>
           </div>
         </div>
@@ -1607,8 +1621,45 @@ const ESCAPE_THEMES=[
   {id:'laboratory',title:'폐쇄 연구소',desc:'SF 스릴러 · 격리 구역과 실험체 추적',adult:false},
   {id:'last_train',title:'종착역 없는 열차',desc:'재난 어드벤처 · 폭주 열차에서의 생존 탈출',adult:false},
   {id:'variety',title:'방탈출 예능 특집',desc:'예능 · 황당한 벌칙과 제작진의 돌발 미션',adult:false},
-  {id:'isekai',title:'이세계 탈출하기',desc:'빙의물 · 로판 · 헌터물 · 무협물',adult:false},
   {id:'tentacle_19',title:'생체 실험 구역 19+',desc:'성인 · 촉수와 감각 장치가 작동하는 고수위 탈출',adult:true}
+];
+
+const MULTIVERSE_THEMES=[
+  {id:'omega',title:'오메가버스 전이',desc:'알파·오메가 형질과 돌발 히트·러트가 존재하는 세계',adult:true},
+  {id:'isekai',title:'이세계 전이',desc:'아카데미 빙의물 · 로맨스 판타지 · 헌터물 · 무협물',adult:false},
+  {id:'zombie',title:'좀비 아포칼립스',desc:'평범한 일상에서 시작해 좀비를 피해 쉘터까지 이동하는 생존극',adult:false}
+];
+
+const ZOMBIE_DECK=[
+  {title:'평범했던 오후',scene:'두 사람은 평소처럼 같은 공간에서 일상을 보내고 있었다. 휴대전화의 재난 알림이 연달아 울리고, 창밖 도로에서 비명과 충돌음이 들린다. 감염자가 사람을 덮치는 순간 일상은 끝난다.',rp:'첫 반응과 서로를 챙기는 방식을 보여 주세요.',choices:[
+    {id:'barricade',label:'문을 막고 상황을 파악한다',outcomes:['문을 단단히 막은 덕분에 첫 혼란은 피했지만 출발이 늦어졌다.','라디오에서 쉘터 위치와 안전한 우회로를 알아냈다.','같은 건물에 숨어 있던 소수의 생존자들을 안으로 들였다. 두 사람은 당분간 그들과 함께 움직이기로 했다.']},
+    {id:'supplies',label:'곧바로 생필품을 챙긴다',outcomes:['필요한 물과 약품을 넉넉히 챙겼다.','급히 움직이다 가방 하나를 놓쳤지만 남들보다 먼저 건물을 빠져나왔다.','창고에서 쓸 만한 보호구와 낡은 지도를 발견했다.']}
+  ]},
+  {title:'복도 위의 첫 감염자',scene:'건물 복도에 감염자 한 명이 비틀거리며 나타난다. 출구로 가려면 둘이 함께 대응해야 한다.',rp:'공격할지 도망칠지 먼저 합의한 뒤 각자 주사위를 굴리세요.',encounter:true,biteRisk:false},
+  {title:'비어 가는 거리',scene:'거리에는 버려진 차량과 흩어진 물건만 남아 있다. 쉘터 방송은 강 건너 임시 집결지를 안내하지만 물과 약품이 부족하다.',rp:'무엇을 우선할지 대화해 보세요.',choices:[
+    {id:'store',label:'편의점에서 보급품을 찾는다',outcomes:['창고 안쪽에서 식량을 찾았지만 소음 때문에 감염자들이 몰려들기 시작했다.','텅 빈 매장 계산대 아래에서 누군가 남겨 둔 쉘터 약도와 짧은 작별 메모를 발견했다.','식량은 거의 없었지만 응급약과 손전등을 확보했다.']},
+    {id:'route',label:'위험을 피해 바로 이동한다',outcomes:['안전한 길을 택해 체력을 아꼈지만 식량이 빠르게 줄었다.','우회로에서 쉘터로 향하는 차량 흔적을 발견했다.','막다른 길에 도착해 되돌아가야 했지만 감염자 무리는 피했다.']}
+  ]},
+  {title:'낯선 생존자 무리',scene:'도로 끝에서 여러 명의 생존자 무리를 만난다. 그들은 쉘터로 가는 길을 안다며 함께 움직이자고 제안한다. 하지만 호의가 진짜인지는 알 수 없다.',rp:'무리를 믿을지 경계할지 두 사람의 의견이 다를 수도 있습니다.',survivors:true,choices:[
+    {id:'join',label:'무리와 함께 이동한다',outcomes:['그들은 선량한 생존자들이었다. 식량과 정보를 나누며 위험 구간을 함께 통과했다.','처음에는 친절했지만 밤이 되자 두 사람의 물자를 빼앗으려 했다.','서로 완전히 믿지는 못했으나 공동의 위험 앞에서 잠시 협력하게 됐다.']},
+    {id:'refuse',label:'거절하고 둘이 이동한다',outcomes:['무리는 아쉬워하면서도 안전한 우회로를 알려 주고 떠났다.','거절당한 무리가 뒤를 밟기 시작해 두 사람은 서둘러 흔적을 지워야 했다.','나중에 멀리서 그 무리가 다른 생존자를 구하는 모습을 보게 됐다.']},
+    {id:'trade',label:'정보만 교환한다',outcomes:['서로 필요한 정보만 주고받고 무사히 헤어졌다.','교환한 지도에는 일부러 위험한 길이 표시되어 있었다.','거래 도중 감염자 무리가 나타나 뜻밖의 공동 전투를 치렀다.']}
+  ]},
+  {title:'막힌 교차로',scene:'차량 사이에서 감염자 무리가 쏟아져 나온다. 골목을 돌파하려면 맞서 길을 열거나, 시선을 돌리고 달아나야 한다.',rp:'공격과 도망 중 하나를 합의하고 A와 B가 모두 1D6을 굴리세요.',encounter:true,biteRisk:true},
+  {title:'임시 은신처의 밤',scene:'잠시 몸을 숨긴 장소에서 멀리 쉘터의 불빛이 보인다. 피로와 공포가 밀려오고 서로에게 말하지 못한 불안도 커진다.',rp:'상대의 상처를 확인하고 내일의 이동을 정하세요.',choices:[
+    {id:'confess',label:'두려움을 솔직히 말한다',outcomes:['서로의 가장 두려운 것을 털어놓으며 관계가 한층 가까워졌다.','감정을 드러낸 뒤 오히려 사소한 말다툼이 벌어졌지만 끝내 곁을 지켰다.','말하지 못했던 약속 하나를 나누고 밤새 번갈아 경계했다.']},
+    {id:'promise',label:'반드시 함께 도착하겠다고 약속한다',outcomes:['그 약속은 다음 날 움직일 힘이 됐다.','누가 다치더라도 버리지 않겠다는 무거운 약속이 남았다.','말 대신 손을 맞잡은 채 짧은 잠을 나눠 잤다.']}
+  ]},
+  {title:'감정 사건',scene:'쉘터로 향하는 길에서 두 사람의 마음을 흔드는 사건을 마주합니다.',rp:'서로에게 아직 하지 못한 말을 꺼내 보세요.',emotional:true,choices:[
+    {id:'listen',label:'끝까지 함께 듣는다',outcomes:['방송이 끝날 때까지 곁을 지킨 뒤, 두 사람은 서로가 혼자가 아니라는 사실을 새삼 확인했다.','아무 말도 하지 않았지만 상대의 손을 놓지 않았다. 그 침묵만으로도 충분했다.','음성 속 마지막 당부를 두 사람만의 약속으로 바꾸어 기억하기로 했다.']},
+    {id:'record',label:'우리의 메시지도 남긴다',outcomes:['살아남아 직접 전하겠다는 말로 녹음을 끝냈다.','혹시 돌아오지 못하더라도 함께 있었다는 흔적을 남겼다.','평소라면 하지 못했을 솔직한 마음을 짧은 음성에 담았다.']}
+  ]},
+  {title:'무너진 육교',scene:'쉘터로 향하는 지름길의 육교가 무너져 있다. 아래로 내려가면 안전하지만 반나절을 돌아가야 하고, 잔해 위를 건너면 위험한 대신 해가 지기 전에 도착할 수 있다.',rp:'체력과 남은 시간을 확인하고 서로를 어떻게 지켜 줄지 정하세요.',choices:[
+    {id:'cross',label:'서로를 묶고 잔해를 건넌다',outcomes:['한 사람이 미끄러졌지만 다른 사람이 끝까지 버텨 함께 건넜다.','말없이 손을 내밀고 받아 주는 일을 반복하며 무사히 반대편에 도착했다.','중간에서 공포가 밀려왔지만 상대의 목소리를 따라 한 걸음씩 나아갔다.']},
+    {id:'detour',label:'시간이 걸려도 우회한다',outcomes:['긴 길을 걷는 동안 지쳤지만 다치지 않고 쉘터 가까이 도착했다.','해가 진 뒤 서로의 체온에 의지해 어두운 길을 통과했다.','우회로에서 안전한 물과 잠시 쉴 장소를 발견해 마지막 체력을 회복했다.']}
+  ]},
+  {title:'쉘터 외곽 방어선',scene:'쉘터 정문이 보이지만 마지막 감염자 무리가 방어선을 덮친다. 문이 닫히기 전에 둘이 함께 통로를 확보해야 한다.',rp:'마지막 공격 또는 도망을 선택하고 두 사람 모두 주사위를 굴리세요.',encounter:true,biteRisk:true},
+  {title:'검역소의 불빛',scene:'두 사람은 마침내 쉘터 검역소에 도착한다. 의료진이 상처와 감염 반응을 확인하는 동안, 지금까지 숨겨져 있던 면역 여부가 드러난다.',rp:'살아남았다는 안도와 앞으로의 관계를 후일담으로 이어 가세요.',finale:true}
 ];
 
 const ISEKAI_VARIANTS=[
@@ -2074,7 +2125,7 @@ const S={
   chars:[],lib:null,selChar:ls.get('interlude.char')||'tut-a',
   mode:null,rel:null,adult:false,adultOk:ls.get('interlude.adult')==='1',
   roomRule:'mission_lock',customRule:'',
-  escapeTheme:'haunted',isekaiTheme:'academy',isekaiRole:'traveler',
+  escapeTheme:'haunted',multiverseTheme:null,isekaiTheme:'academy',isekaiRole:'traveler',
   myTrait:'alpha',
   view:'lobby',room:null,roomDoc:null,roomLoaded:false,roomSlow:false,
   tutorial:false,
@@ -2210,7 +2261,7 @@ function show(v){
 }
 
 /* ---------- lobby ---------- */
-function renderLobby(){renderMemberBar();renderNotice();renderResume();renderChars();renderModes();renderRoomConds();renderEscapeThemes();renderOmegaSetup();renderRels();renderAction();renderRoomList()}
+function renderLobby(){renderMemberBar();renderNotice();renderResume();renderChars();renderModes();renderRoomConds();renderEscapeThemes();renderMultiverseSetup();renderRels();renderAction();renderRoomList()}
 
 function renderNotice(){
   const n=$('#notice');let t='';
@@ -2247,7 +2298,7 @@ function renderChars(){
   }));
 }
 
-function modeName(m){return {board:'보드게임',room:'갇힌 방',escape:'방탈출',omega:'오메가버스 전이'}[m]||m||'세션'}
+function modeName(m){return {board:'보드게임',room:'갇힌 방',escape:'방탈출',omega:'오메가버스 전이',multiverse:'멀티버스 세계관'}[m]||m||'세션'}
 function restoreCodeOf(r){return r&&r.restoreKey?('IR-'+r.code+'-'+r.restoreKey):''}
 function roomPairName(x){
   const mine=x.myCharacterName||'내 캐릭터';
@@ -2297,7 +2348,7 @@ function renderModes(){
   $('#m-board').setAttribute('aria-pressed',S.mode==='board'?'true':'false');
   $('#m-room').setAttribute('aria-pressed',S.mode==='room'?'true':'false');
   $('#m-escape').setAttribute('aria-pressed',S.mode==='escape'?'true':'false');
-  $('#m-omega').setAttribute('aria-pressed',S.mode==='omega'?'true':'false');
+  $('#m-multiverse').setAttribute('aria-pressed',S.mode==='multiverse'?'true':'false');
 }
 
 function renderRoomConds(){
@@ -2339,13 +2390,26 @@ function renderEscapeThemes(){
   )));
   const chosen=ESCAPE_THEMES.find(t=>t.id===S.escapeTheme);
   $('#escape-adult-warning').hidden=!(chosen&&chosen.adult);
-  const isIsekai=S.escapeTheme==='isekai';
+}
+
+function renderMultiverseSetup(){
+  $('#multiverseblk').hidden=S.mode!=='multiverse';
+  $('#omegablk').hidden=!(S.mode==='multiverse'&&S.multiverseTheme==='omega');
+  if(S.mode!=='multiverse')return;
+  $('#multiverse-themes').replaceChildren(...MULTIVERSE_THEMES.map(t=>h('button',{
+    type:'button',class:'ccard','aria-pressed':S.multiverseTheme===t.id?'true':'false',onclick:()=>{
+      const choose=()=>{S.multiverseTheme=t.id;S.adult=!!t.adult;renderLobby()};
+      if(t.adult)needAdult(choose);else choose();
+    }
+  },h('div',{class:'ct'},h('span',{text:t.title}),t.adult?h('span',{class:'mono',style:'font-size:10.5px',text:'19+ ONLY'}):null),h('div',{class:'cs',text:t.desc}))));
+  const isIsekai=S.multiverseTheme==='isekai';
   $('#isekai-options').hidden=!isIsekai;
+  $('#zombie-options').hidden=S.multiverseTheme!=='zombie';
   if(isIsekai){
     if(!ISEKAI_VARIANTS.some(x=>x.id===S.isekaiTheme))S.isekaiTheme='academy';
     $('#isekai-themes').replaceChildren(...ISEKAI_VARIANTS.map(v=>h('button',{
       type:'button',class:'ccard','aria-pressed':S.isekaiTheme===v.id?'true':'false',
-      onclick:()=>{S.isekaiTheme=v.id;renderEscapeThemes();renderAction()}
+      onclick:()=>{S.isekaiTheme=v.id;renderMultiverseSetup();renderAction()}
     },
       h('div',{class:'ct'},h('span',{text:v.title}),S.isekaiTheme===v.id?h('span',{class:'mono',style:'font-size:10.5px',text:'SELECTED'}):null),
       h('div',{class:'cs',text:v.desc})
@@ -2358,27 +2422,25 @@ function renderEscapeThemes(){
     $('#ir-traveler').setAttribute('aria-pressed',S.isekaiRole==='traveler'?'true':'false');
     $('#ir-native').setAttribute('aria-pressed',S.isekaiRole==='native'?'true':'false');
   }
+  if(S.multiverseTheme==='omega'){
+    $('#tr-alpha').setAttribute('aria-pressed',S.myTrait==='alpha'?'true':'false');
+    $('#tr-omega').setAttribute('aria-pressed',S.myTrait==='omega'?'true':'false');
+  }
 }
-$('#ir-traveler').addEventListener('click',()=>{S.isekaiRole='traveler';renderEscapeThemes()});
-$('#ir-native').addEventListener('click',()=>{S.isekaiRole='native';renderEscapeThemes()});
+$('#ir-traveler').addEventListener('click',()=>{S.isekaiRole='traveler';renderMultiverseSetup()});
+$('#ir-native').addEventListener('click',()=>{S.isekaiRole='native';renderMultiverseSetup()});
+$('#tr-alpha').addEventListener('click',()=>{S.myTrait='alpha';renderMultiverseSetup()});
+$('#tr-omega').addEventListener('click',()=>{S.myTrait='omega';renderMultiverseSetup()});
 
-function renderOmegaSetup(){
-  $('#omegablk').hidden=S.mode!=='omega';
-  if(S.mode!=='omega')return;
-  $('#tr-alpha').setAttribute('aria-pressed',S.myTrait==='alpha'?'true':'false');
-  $('#tr-omega').setAttribute('aria-pressed',S.myTrait==='omega'?'true':'false');
-}
-$('#tr-alpha').addEventListener('click',()=>{S.myTrait='alpha';renderOmegaSetup()});
-$('#tr-omega').addEventListener('click',()=>{S.myTrait='omega';renderOmegaSetup()});
-
-function adultForced(){return S.mode==='omega'||(S.mode==='room'&&(S.roomRule==='sex_only'||S.roomRule==='climax_five'))}
+function adultForced(){return S.mode==='omega'||(S.mode==='multiverse'&&S.multiverseTheme==='omega')||(S.mode==='room'&&(S.roomRule==='sex_only'||S.roomRule==='climax_five'))}
 function renderRels(){
-  $('#relblk').hidden=!S.mode||S.mode==='escape';
-  if(!S.mode||S.mode==='escape')return;
+  const needsRel=S.mode==='board'||S.mode==='room'||S.mode==='omega'||(S.mode==='multiverse'&&S.multiverseTheme==='omega');
+  $('#relblk').hidden=!needsRel;
+  if(!needsRel)return;
   const rels=(S.mode==='board'||S.mode==='room')?GEN:GEN_BASE;
   if(!rels.includes(S.rel))S.rel=null;
   if(S.rel==='19++'||adultForced())S.adult=true;
-  $('#adult-row').hidden=S.mode==='omega';
+  $('#adult-row').hidden=S.mode==='omega'||(S.mode==='multiverse'&&S.multiverseTheme==='omega');
   $('#rel-badge').textContent=S.rel==='19++'?'19++ · FIXED':(S.adult?'19+ · 기존 관계 유지':'STANDARD');
   $('#rels').replaceChildren(...rels.map(t=>h('button',{
     class:'chip'+(S.adult||t==='19++'?' slate':''),
@@ -2402,7 +2464,8 @@ function renderAction(){
   else if(!curChar())miss='캐릭터를 선택해 주세요.';
   else if(!S.mode)miss='진행 방식을 골라 주세요.';
   else if(S.mode==='escape'&&!S.escapeTheme)miss='방탈출 테마를 골라 주세요.';
-  else if(S.mode!=='escape'&&!S.rel)miss='관계를 골라 주세요.';
+  else if(S.mode==='multiverse'&&!S.multiverseTheme)miss='멀티버스 세계관을 골라 주세요.';
+  else if((S.mode==='board'||S.mode==='room'||S.mode==='omega'||(S.mode==='multiverse'&&S.multiverseTheme==='omega'))&&!S.rel)miss='관계를 골라 주세요.';
   $('#btn-create').disabled=!!miss;
   $('#hint').textContent=miss;
 }
@@ -2502,14 +2565,11 @@ $('#c-del').addEventListener('click',()=>{
 });
 
 /* ---------- mode / rel / adult controls ---------- */
-function resetAdultOnLeave(){if(S.mode==='escape'||adultForced())S.adult=false}
+function resetAdultOnLeave(){if(S.mode==='escape'||S.mode==='multiverse'||adultForced())S.adult=false}
 $('#m-board').addEventListener('click',()=>{resetAdultOnLeave();S.mode='board';renderLobby()});
 $('#m-room').addEventListener('click',()=>{if(S.mode!=='room')resetAdultOnLeave();S.mode='room';renderLobby()});
 $('#m-escape').addEventListener('click',()=>{resetAdultOnLeave();S.mode='escape';const t=ESCAPE_THEMES.find(x=>x.id===S.escapeTheme);S.adult=!!(t&&t.adult);renderLobby()});
-$('#m-omega').addEventListener('click',()=>{
-  if(S.mode==='omega')return;
-  needAdult(()=>{resetAdultOnLeave();S.mode='omega';S.adult=true;renderLobby()});
-});
+$('#m-multiverse').addEventListener('click',()=>{if(S.mode!=='multiverse')resetAdultOnLeave();S.mode='multiverse';S.adult=S.multiverseTheme==='omega';renderLobby()});
 $('#adult').addEventListener('click',()=>{
   if(S.rel==='19++')return;
   if(S.adult){S.adult=false;renderLobby();return}
@@ -2533,10 +2593,11 @@ function startTutorial(forcedMode,forcedAdult){
 
   const mode=forcedMode||S.mode||'board';
   const theme=ESCAPE_THEMES.find(t=>t.id===S.escapeTheme)||ESCAPE_THEMES[0];
-  const rel=mode==='escape'?theme.title:(S.rel||'파트너');
-  const lockAdult=mode==='omega'||(mode==='room'&&(S.roomRule==='sex_only'||S.roomRule==='climax_five'));
-  const adult=mode==='escape'?!!theme.adult:(lockAdult?true:(typeof forcedAdult==='boolean'?forcedAdult:!!S.adult));
-  const deck=buildDeck(mode,rel,adult,S.roomRule,S.customRule,S.escapeTheme);
+  const mv=MULTIVERSE_THEMES.find(t=>t.id===S.multiverseTheme);
+  const rel=mode==='escape'?theme.title:(mode==='multiverse'?(S.multiverseTheme==='omega'?(S.rel||'파트너'):(mv?mv.title:'멀티버스')):(S.rel||'파트너'));
+  const lockAdult=mode==='omega'||(mode==='multiverse'&&S.multiverseTheme==='omega')||(mode==='room'&&(S.roomRule==='sex_only'||S.roomRule==='climax_five'));
+  const adult=mode==='escape'?!!theme.adult:(mode==='multiverse'?S.multiverseTheme==='omega':(lockAdult?true:(typeof forcedAdult==='boolean'?forcedAdult:!!S.adult)));
+  const deck=buildDeck(mode,rel,adult,S.roomRule,S.customRule,S.escapeTheme,S.multiverseTheme);
 
   const sel=curChar();
   const meChar=sel||TUT_CHARS[0];
@@ -2551,9 +2612,9 @@ function startTutorial(forcedMode,forcedAdult){
   const ruleText=ruleObj.title+' — '+ruleObj.desc;
 
   S.roomDoc={
-    code:'TUTOR1',mode,rel,adult,escapeTheme:mode==='escape'?S.escapeTheme:null,
-    isekaiTheme:mode==='escape'&&S.escapeTheme==='isekai'?S.isekaiTheme:null,
-    isekaiHostRole:mode==='escape'&&S.escapeTheme==='isekai'?S.isekaiRole:null,
+    code:'TUTOR1',mode,rel,adult,escapeTheme:mode==='escape'?S.escapeTheme:null,multiverseTheme:mode==='multiverse'?S.multiverseTheme:null,
+    isekaiTheme:mode==='multiverse'&&S.multiverseTheme==='isekai'?S.isekaiTheme:null,
+    isekaiHostRole:mode==='multiverse'&&S.multiverseTheme==='isekai'?S.isekaiRole:null,
     roomRule:S.roomRule,
     roomRuleText:mode==='room'?ruleText:'',
     hostId:myUid,guestId:otUid,deck
@@ -2567,7 +2628,8 @@ function startTutorial(forcedMode,forcedAdult){
     round:1,visitedTiles:[],boardPhase:'order',turnUid:null,orderAttempt:1,idx:0,gen:0,giveup:false,
     refusals:0,blackout:false,ovElapsed:0,ovTrigger:null,ovSuppressantChoice:null,
     climaxTargetId:null,climaxButtonCount:0,escapeChoices:{},isekaiEnding:null,
-    ovTriggerAt:null,ovTriggeredOnce:false
+    ovTriggerAt:null,ovTriggeredOnce:false,zombieHp:{host:5,guest:5},zombieGroupStatus:'none',zombieEmotionalVariant:Math.floor(Math.random()*3),zombieEarlyEnding:null,zombieForceLeft:2,zombieRolls:{},zombieTactics:{},zombieChoices:{},zombieChoiceResult:null,zombieBittenRole:null,zombieImmunityRevealed:false,
+    zombieImmuneRole:(()=>{const x=Math.random();return x<.34?null:(x<.67?'host':'guest')})()
   };
   const now=Date.now();
   S.msgs=[
@@ -2584,8 +2646,9 @@ $('#btn-tut').addEventListener('click',()=>startTutorial());
 $('#btn-tut-inline').addEventListener('click',()=>startTutorial());
 $('#tut-switch-mode').addEventListener('click',()=>{
   if(!S.tutorial||!S.roomDoc)return;
-  const order=['board','room','escape','omega'];
+  const order=['board','room','escape','multiverse'];
   const next=order[(order.indexOf(S.roomDoc.mode)+1)%order.length];
+  if(next==='multiverse'&&!S.multiverseTheme)S.multiverseTheme='zombie';
   startTutorial(next,S.roomDoc.adult);
 });
 $('#tut-toggle-19').addEventListener('click',()=>{
@@ -2601,7 +2664,7 @@ function genCode(){
   let s='';for(let i=0;i<6;i++)s+=ALPHA[a[i]%ALPHA.length];
   return s;
 }
-function buildDeck(mode,rel,adult,ruleId,customRuleText,escapeTheme){
+function buildDeck(mode,rel,adult,ruleId,customRuleText,escapeTheme,multiverseTheme){
   const L=lib();
   if(mode==='escape'){
     const themeId=escapeTheme||S.escapeTheme||'haunted';
@@ -2619,6 +2682,16 @@ function buildDeck(mode,rel,adult,ruleId,customRuleText,escapeTheme){
     const hooks=OV_HOOKS[rel]||OV_HOOKS['친구'];
     return list.map((x,idx)=>({id:'ov'+(idx+1),title:x.title,scene:x.scene,cond:x.cond,event:hooks[idx]||''}));
   }
+  if(mode==='multiverse'){
+    const world=multiverseTheme||S.multiverseTheme;
+    if(world==='omega'){
+      const list=OV_MISSIONS[rel]||OV_MISSIONS['친구'];
+      const hooks=OV_HOOKS[rel]||OV_HOOKS['친구'];
+      return list.map((x,idx)=>({id:'ov'+(idx+1),title:x.title,scene:x.scene,cond:x.cond,event:hooks[idx]||''}));
+    }
+    if(world==='isekai')return makeIsekaiDeck(S.isekaiTheme).map((i,idx)=>({id:'isekai-'+(idx+1),title:i.title,scene:i.scene,rp:i.rp||'',clue:i.clue,actionMission:i.actionMission||'',hint:i.hint,answer:i.answer,giveup:i.giveup,choices:Array.isArray(i.choices)?i.choices:null,endingChoice:!!i.endingChoice}));
+    if(world==='zombie')return ZOMBIE_DECK.map((x,idx)=>Object.assign({id:'zombie-'+(idx+1)},x));
+  }
   if(mode==='room'){
     if(ruleId==='sex_only')return buildSexRoomDeck();
     if(ruleId==='climax_five')return buildClimaxRoomDeck(rel);
@@ -2635,13 +2708,13 @@ function buildDeck(mode,rel,adult,ruleId,customRuleText,escapeTheme){
 async function writePlayer(code,ch,trait,worldRole){
   await S.db.doc(P.player(code,S.uid)).set({
     uid:S.uid,name:ch.name||'이름 없음',profile:ch.profile||'',memo:ch.memo||'',avatar:ch.avatar||null,
-    roll:null,orderRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:trait||'alpha',worldRole:worldRole||null,joinedAt:Date.now()
+    roll:null,orderRoll:null,zombieRoll:null,pos:0,giveups:0,retrySolo:false,boardFailed:false,done:null,outfit:null,trait:trait||'alpha',worldRole:worldRole||null,joinedAt:Date.now()
   });
 }
 async function saveRoomRef(code,r){
   if(!ready()||!r)return;
   await S.db.doc(P.roomRef(S.uid,code)).set({
-    code,mode:r.mode||'',rel:r.rel||'',adult:!!r.adult,escapeTheme:r.escapeTheme||null,
+    code,mode:r.mode||'',rel:r.rel||'',adult:!!r.adult,escapeTheme:r.escapeTheme||null,multiverseTheme:r.multiverseTheme||null,
     restoreKey:r.restoreKey||'',role:r.hostId===S.uid?'host':'guest',updatedAt:Date.now()
   });
 }
@@ -2653,11 +2726,13 @@ async function removeRoomRef(code){
 let busy=false;
 async function createRoom(){
   if(busy||!ready())return;
-  const ch=curChar();if(!ch||!S.mode||(S.mode!=='escape'&&!S.rel)|| (S.mode==='escape'&&!S.escapeTheme))return;
+  const needsRel=S.mode==='board'||S.mode==='room'||S.mode==='omega'||(S.mode==='multiverse'&&S.multiverseTheme==='omega');
+  const ch=curChar();if(!ch||!S.mode||(needsRel&&!S.rel)||(S.mode==='escape'&&!S.escapeTheme)||(S.mode==='multiverse'&&!S.multiverseTheme))return;
   const theme=ESCAPE_THEMES.find(t=>t.id===S.escapeTheme)||ESCAPE_THEMES[0];
-  const roomRel=S.mode==='escape'?theme.title:S.rel;
-  const roomAdult=S.mode==='escape'?!!theme.adult:(adultForced()?true:S.adult);
-  const deck=buildDeck(S.mode,roomRel,roomAdult,S.roomRule,S.customRule,S.escapeTheme);
+  const mv=MULTIVERSE_THEMES.find(t=>t.id===S.multiverseTheme);
+  const roomRel=S.mode==='escape'?theme.title:(S.mode==='multiverse'?(S.multiverseTheme==='omega'?S.rel:(mv?mv.title:'멀티버스')):S.rel);
+  const roomAdult=S.mode==='escape'?!!theme.adult:(S.mode==='multiverse'?S.multiverseTheme==='omega':(adultForced()?true:S.adult));
+  const deck=buildDeck(S.mode,roomRel,roomAdult,S.roomRule,S.customRule,S.escapeTheme,S.multiverseTheme);
   if(!deck.length){toast('이 조합에 내용이 없어요. 콘텐츠 편집에서 추가해 주세요.');return}
   const ruleObj=ROOM_RULES.find(x=>x.id===S.roomRule)||ROOM_RULES[0];
   const roomRuleText=S.mode==='room'
@@ -2665,12 +2740,13 @@ async function createRoom(){
     :'';
   busy=true;$('#btn-create').disabled=true;
   try{
-    const d=await roomApi('create',{mode:S.mode,relation:roomRel,adult:roomAdult,settings:{escapeTheme:S.escapeTheme,isekaiTheme:S.escapeTheme==='isekai'?S.isekaiTheme:null,isekaiHostRole:S.escapeTheme==='isekai'?S.isekaiRole:null,roomRule:S.roomRule,roomRuleText,deck}});const code=d.code;
-    await S.db.doc(P.state(code)).set({round:1,visitedTiles:[],boardPhase:'order',turnUid:null,orderAttempt:1,idx:0,gen:0,giveup:false,refusals:0,blackout:false,ovElapsed:0,ovTrigger:null,ovTriggerAt:null,ovTriggeredOnce:false,escapeChoices:{},isekaiEnding:null});await writePlayer(code,ch,S.myTrait,S.mode==='escape'&&S.escapeTheme==='isekai'?S.isekaiRole:null);await saveRoomRef(code,roomMap(d.room));toast('방이 생성되었습니다. '+code);renderLobby();
+    const d=await roomApi('create',{mode:S.mode,relation:roomRel,adult:roomAdult,settings:{escapeTheme:S.mode==='escape'?S.escapeTheme:null,multiverseTheme:S.mode==='multiverse'?S.multiverseTheme:null,isekaiTheme:S.mode==='multiverse'&&S.multiverseTheme==='isekai'?S.isekaiTheme:null,isekaiHostRole:S.mode==='multiverse'&&S.multiverseTheme==='isekai'?S.isekaiRole:null,roomRule:S.roomRule,roomRuleText,deck}});const code=d.code;
+    const immuneRoll=Math.random();
+    await S.db.doc(P.state(code)).set({round:1,visitedTiles:[],boardPhase:'order',turnUid:null,orderAttempt:1,idx:0,gen:0,giveup:false,refusals:0,blackout:false,ovElapsed:0,ovTrigger:null,ovTriggerAt:null,ovTriggeredOnce:false,escapeChoices:{},isekaiEnding:null,zombieHp:{host:5,guest:5},zombieGroupStatus:'none',zombieEmotionalVariant:Math.floor(Math.random()*3),zombieEarlyEnding:null,zombieForceLeft:2,zombieRolls:{},zombieTactics:{},zombieChoices:{},zombieChoiceResult:null,zombieBittenRole:null,zombieImmunityRevealed:false,zombieImmuneRole:immuneRoll<.34?null:(immuneRoll<.67?'host':'guest')});await writePlayer(code,ch,S.myTrait,S.mode==='multiverse'&&S.multiverseTheme==='isekai'?S.isekaiRole:null);await saveRoomRef(code,roomMap(d.room));toast('방이 생성되었습니다. '+code);renderLobby();
   }catch(e){console.error(e);toast('방을 만들지 못했어요.')}
   finally{busy=false;renderAction()}
 }
-async function joinRoom(raw,addOnly){if(busy||!ready())return;const code=String(raw||'').trim().toUpperCase();if(!/^[A-F0-9]{24}$/.test(code)){toast('24자리 방 코드를 확인하세요.');return;}if(!curChar()){toast('캐릭터를 먼저 만들어 주세요.');return;}if(!S.adultOk){needAdult(()=>joinRoom(code,addOnly));return;}busy=true;try{await roomApi('join',{code});const d=await roomApi('get',{code});const p=d.players.find(x=>x.user_id===S.uid);const rr=roomMap(d.room);const guestWorldRole=rr.escapeTheme==='isekai'?(rr.isekaiHostRole==='traveler'?'native':'traveler'):null;if(!p?.character_data?.name)await writePlayer(code,curChar(),S.myTrait,guestWorldRole);await saveRoomRef(code,rr);if(addOnly){$('#code-in').value='';renderLobby();toast('방 추가 완료');}else enterRoom(code);}catch(e){toast(e.message);}finally{busy=false;}}
+async function joinRoom(raw,addOnly){if(busy||!ready())return;const code=String(raw||'').trim().toUpperCase();if(!/^[A-F0-9]{24}$/.test(code)){toast('24자리 방 코드를 확인하세요.');return;}if(!curChar()){toast('캐릭터를 먼저 만들어 주세요.');return;}if(!S.adultOk){needAdult(()=>joinRoom(code,addOnly));return;}busy=true;try{await roomApi('join',{code});const d=await roomApi('get',{code});const p=d.players.find(x=>x.user_id===S.uid);const rr=roomMap(d.room);const isIsekai=rr.escapeTheme==='isekai'||(rr.mode==='multiverse'&&rr.multiverseTheme==='isekai');const guestWorldRole=isIsekai?(rr.isekaiHostRole==='traveler'?'native':'traveler'):null;if(!p?.character_data?.name)await writePlayer(code,curChar(),S.myTrait,guestWorldRole);await saveRoomRef(code,rr);if(addOnly){$('#code-in').value='';renderLobby();toast('방 추가 완료');}else enterRoom(code);}catch(e){toast(e.message);}finally{busy=false;}}
 $('#btn-create').addEventListener('click',createRoom);
 $('#btn-join').addEventListener('click',()=>joinRoom($('#code-in').value,true));
 $('#code-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();joinRoom($('#code-in').value,true)}});
@@ -2734,11 +2810,15 @@ function pcard(side,id,r){
       if(ss.blackout){st='영구 감금 (탈출 실패)';stCls='warn'}
       else if(p.done===key){st='조건 달성';stCls='ok'}
       else if(p.outfit){const oObj=COSPLAY_OUTFITS.find(x=>x.id===p.outfit);if(oObj)st='착용: '+oObj.name}
-    }else if(r.mode==='omega'){
+    }else if(r.mode==='omega'||(r.mode==='multiverse'&&r.multiverseTheme==='omega')){
       const tr=p.trait==='omega'?'오메가 (Ω)':'알파 (α)';
       const trig=ss.ovTrigger&&ss.ovTrigger.targetId===id&&ss.ovTrigger.step===(ss.ovElapsed||0);
       if(trig){st=tr+' · '+(p.trait==='omega'?'히트사이클 발현!':'러트 발현!');stCls='warn'}
       else st='형질: '+tr;
+    }else if(r.mode==='multiverse'&&r.multiverseTheme==='zombie'){
+      const role=zombieRoleOf(r,id),bitten=ss.zombieBittenRole===role,immune=ss.zombieImmunityRevealed&&ss.zombieImmuneRole===role;
+      const hp=Object.assign({host:5,guest:5},ss.zombieHp||{})[role];
+      st='HP '+hp+'/5 · '+(immune?'면역 확인':(bitten?'감염 여부 확인 중':'쉘터로 이동 중'));stCls=immune?'ok':(bitten||hp<=2?'warn':'');
     }else{
       st='추리 및 행동 수행 중';
     }
@@ -2786,7 +2866,7 @@ function renderGame(){
   if(S.view!=='game'&&!S.room)return;
   const r=S.roomDoc;
   $('#tut-banner').hidden=!S.tutorial;
-  $('#tut-toggle-19').hidden=!!(r&&(r.mode==='omega'||(r.mode==='room'&&(r.roomRule==='sex_only'||r.roomRule==='climax_five'))));
+  $('#tut-toggle-19').hidden=!!(r&&(r.mode==='omega'||(r.mode==='multiverse'&&r.multiverseTheme==='omega')||(r.mode==='room'&&(r.roomRule==='sex_only'||r.roomRule==='climax_five'))));
   $('#g-code').textContent=S.room||'';
   const pl=$('#g-players'),pn=$('#g-panel'),meta=$('#g-meta');
   if(!r){
@@ -2794,8 +2874,8 @@ function renderGame(){
     pn.replaceChildren(h('p',{class:'muted',text:S.roomLoaded?'방을 찾을 수 없어요.':(S.roomSlow?'연결이 늦어지고 있어요. 잠시만 기다려 주세요.':'불러오는 중…')}));
     return;
   }
-  const modeLabel={board:'보드게임',room:'갇힌 방',escape:'방탈출',omega:'오메가버스 전이'}[r.mode]||r.mode;
-  const safeRel=r.rel||(r.mode==='escape'?(ESCAPE_THEMES.find(t=>t.id===r.escapeTheme)||{}).title:'')||'';
+  const modeLabel={board:'보드게임',room:'갇힌 방',escape:'방탈출',omega:'오메가버스 전이',multiverse:'멀티버스 세계관'}[r.mode]||r.mode;
+  const safeRel=r.rel||(r.mode==='escape'?(ESCAPE_THEMES.find(t=>t.id===r.escapeTheme)||{}).title:'')||(r.mode==='multiverse'?(MULTIVERSE_THEMES.find(t=>t.id===r.multiverseTheme)||{}).title:'')||'';
   meta.textContent=modeLabel+(safeRel?' · '+safeRel:'')+(r.adult?' · 19+':'');
   pl.replaceChildren(pcard('a',r.hostId,r),pcard('b',r.guestId,r));
   renderChecklist();
@@ -2805,7 +2885,8 @@ function renderGame(){
   }
   if(r.mode==='board')pn.replaceChildren(panelBoard(r));
   else if(r.mode==='room'){pn.replaceChildren(panelRoom(r));maybeAdvance(r)}
-  else if(r.mode==='escape')pn.replaceChildren(panelEscape(r));
+  else if(r.mode==='escape'||(r.mode==='multiverse'&&r.multiverseTheme==='isekai'))pn.replaceChildren(panelEscape(r));
+  else if(r.mode==='multiverse'&&r.multiverseTheme==='zombie')pn.replaceChildren(panelZombie(r));
   else pn.replaceChildren(panelOmega(r));
 }
 
@@ -3344,6 +3425,8 @@ async function restartRooms(){
     S.state.refusals=0;S.state.blackout=false;S.state.ovElapsed=0;S.state.ovTrigger=null;S.state.ovSuppressantChoice=null;S.state.ovTriggerAt=null;S.state.ovTriggeredOnce=false;
     S.state.climaxTargetId=null;S.state.climaxButtonCount=0;
     S.state.escapeChoices={};S.state.isekaiEnding=null;
+    S.state.zombieHp={host:5,guest:5};S.state.zombieGroupStatus='none';S.state.zombieEmotionalVariant=Math.floor(Math.random()*3);S.state.zombieEarlyEnding=null;S.state.zombieForceLeft=2;S.state.zombieRolls={};S.state.zombieTactics={};S.state.zombieChoices={};S.state.zombieChoiceResult=null;S.state.zombieBittenRole=null;S.state.zombieImmunityRevealed=false;
+    {const x=Math.random();S.state.zombieImmuneRole=x<.34?null:(x<.67?'host':'guest')}
     S.players[S._tutMyUid].done=null;S.players[S._tutOtUid].done=null;
     S.players[S._tutMyUid].outfit=null;S.players[S._tutOtUid].outfit=null;
     S.showHint=false;renderGame();return;
@@ -3351,7 +3434,8 @@ async function restartRooms(){
   await safe(async()=>{
     await S.db.doc(P.state(S.room)).update({
       idx:0,gen:(st.gen||0)+1,giveup:false,refusals:0,blackout:false,ovElapsed:0,ovTrigger:null,ovSuppressantChoice:null,
-      ovTriggerAt:null,ovTriggeredOnce:false,climaxTargetId:null,climaxButtonCount:0,escapeChoices:{},isekaiEnding:null
+      ovTriggerAt:null,ovTriggeredOnce:false,climaxTargetId:null,climaxButtonCount:0,escapeChoices:{},isekaiEnding:null,
+      zombieHp:{host:5,guest:5},zombieGroupStatus:'none',zombieEmotionalVariant:Math.floor(Math.random()*3),zombieEarlyEnding:null,zombieForceLeft:2,zombieRolls:{},zombieTactics:{},zombieChoices:{},zombieChoiceResult:null,zombieBittenRole:null,zombieImmunityRevealed:false,zombieImmuneRole:(()=>{const x=Math.random();return x<.34?null:(x<.67?'host':'guest')})()
     });
     await S.db.doc(P.player(S.room,S.uid)).update({done:null,outfit:null});
     return true;
@@ -3371,7 +3455,7 @@ function panelEscape(r){
   const w=h('div',{class:'panel'});
   if(i>=deck.length){
     const isTentacle=r.escapeTheme==='tentacle_19';
-    const isIsekai=r.escapeTheme==='isekai';
+    const isIsekai=r.escapeTheme==='isekai'||(r.mode==='multiverse'&&r.multiverseTheme==='isekai');
     const ending=isIsekai?getIsekaiEnding(st):null;
     w.append(h('div',{class:'ph'},h('span',{class:'lab',text:'ESCAPE COMPLETE'})));
     w.append(h('div',{class:'mcard'},
@@ -3387,7 +3471,7 @@ function panelEscape(r){
 
   const c=deck[i];
   const gaveUp=!!st.giveup;
-  const isIsekai=r.escapeTheme==='isekai';
+  const isIsekai=r.escapeTheme==='isekai'||(r.mode==='multiverse'&&r.multiverseTheme==='isekai');
   const me=activeUid(),oid=otherOf(r);
   w.append(h('div',{class:'ph'},
     h('span',{class:'lab',text:'STAGE '+pad(i+1)+' / '+pad(deck.length)}),
@@ -3534,7 +3618,160 @@ async function giveUpEscape(){
   await safe(async()=>{await S.db.doc(P.state(S.room)).update({giveup:true});return true});
 }
 
-/* ---------- 4. OMEGAVERSE DROP PANEL ---------- */
+/* ---------- 4. ZOMBIE APOCALYPSE PANEL ---------- */
+function zombieRoleOf(r,uid){return uid===r.hostId?'host':'guest'}
+function zombieRoleName(r,role){return role==='host'?nameOf(r.hostId):nameOf(r.guestId)}
+async function patchZombie(patch){
+  if(S.tutorial){Object.assign(S.state,patch);renderGame();return}
+  await safe(async()=>{await S.db.doc(P.state(S.room)).update(patch);return true});
+}
+async function zombieAdvance(i,extra={}){await patchZombie(Object.assign({idx:i+1,zombieTactics:{},zombieChoiceResult:null},extra))}
+async function chooseZombieOption(i,opt,c){
+  const choices=Object.assign({},(S.state&&S.state.zombieChoices)||{});choices[String(i)]=opt.id;
+  const list=Array.isArray(opt.outcomes)&&opt.outcomes.length?opt.outcomes:['선택의 결과가 이후 여정에 남았습니다.'];
+  const outcomeIndex=Math.floor(Math.random()*list.length),text=list[outcomeIndex];
+  let group=S.state.zombieGroupStatus||'none';
+  if(i===0&&opt.id==='barricade'&&outcomeIndex===2)group='joined_uncertain';
+  if(c&&c.survivors){
+    if(opt.id==='join')group=outcomeIndex===0?'joined_good':(outcomeIndex===1?'joined_bad':'joined_uncertain');
+    else if(opt.id==='refuse'||opt.id==='group_leave')group='none';
+    else if(opt.id==='group_stay')group=group==='joined_uncertain'?(outcomeIndex===0?'joined_good':(outcomeIndex===1?'joined_bad':'joined_uncertain')):group;
+    else if(opt.id==='group_lead')group=outcomeIndex===1?'joined_bad':'joined_good';
+  }
+  await patchZombie({zombieChoices:choices,zombieGroupStatus:group,zombieChoiceResult:{stage:i,text}});
+}
+async function chooseZombieTactic(i,tactic){
+  const tactics=Object.assign({},(S.state&&S.state.zombieTactics)||{});tactics[String(i)]=tactic;
+  await patchZombie({zombieTactics:tactics});
+}
+async function rollZombie(r,i,uid){
+  const v=Math.floor(Math.random()*6)+1;
+  if(S.tutorial){S.players[uid].zombieRoll={stage:i,value:v};renderGame();return}
+  if(uid!==S.uid)return;
+  await safe(async()=>{await S.db.doc(P.player(S.room,S.uid)).update({zombieRoll:{stage:i,value:v}});return true});
+}
+async function forceZombieSuccess(i){
+  const left=Math.max(0,Number(S.state&&S.state.zombieForceLeft)||0);
+  if(!left)return toast('성공 강행 기회를 모두 사용했어요.');
+  toast('실패를 성공으로 강행했습니다. 남은 횟수 '+(left-1)+'/2');
+  await zombieAdvance(i,{zombieForceLeft:left-1});
+}
+async function acceptZombieFailure(r,i,c){
+  const ar=S.players[r.hostId]&&S.players[r.hostId].zombieRoll,br=S.players[r.guestId]&&S.players[r.guestId].zombieRoll;
+  const av=ar&&ar.stage===i?ar.value:0,bv=br&&br.stage===i?br.value:0;
+  const role=av===bv?(Math.random()<.5?'host':'guest'):(av<bv?'host':'guest');
+  const hp=Object.assign({host:5,guest:5},S.state.zombieHp||{}),before=Object.assign({},hp);
+  const damage=Math.floor(Math.random()*3)+1;hp[role]=Math.max(0,hp[role]-damage);
+  const bitten=c.biteRisk&&Math.random()<.55;
+  const immune=bitten&&S.state.zombieImmuneRole===role;
+  const patch={zombieLastFailure:true,zombieHp:hp,zombieLastDamage:{role,damage,stage:i}};
+  if(bitten){patch.zombieBittenRole=role;if(immune)patch.zombieImmunityRevealed=true;}
+  if(hp[role]<=0)patch.zombieEarlyEnding={lostRole:role,stage:i,hpBefore:before,accepted:false};
+  toast('피해 1D3 결과: '+damage+' · '+zombieRoleName(r,role)+' HP -'+damage+'. '+(bitten?(immune?'감염 반응이 없습니다. 면역 보유 사실이 드러났어요.':'감염자에게 물렸습니다. 아직 감염 여부는 알 수 없습니다.'):'부상을 입었지만 물리지는 않았습니다.'));
+  if(hp[role]<=0){await patchZombie(patch);return}
+  await zombieAdvance(i,patch);
+}
+async function acceptZombieEnding(){const e=Object.assign({},S.state.zombieEarlyEnding,{accepted:true});await patchZombie({zombieEarlyEnding:e})}
+async function retryZombiePrevious(){
+  const e=S.state&&S.state.zombieEarlyEnding;if(!e)return;
+  await patchZombie({idx:Math.max(0,(e.stage||0)-1),zombieHp:e.hpBefore||{host:5,guest:5},zombieEarlyEnding:null,zombieChoiceResult:null,zombieTactics:{}});
+}
+function zombieTimeText(i,group){
+  const together=group&&group!=='none';
+  const base=[
+    '발생 당일 · 아직 도시는 평소의 형태를 간신히 유지하고 있습니다.',
+    '발생 3시간 후 · 통신이 불안정해지고 건물 곳곳에서 구조 요청이 들립니다.',
+    '발생 다음 날 · 전기와 수도가 끊기기 시작했고 거리의 인적은 완전히 사라졌습니다.',
+    '발생 3일째 · 쉘터 방송은 반복되지만 구조대의 응답은 더 이상 들리지 않습니다.',
+    '발생 4일째 · 감염자는 늘었고 안전했던 길도 더는 안전하지 않습니다.',
+    '발생 5일째 밤 · 모두가 지쳤고, 남은 식량보다 서로에 대한 신뢰가 더 중요해졌습니다.',
+    '발생 6일째 · 도시 밖으로 나가는 길목마다 버려진 흔적이 쌓여 있습니다.',
+    '발생 일주일째 · 쉘터의 불빛이 처음으로 육안에 들어옵니다.',
+    '발생 8일째 · 마지막 방어선 너머에 쉘터 정문이 보입니다.',
+    '발생 8일째 밤 · 두 사람은 마침내 검역소 앞에 섰습니다.'
+  ];
+  return (base[i]||('발생 '+(i+1)+'일째 · 생존은 이제 일상이 되었습니다.'))+(together?' 현재 두 사람은 생존자 무리와 함께 이동하고 있습니다.':' 현재 두 사람은 서로만 의지해 이동하고 있습니다.');
+}
+function zombieEmotionalVariant(c,st){
+  if(!c.emotional)return c;
+  const variants=[
+    {title:'마지막 음성 기록',scene:'버려진 차량의 라디오에서 끊어진 구조 방송과 함께 누군가 가족에게 남긴 마지막 음성이 반복된다. “혹시 이걸 듣는다면, 혼자 남지 마.” 두 사람은 한동안 움직이지 못한다.',rp:'세상이 무너진 뒤에도 반드시 지키고 싶은 것과 상대에게 아직 하지 못한 말을 꺼내 보세요.',choices:[
+      {id:'listen',label:'끝까지 함께 듣는다',outcomes:['방송이 끝날 때까지 곁을 지킨 뒤, 두 사람은 서로가 혼자가 아니라는 사실을 새삼 확인했다.','아무 말도 하지 않았지만 상대의 손을 놓지 않았다. 그 침묵만으로도 충분했다.','음성 속 마지막 당부를 두 사람만의 약속으로 바꾸어 기억하기로 했다.']},
+      {id:'record',label:'우리의 메시지도 남긴다',outcomes:['살아남아 직접 전하겠다는 말로 녹음을 끝냈다.','혹시 돌아오지 못하더라도 함께 있었다는 흔적을 남겼다.','평소라면 하지 못했을 솔직한 마음을 짧은 음성에 담았다.']}
+    ]},
+    {title:'필름에 남길 마지막 한 장',scene:'불이 꺼진 작은 사진관에서 즉석카메라와 필름 한 장을 발견한다. 언제 다시 사진을 찍을 수 있을지, 둘이 함께 살아남을 수 있을지도 알 수 없다.',rp:'마지막 한 장에 무엇을 남길지 정하고 촬영 전후의 대화를 이어 보세요.',choices:[
+      {id:'photo_together',label:'둘이 함께 사진을 찍는다',outcomes:['지친 얼굴로 겨우 웃은 사진이 나왔다. 완벽하지 않아서 오히려 지금의 두 사람다웠다.','셔터가 눌리는 순간 한 사람이 상대를 끌어당겼다. 사진에는 놀란 얼굴과 놓지 않은 손이 함께 남았다.','살아서 쉘터에 도착하면 더 좋은 사진을 찍자는 약속을 사진 뒷면에 적었다.']},
+      {id:'photo_other',label:'상대의 모습을 남긴다',outcomes:['상대가 살아 있었다는 증거를 잃지 않으려는 마음이 사진 한 장에 고스란히 남았다.','사진을 건네지 않고 품속에 넣자 상대는 그 이유를 묻지 않았다.','언젠가 평범한 일상으로 돌아가면 보여 주겠다는 말을 남겼다.']}
+    ]},
+    {title:'도시의 불이 꺼지는 밤',scene:'높은 건물 옥상에서 쉬던 중 멀리 남아 있던 도시의 불빛이 구역별로 하나씩 꺼진다. 마지막 불빛까지 사라지자 세상에는 두 사람의 손전등만 남는다.',rp:'사라진 일상에서 가장 그리운 것과, 살아남으면 함께 하고 싶은 평범한 일을 말해 보세요.',choices:[
+      {id:'ordinary_day',label:'예전의 평범한 하루를 이야기한다',outcomes:['별것 아니었던 일상이 얼마나 소중했는지 말하다가 두 사람은 같은 순간을 그리워하고 있음을 알았다.','서로 기억하는 사소한 습관 때문에 오랜만에 웃음이 터졌다.','돌아가고 싶은 장소를 하나씩 말하며 살아남아야 할 이유를 다시 찾았다.']},
+      {id:'future_promise',label:'쉘터 이후의 약속을 정한다',outcomes:['쉘터에 도착하면 가장 먼저 함께할 일을 구체적으로 정했다.','살아남는다면 더는 미루지 않겠다는 말을 서로에게 남겼다.','아직 존재할지 모르는 미래를 둘이 함께 상상하는 동안 어둠이 조금 덜 두려워졌다.']}
+    ]}
+  ];
+  return Object.assign({},c,variants[Math.max(0,Math.min(variants.length-1,Number(st.zombieEmotionalVariant)||0))]);
+}
+function zombieGroupVariant(c,st){
+  if(!c.survivors||!st.zombieGroupStatus||st.zombieGroupStatus==='none')return c;
+  const mood=st.zombieGroupStatus==='joined_good'?'서로 물자를 나누며 제법 신뢰가 쌓였다.':(st.zombieGroupStatus==='joined_bad'?'식량 배분과 이동 방향을 두고 불신이 커지고 있다.':'아직 서로의 속내를 알 수 없어 긴장이 가시지 않는다.');
+  return Object.assign({},c,{title:'함께 움직이는 생존자들',scene:'며칠째 동행 중인 생존자 무리는 이제 두 사람의 여정에 영향을 주고 있다. '+mood+' 쉘터로 가는 갈림길 앞에서 앞으로도 함께할지 정해야 한다.',rp:'무리 안에서 두 사람이 서로를 우선하는 방식과, 타인들을 어디까지 믿을지 이야기해 보세요.',choices:[
+    {id:'group_stay',label:'계속 무리와 동행한다',outcomes:['위험 구간에서 서로를 도우며 무리의 신뢰가 단단해졌다.','물자 배분을 둘러싼 갈등이 터져 두 사람이 무리의 표적이 됐다.','완전히 믿지는 못해도 쉘터까지는 협력하기로 합의했다.']},
+    {id:'group_lead',label:'이동 방향을 우리가 정한다',outcomes:['두 사람의 판단이 무리를 살리면서 자연스럽게 중심 역할을 맡게 됐다.','일부가 결정에 반발하며 무리 안의 분위기가 험악해졌다.','책임은 무거워졌지만 모두가 살아남을 가능성은 높아졌다.']},
+    {id:'group_leave',label:'지금 무리와 헤어진다',outcomes:['서로 필요한 물자를 나눈 뒤 좋게 헤어졌다.','무리는 배신이라 여기며 한동안 두 사람의 뒤를 쫓았다.','누구도 붙잡지 않았고 두 사람은 다시 서로만 남은 길을 택했다.']}
+  ]});
+}
+function panelZombie(r){
+  const st=S.state||{},i=st.idx||0,deck=r.deck||[];
+  const w=h('div',{class:'panel'}),forceLeft=Math.max(0,Number(st.zombieForceLeft??2));
+  if(st.zombieEarlyEnding){
+    const e=st.zombieEarlyEnding,lost=zombieRoleName(r,e.lostRole),left=zombieRoleName(r,e.lostRole==='host'?'guest':'host');
+    w.append(h('div',{class:'ph'},h('span',{class:'lab',text:'EARLY ENDING · 체력 소진'}),h('span',{class:'pill-tag',text:'HP 0'})),h('div',{class:'mcard fail-card'},h('div',{class:'mtitle',text:e.accepted?'혼자 남은 길':'더는 함께 갈 수 없는 순간'}),h('p',{class:'mscene',text:e.accepted?(lost+'은 끝내 일어나지 못했다. '+left+'은 몇 번이나 뒤를 돌아보면서도 홀로 쉘터를 향해 떠났다. 함께 도착하겠다는 약속은 지켜지지 못한 채 남았다.'):(lost+'의 체력이 완전히 소진됐다. '+left+'은 상대를 두고 떠나야 하는 현실을 받아들이지 못한 채 곁에 멈춰 섰다. 이 결과를 결말로 남기거나, 직전 장면으로 돌아가 다른 선택을 할 수 있습니다.')})));
+    if(e.accepted)w.append(h('div',{class:'row'},h('button',{class:'btn sm',text:'처음부터 다시 하기',onclick:()=>restartRooms()})));
+    else w.append(h('div',{class:'row'},h('button',{class:'btn sm warn',text:'결과 받아들이기',onclick:acceptZombieEnding}),h('button',{class:'btn sm pri',text:'이전 단계부터 다시 하기',onclick:retryZombiePrevious})));
+    return w;
+  }
+  if(i>=deck.length){
+    const role=st.zombieImmuneRole;
+    const reveal=role?zombieRoleName(r,role)+'에게 면역 항체가 확인되었습니다.':'검사 결과 두 사람 모두 선천 면역 보유자는 아니었습니다.';
+    const bitten=st.zombieBittenRole;
+    const after=bitten?(bitten===role?'물린 상처에도 감염은 진행되지 않았습니다.':'물린 '+zombieRoleName(r,bitten)+'은 격리 구역에서 치료와 경과 관찰을 받게 됩니다. 결말은 두 오너가 원하는 방향으로 이어 갈 수 있습니다.'):'두 사람 모두 검역을 통과해 쉘터 안으로 들어갑니다.';
+    const group=st.zombieGroupStatus&&st.zombieGroupStatus!=='none'?(st.zombieGroupStatus==='joined_bad'?' 끝까지 함께 온 생존자 무리와의 불신은 쉘터 안에서도 새로운 갈등으로 남았습니다.':' 함께 버틴 생존자 무리 역시 뒤이어 검역소에 도착했고, 두 사람은 더 이상 완전히 고립된 생존자가 아니게 됐습니다.'):' 긴 시간 끝에 쉘터에 도착한 순간까지도 두 사람의 곁에는 서로뿐이었습니다.';
+    w.append(h('div',{class:'ph'},h('span',{class:'lab',text:'ZOMBIE APOCALYPSE · SHELTER'}),h('span',{class:'pill-tag',text:'IMMUNITY REVEALED'})),h('div',{class:'mcard'},h('div',{class:'mtitle',text:'쉘터에 도착했다.'}),h('p',{class:'mscene',text:reveal+' '+after+group}),h('div',{class:'brief-box'},h('span',{class:'lab',text:'후일담'}),h('p',{text:'무너진 일상 이후에도 두 사람이 어떤 관계로 살아갈지 자유롭게 이어 주세요.'}))),h('div',{class:'row'},h('button',{class:'btn sm',text:'처음부터 다시 시작',onclick:()=>restartRooms()})));
+    return w;
+  }
+  const raw=deck[i],c=zombieGroupVariant(zombieEmotionalVariant(raw,st),st),choiceResult=st.zombieChoiceResult&&st.zombieChoiceResult.stage===i?st.zombieChoiceResult:null;
+  const hp=Object.assign({host:5,guest:5},st.zombieHp||{});
+  w.append(h('div',{class:'ph'},h('span',{class:'lab',text:'SURVIVAL '+pad(i+1)+' / '+pad(deck.length)}),h('span',{class:'pill-tag',text:'성공 강행 '+forceLeft+'/2'})),h('div',{class:'ov-status-bar'},h('div',{class:'ov-trait-box'},h('div',{class:'ov-trait-head'},h('strong',{text:nameOf(r.hostId)}),h('span',{class:'trait-pill',text:'HP '+hp.host+' / 5'}))),h('div',{class:'ov-trait-box'},h('div',{class:'ov-trait-head'},h('strong',{text:nameOf(r.guestId)}),h('span',{class:'trait-pill',text:'HP '+hp.guest+' / 5'})))));
+  const card=h('div',{class:'mcard'},h('div',{class:'clue-box'},h('span',{class:'lab',text:'TIME PASSED'}),h('p',{style:'margin:0',text:zombieTimeText(i,st.zombieGroupStatus)})),h('div',{class:'mtitle',text:c.title}),h('p',{class:'mscene',text:c.scene}),c.rp?h('div',{class:'brief-box'},h('span',{class:'lab',text:'역극 상황'}),h('p',{text:c.rp})):null);
+  if(st.zombieLastDamage&&st.zombieLastDamage.stage===i-1)card.append(h('div',{class:'rule-alert'},h('b',{text:'[직전 피해 · 1D3 = '+st.zombieLastDamage.damage+'] '}),zombieRoleName(r,st.zombieLastDamage.role)+'의 HP가 '+st.zombieLastDamage.damage+' 감소했습니다.'));
+  if(st.zombieImmunityRevealed)card.append(h('div',{class:'clue-box'},h('span',{class:'lab',text:'면역 확인'}),h('p',{style:'margin:0',text:zombieRoleName(r,st.zombieImmuneRole)+'의 상처에서는 감염 반응이 나타나지 않습니다.'})));
+  if(Array.isArray(c.choices)){
+    if(choiceResult)card.append(h('div',{class:'clue-box'},h('span',{class:'lab',text:c.survivors?'생존자 무리의 결과':'선택 결과'}),h('p',{style:'margin:0',text:choiceResult.text})),h('button',{class:'btn pri wide',text:'다음 구간으로 이동',onclick:()=>zombieAdvance(i)}));
+    else card.append(h('div',{class:'row'},...c.choices.map(opt=>h('button',{class:'btn sm',text:opt.label,onclick:()=>chooseZombieOption(i,opt,c)}))));
+  }else if(c.encounter){
+    const tactic=(st.zombieTactics||{})[String(i)]||null;
+    const ar=S.players[r.hostId]&&S.players[r.hostId].zombieRoll,br=S.players[r.guestId]&&S.players[r.guestId].zombieRoll;
+    const a=ar&&ar.stage===i?ar.value:null,b=br&&br.stage===i?br.value:null,rolls={[r.hostId]:a,[r.guestId]:b};
+    const both=Number.isFinite(a)&&Number.isFinite(b),total=both?a+b:0,need=tactic==='attack'?8:7,success=both&&total>=need;
+    card.append(h('div',{class:'brief-box'},h('span',{class:'lab',text:'1D6 CO-OP CHECK'}),h('p',{text:'먼저 공격할지 도망칠지 고른 뒤 A와 B가 각각 1D6을 굴립니다. 두 주사위가 모두 나온 뒤 합계로 판정합니다. 공격은 합계 8 이상, 도망은 합계 7 이상이면 성공합니다.'})));
+    if(!tactic)card.append(h('div',{class:'row'},h('button',{class:'btn sm pri',text:'공격한다',onclick:()=>chooseZombieTactic(i,'attack')}),h('button',{class:'btn sm',text:'도망친다',onclick:()=>chooseZombieTactic(i,'evade')})));
+    else{
+      card.append(h('div',{class:'clue-box'},h('span',{class:'lab',text:tactic==='attack'?'선택 · 공격':'선택 · 도망'}),h('p',{style:'margin:0',text:tactic==='attack'?'둘이 힘을 합쳐 감염자를 밀어내고 길을 확보합니다.':'주변의 시선을 돌린 뒤 서로를 놓치지 않고 안전 구간까지 달립니다.'})));
+      const diceRow=h('div',{class:'dice-row',style:'margin:12px 0'},h('div',{class:'dice-side'},h('span',{class:'lab',text:'PLAYER A · '+nameOf(r.hostId)}),die(a,'a')),h('div',{class:'dice-side'},h('span',{class:'lab',text:'PLAYER B · '+nameOf(r.guestId)}),die(b,'b')));card.append(diceRow);
+      const me=activeUid(),myRolled=Number.isFinite(rolls[me]);
+      if(!myRolled)card.append(h('button',{class:'btn pri wide',text:'내 1D6 굴리기',onclick:()=>rollZombie(r,i,me)}));
+      else if(S.tutorial&&!Number.isFinite(b))card.append(h('button',{class:'btn wide',text:'상대 1D6 굴리기 (튜토리얼)',onclick:()=>rollZombie(r,i,r.guestId)}));
+      else if(!both)card.append(h('p',{class:'muted',style:'text-align:center',text:'내 주사위가 고정되었습니다. 상대가 1D6을 굴릴 때까지 기다려 주세요.'}));
+      else{
+        card.append(h('div',{class:'dice-result'},h('span',{class:'lab',text:'A '+a+' + B '+b+' = '+total}),h('strong',{text:success?'성공':'실패'}),h('span',{text:'필요 합계 '+need+' 이상'})));
+        if(success)card.append(h('button',{class:'btn pri wide',text:'다음 구간으로 이동',onclick:()=>zombieAdvance(i)}));
+        else card.append(h('div',{class:'row'},h('button',{class:'btn sm pri',disabled:forceLeft<1,text:'성공 강행 · 남은 '+forceLeft+'회',onclick:()=>forceZombieSuccess(i)}),h('button',{class:'btn sm warn',text:'실패 감수 · 피해 1D3 굴리기',onclick:()=>acceptZombieFailure(r,i,c)})));
+      }
+    }
+  }else if(c.finale)card.append(h('button',{class:'btn pri wide',text:'검역 결과 확인',onclick:()=>zombieAdvance(i,{zombieImmunityRevealed:true})}));
+  w.append(card);return w;
+}
+
+/* ---------- 5. OMEGAVERSE DROP PANEL ---------- */
 function panelOmega(r){
   const st=S.state||{idx:0,gen:0,ovElapsed:0,ovTrigger:null},i=st.idx||0,deck=r.deck;
   const me=activeUid(),oid=otherOf(r);
