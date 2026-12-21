@@ -2320,7 +2320,7 @@ function adapter(){
   async function userRead(){
    const [cs,lib,refs]=await Promise.all([
     sb.from('characters').select('id,name,profile,memo,avatar_url,created_at').eq('owner_id',S.uid),
-    sb.from('user_content').select('data').eq('user_id',S.uid).maybeSingle(),
+    sb.from('user_content').select('content').eq('user_id',S.uid).maybeSingle(),
     sb.from('room_refs').select('room_code,hidden,updated_at').eq('user_id',S.uid)
    ]);
    const rr=checked(refs)||[];
@@ -2331,7 +2331,8 @@ function adapter(){
     const ref=rr.find(x=>x.room_code===r.code);
     if(!ref?.hidden)docs.push(snap('room-'+r.code,{...roomMap(r),updatedAt:Date.parse(ref?.updated_at||r.created_at)}));
    }
-   if(checked(lib))docs.push(snap('lib',lib.data.content));
+   const libRow=checked(lib);
+   if(libRow)docs.push(snap('lib',libRow.content));
    return {docs};
   }
   async function rawRead(){
