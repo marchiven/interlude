@@ -2242,23 +2242,187 @@ const snap=(id,x)=>({id,exists:!!x,data:()=>x});
 const roomMap=r=>({...r.settings,code:r.code,mode:r.mode,rel:r.relation,adult:r.adult,hostId:r.host_id,guestId:r.guest_id,createdAt:Date.parse(r.created_at)});
 const msgMap=r=>({by:r.sender_id,ch:r.channel,name:r.character_name,avatar:r.avatar_url,text:r.content,ts:Date.parse(r.created_at),edited:!!r.edited_at});
 function adapter(){
+ let channelSeq=0;
+ function liveChannel(label,specs,onChange,err){
+  const name='interlude-'+label+'-'+S.uid+'-'+Date.now().toString(36)+'-'+(++channelSeq);
+  let ch=sb.channel(name);
+  specs.forEach(s=>{
+   const cfg={event:'*',schema:'public',table:s.table};
+   if(s.filter)cfg.filter=s.filter;
+   ch=ch.on('postgres_changes',cfg,payload=>onChange(payload,s));
+  });
+  let warned=false;
+  ch.subscribe(status=>{
+   if(!warned&&(status==='CHANNEL_ERROR'||status==='TIMED_OUT')){
+    warned=true;
+    err?.(new Error('실시간 연결 상태를 확인해 주세요.'));
+   }
+  });
+  return ()=>{try{sb.removeChannel(ch)}catch(e){console.error(e)}};
+ }
+ function watch(read,cb,err,specs=[],probe=null){
+  let live=true,last='',running=false,pending=false,probeKey;
+  async function refresh(){
+   if(!live)return;
+   if(running){pending=true;return}
+   running=true;
+   try{
+    const x=await read();
+    const key=JSON.stringify(x.docs?x.docs.map(d=>[d.id,d.data()]):x.data());
+    if(live&&key!==last){last=key;cb(x)}
+   }catch(e){if(live)err?.(e)}
+   finally{
+    running=false;
+    if(pending){pending=false;refresh()}
+   }
+  }
+  const stop=specs.length?liveChannel('watch',specs,refresh,err):()=>{};
+  refresh();
+  async function checkProbe(){
+   if(!live||!probe)return;
+   try{
+    const key=JSON.stringify(await probe());
+    if(probeKey===undefined)probeKey=key;
+    else if(key!==probeKey){probeKey=key;refresh()}
+   }catch(e){if(live)err?.(e)}
+  }
+  if(probe)checkProbe();
+  // Realtime 설정 전에도 작은 변경값만 확인하고, 실제 데이터는 바뀐 경우에만 다시 받는다.
+  const safety=setInterval(probe?checkProbe:refresh,probe?3000:60000);
+  return ()=>{live=false;clearInterval(safety);stop()};
+ }
  function doc(path){const p=path.split('/'),c=p[1],id=p.at(-1);const user=p[0]==='data';
  async function get(){let x;if(user){const q=await collection(p.slice(0,-1).join('/')).read();return q.docs.find(d=>d.id===id)||snap(id,null);}
- if(p.length===2)x=roomMap(checked(await sb.from('rooms').select('*').eq('code',c).single()));
- else if(p[2]==='state'){const r=checked(await sb.from('room_states').select('*').eq('room_code',c).single());x=r.state;}
- else if(p[2]==='players'){const r=checked(await sb.from('room_players').select('*').eq('room_code',c).eq('user_id',id).maybeSingle());x=r?.character_data;}
+  if(p.length===2)x=roomMap(checked(await sb.from('rooms').select('code,settings,mode,relation,adult,host_id,guest_id,created_at').eq('code',c).single()));
+  else if(p[2]==='state'){const r=checked(await sb.from('room_states').select('state,updated_at').eq('room_code',c).single());x=r.state;}
+  else if(p[2]==='players'){const r=checked(await sb.from('room_players').select('user_id,character_data').eq('room_code',c).eq('user_id',id).maybeSingle());x=r?.character_data;}
  return snap(id,x);}
- async function set(v,merge=false){if(user){if(id==='lib')checked(await sb.from('user_content').upsert({user_id:S.uid,content:v}));else if(id.startsWith('room-'))checked(await sb.from('room_refs').upsert({user_id:S.uid,room_code:id.slice(5),hidden:false,updated_at:new Date().toISOString()}));else checked(await sb.from('characters').upsert({id:id.replace('char-',''),owner_id:S.uid,name:v.name,profile:v.profile,memo:v.memo,avatar_url:v.avatar}));return;}
- if(p[2]==='state'){const r=checked(await sb.from('room_states').select('*').eq('room_code',c).single());await roomApi('save_state',{code:c,state:merge?{...r.state,...v}:v,version:r.updated_at});}
+ async function set(v,merge=false){if(user){if(id==='lib')checked(await sb.from('user_content').upsert({user_id:S.uid,content:v}));else if(id.startsWith('room-'))checked(await sb.from('room_refs').upsert({user_id:S.uid,room_code:id.slice(5),hidden:false,updated_at:new Date().toISOString()}));else checked(await sb.from('characters').upsert({id:id.replace('char-',''),owner_id:S.uid,name:v.name,profile:v.profile,memo:v.memo,avatar_url:v.avatar}));setTimeout(subUser,0);return;}
+ if(p[2]==='state'){const r=checked(await sb.from('room_states').select('state,updated_at').eq('room_code',c).single());await roomApi('save_state',{code:c,state:merge?{...r.state,...v}:v,version:r.updated_at});}
  else if(p[2]==='players'){if(id!==S.uid)throw Error('권한 없음');const old=merge?(await get()).data():{};await roomApi('save_player',{code:c,characterData:{...old,...v}});}
  else if(p[2]==='msgs')checked(await sb.from('messages').update({content:v.text,edited_at:new Date().toISOString()}).eq('id',id));}
- async function del(){if(user){if(id==='lib')checked(await sb.from('user_content').delete().eq('user_id',S.uid));else if(id.startsWith('room-'))checked(await sb.from('room_refs').update({hidden:true}).eq('user_id',S.uid).eq('room_code',id.slice(5)));else checked(await sb.from('characters').delete().eq('id',id.replace('char-','')));}else checked(await sb.from('messages').delete().eq('id',id));}
- return {get,set,update:v=>set(v,true),delete:del,onSnapshot:(cb,err)=>watch(get,cb,err)};}
- function watch(read,cb,err){let live=true,last='',running=false;async function tick(){if(!live||running)return;running=true;try{const x=await read();const key=JSON.stringify(x.docs?x.docs.map(d=>[d.id,d.data()]):x.data());if(live&&key!==last){last=key;cb(x);}}catch(e){if(live)err?.(e);}finally{running=false;}}tick();const t=setInterval(tick,2000);return ()=>{live=false;clearInterval(t);};}
- function collection(path){const p=path.split('/'),c=p[1];let lim=400;async function read(){let docs=[];if(p[0]==='data'){const [cs,rs,lib,refs]=await Promise.all([sb.from('characters').select('*').eq('owner_id',S.uid),sb.from('rooms').select('*'),sb.from('user_content').select('*').eq('user_id',S.uid).maybeSingle(),sb.from('room_refs').select('*').eq('user_id',S.uid)]);docs=checked(cs).map(r=>snap('char-'+r.id,{name:r.name,profile:r.profile,memo:r.memo,avatar:r.avatar_url,createdAt:Date.parse(r.created_at)}));const rr=checked(refs);for(const r of checked(rs)){const ref=rr.find(x=>x.room_code===r.code);if(!ref?.hidden)docs.push(snap('room-'+r.code,{...roomMap(r),updatedAt:Date.parse(ref?.updated_at||r.created_at)}));}if(checked(lib))docs.push(snap('lib',lib.data.content));}else if(p[2]==='players'){docs=checked(await sb.from('room_players').select('*').eq('room_code',c)).map(r=>snap(r.user_id,r.character_data));}else{docs=checked(await sb.from('messages').select('*').eq('room_code',c).order('created_at',{ascending:false}).limit(lim)).map(r=>snap(r.id,msgMap(r)));}return {docs};}
- const obj={read,doc:id=>doc(path+'/'+id),orderBy:()=>obj,limit:n=>{lim=n;return obj;},onSnapshot:(cb,err)=>watch(read,cb,err),add:async v=>checked(await sb.from('messages').insert({room_code:c,sender_id:S.uid,channel:v.ch,character_name:v.name,avatar_url:v.avatar,content:v.text}))};return obj;}
+ async function del(){if(user){if(id==='lib')checked(await sb.from('user_content').delete().eq('user_id',S.uid));else if(id.startsWith('room-'))checked(await sb.from('room_refs').update({hidden:true}).eq('user_id',S.uid).eq('room_code',id.slice(5)));else checked(await sb.from('characters').delete().eq('id',id.replace('char-','')));setTimeout(subUser,0);}else checked(await sb.from('messages').delete().eq('id',id));}
+  function specs(){
+   if(user)return [];
+   if(p.length===2)return [{table:'rooms',filter:'code=eq.'+c}];
+   if(p[2]==='state')return [{table:'room_states',filter:'room_code=eq.'+c}];
+   if(p[2]==='players')return [{table:'room_players',filter:'room_code=eq.'+c}];
+   return [];
+  }
+  async function probe(){
+   if(p.length===2)return checked(await sb.from('rooms').select('guest_id').eq('code',c).single());
+   if(p[2]==='state')return checked(await sb.from('room_states').select('updated_at').eq('room_code',c).single());
+   return null;
+  }
+  return {get,set,update:v=>set(v,true),delete:del,onSnapshot:(cb,err)=>watch(get,cb,err,specs(),user||p[2]==='players'?null:probe)};}
+ function collection(path){
+  const p=path.split('/'),c=p[1];let lim=400;
+  async function userRead(){
+   const [cs,lib,refs]=await Promise.all([
+    sb.from('characters').select('id,name,profile,memo,avatar_url,created_at').eq('owner_id',S.uid),
+    sb.from('user_content').select('data').eq('user_id',S.uid).maybeSingle(),
+    sb.from('room_refs').select('room_code,hidden,updated_at').eq('user_id',S.uid)
+   ]);
+   const rr=checked(refs)||[],codes=rr.filter(x=>!x.hidden).map(x=>x.room_code);
+   const rs=codes.length
+    ?await sb.from('rooms').select('code,settings,mode,relation,adult,host_id,guest_id,created_at').in('code',codes)
+    :{data:[],error:null};
+   const docs=checked(cs).map(r=>snap('char-'+r.id,{name:r.name,profile:r.profile,memo:r.memo,avatar:r.avatar_url,createdAt:Date.parse(r.created_at)}));
+   for(const r of checked(rs)){
+    const ref=rr.find(x=>x.room_code===r.code);
+    docs.push(snap('room-'+r.code,{...roomMap(r),updatedAt:Date.parse(ref?.updated_at||r.created_at)}));
+   }
+   if(checked(lib))docs.push(snap('lib',lib.data.content));
+   return {docs};
+  }
+  async function rawRead(){
+   if(p[2]==='players')return checked(await sb.from('room_players').select('room_code,user_id,character_data').eq('room_code',c));
+   return checked(await sb.from('messages').select('id,room_code,sender_id,channel,character_name,avatar_url,content,created_at,edited_at').eq('room_code',c).order('created_at',{ascending:false}).limit(lim));
+  }
+  const rowId=r=>String(p[2]==='players'?r.user_id:r.id);
+  const rowSnap=r=>p[2]==='players'?snap(r.user_id,r.character_data):snap(r.id,msgMap(r));
+  async function read(){
+   if(p[0]==='data')return userRead();
+   return {docs:(await rawRead()).map(rowSnap)};
+  }
+  function liveRows(cb,err){
+   let live=true,ready=false,pending=false,running=false,rows=new Map();
+   const table=p[2]==='players'?'room_players':'messages';
+   function ordered(){
+    const arr=[...rows.values()];
+    if(table==='messages')arr.sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));
+    return table==='messages'?arr.slice(0,lim):arr;
+   }
+   function emit(){if(live)cb({docs:ordered().map(rowSnap)})}
+   async function reload(){
+    if(!live)return;
+    if(running){pending=true;return}
+    running=true;
+    try{
+     const list=await rawRead();
+     rows=new Map(list.map(r=>[rowId(r),r]));ready=true;emit();
+    }catch(e){if(live)err?.(e)}
+    finally{running=false;if(pending){pending=false;reload()}}
+   }
+   function changed(payload){
+    if(!live)return;
+    if(!ready){pending=true;return}
+    const type=payload.eventType;
+    if(type==='DELETE'){
+     const key=rowId(payload.old||{});
+     if(key&&key!=='undefined')rows.delete(key);else reload();
+    }else if(payload.new){
+     rows.set(rowId(payload.new),payload.new);
+    }
+    if(table==='messages'&&rows.size>lim)rows=new Map(ordered().map(r=>[rowId(r),r]));
+    emit();
+   }
+   const stop=liveChannel(table,[{table,filter:'room_code=eq.'+c}],changed,err);
+   reload();
+   // 새 메시지와 새 참가자는 작은 ID 목록으로 빠르게 확인한다.
+   const fast=setInterval(async()=>{
+    if(!live||running)return;
+    try{
+     if(table==='messages'){
+      const latest=checked(await sb.from('messages').select('id').eq('room_code',c).order('created_at',{ascending:false}).limit(1).maybeSingle());
+      const current=ordered()[0];
+      if(String(latest?.id||'')!==String(current?.id||''))reload();
+     }else{
+      const ids=checked(await sb.from('room_players').select('user_id').eq('room_code',c)).map(r=>String(r.user_id)).sort();
+      const current=[...rows.keys()].sort();
+      if(ids.length!==current.length||ids.some((id,i)=>id!==current[i]))reload();
+     }
+    }catch(e){if(live)err?.(e)}
+   },3000);
+   // 삭제·수정 이벤트 누락이나 일시적인 Realtime 끊김을 복구하는 저빈도 안전 점검
+   const safety=setInterval(async()=>{
+    if(!live||running)return;
+    try{
+     if(table==='messages'){
+      const ids=checked(await sb.from('messages').select('id').eq('room_code',c).order('created_at',{ascending:false}).limit(lim)).map(r=>String(r.id));
+      const current=ordered().map(rowId);
+      if(ids.length!==current.length||ids.some((id,i)=>id!==current[i]))reload();
+     }else reload();
+    }catch(e){if(live)err?.(e)}
+   },60000);
+   return ()=>{live=false;clearInterval(fast);clearInterval(safety);stop()};
+  }
+  const userSpecs=[
+   {table:'characters',filter:'owner_id=eq.'+S.uid},
+   {table:'user_content',filter:'user_id=eq.'+S.uid},
+   {table:'room_refs',filter:'user_id=eq.'+S.uid},
+   {table:'rooms'},
+   {table:'room_players'}
+  ];
+  const obj={
+   read,doc:id=>doc(path+'/'+id),orderBy:()=>obj,limit:n=>{lim=n;return obj},
+   onSnapshot:(cb,err)=>p[0]==='data'?watch(read,cb,err,userSpecs):liveRows(cb,err),
+   add:async v=>checked(await sb.from('messages').insert({room_code:c,sender_id:S.uid,channel:v.ch,character_name:v.name,avatar_url:v.avatar,content:v.text}))
+  };
+  return obj;
+ }
  return {doc,collection};}
-async function activate(){const u=(await sb.auth.getUser()).data.user;if(!u)return;const m=checked(await sb.from('members').select('*').eq('id',u.id).single());if(m.suspended)throw Error('이용 정지 계정');S.uid=u.id;S.account={id:m.username,nick:m.nickname,userCode:m.member_code};S.db=adapter();subUser();renderLobby();}
+async function activate(){const u=(await sb.auth.getUser()).data.user;if(!u)return;const m=checked(await sb.from('members').select('id,username,nickname,member_code,suspended').eq('id',u.id).single());if(m.suspended)throw Error('이용 정지 계정');S.uid=u.id;S.account={id:m.username,nick:m.nickname,userCode:m.member_code};S.db=adapter();subUser();renderLobby();}
 $('#f-auth').addEventListener('submit',async e=>{e.preventDefault();const username=$('#au-id').value.trim().toLowerCase(),password=$('#au-pw').value,nickname=$('#au-nick').value.trim();try{if(S.authMode==='signup'){const d=await api('interlude-auth',{action:'signup',username,password,nickname,inviteCode:$('#au-invite').value.trim().toUpperCase()},false);alert('복구 코드를 안전하게 보관하세요: '+d.recoveryCode);}const d=await api('interlude-auth',{action:'login',username,password},false);checked(await sb.auth.setSession(d.session));$('#ov-auth').hidden=true;await activate();}catch(e){toast(e.message);}});
 const recover=h('button',{type:'button',class:'btn',text:'비밀번호 복구',onclick:async()=>{const username=prompt('아이디');if(!username)return;const recoveryCode=prompt('복구 코드');if(!recoveryCode)return;const password=prompt('새 비밀번호 (8자 이상)');if(!password)return;try{const d=await api('interlude-auth',{action:'recover',username,password,recoveryCode},false);alert('새 복구 코드: '+d.recoveryCode);}catch(e){toast(e.message);}}});$('#au-cancel').before(recover);
 /* ---------- views ---------- */
@@ -4389,7 +4553,10 @@ function subUser(){
       else if(d.id.indexOf('room-')===0)rooms.push(Object.assign({id:d.id},x));
     });
     try{
-      const playerRows=checked(await sb.from('room_players').select('room_code,user_id,character_data'))||[];
+      const roomCodes=rooms.map(room=>room.code).filter(Boolean);
+      const playerRows=roomCodes.length
+        ?(checked(await sb.from('room_players').select('room_code,user_id,character_data').in('room_code',roomCodes))||[])
+        :[];
       rooms.forEach(room=>{
         const roomPlayers=playerRows.filter(p=>p.room_code===room.code);
         const mine=roomPlayers.find(p=>p.user_id===S.uid);
