@@ -2323,14 +2323,13 @@ function adapter(){
     sb.from('user_content').select('data').eq('user_id',S.uid).maybeSingle(),
     sb.from('room_refs').select('room_code,hidden,updated_at').eq('user_id',S.uid)
    ]);
-   const rr=checked(refs)||[],codes=rr.filter(x=>!x.hidden).map(x=>x.room_code);
-   const rs=codes.length
-    ?await sb.from('rooms').select('code,settings,mode,relation,adult,host_id,guest_id,created_at').in('code',codes)
-    :{data:[],error:null};
+   const rr=checked(refs)||[];
+   // 예전 버전에서 생성되어 room_refs가 없는 방도 기존처럼 목록에 복구한다.
+   const rs=await sb.from('rooms').select('code,settings,mode,relation,adult,host_id,guest_id,created_at');
    const docs=checked(cs).map(r=>snap('char-'+r.id,{name:r.name,profile:r.profile,memo:r.memo,avatar:r.avatar_url,createdAt:Date.parse(r.created_at)}));
    for(const r of checked(rs)){
     const ref=rr.find(x=>x.room_code===r.code);
-    docs.push(snap('room-'+r.code,{...roomMap(r),updatedAt:Date.parse(ref?.updated_at||r.created_at)}));
+    if(!ref?.hidden)docs.push(snap('room-'+r.code,{...roomMap(r),updatedAt:Date.parse(ref?.updated_at||r.created_at)}));
    }
    if(checked(lib))docs.push(snap('lib',lib.data.content));
    return {docs};
